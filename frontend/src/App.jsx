@@ -38,6 +38,7 @@ import 'dayjs/locale/th';
 import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
+import FamilyCalendar from './family/calendar/FamilyCalendar'; // FAMILY
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -484,6 +485,15 @@ function App() {
                           />
                           {/* Generated entity routes */}
                           {generateEntityRoutes()}
+                          {/* FAMILY: family calendar */}
+                          <Route
+                            path="/calendar"
+                            element={
+                              <ProtectedRoute>
+                                <FamilyCalendar />
+                              </ProtectedRoute>
+                            }
+                          />
                           {/* Symptom Diary Route */}
                           <Route
                             path="/symptoms"

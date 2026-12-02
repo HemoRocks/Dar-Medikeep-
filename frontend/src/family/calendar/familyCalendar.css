@@ -1,0 +1,66 @@
+/* FAMILY: family calendar */
+.fh-calendar .fh-cal-month > div,
+.fh-calendar .fh-cal-month table {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.fh-calendar .fh-cal-month td {
+  padding: 2px !important;
+}
+
+.fh-calendar .fh-cal-month .mantine-Calendar-month,
+.fh-calendar .fh-cal-month .mantine-Calendar-levelsGroup,
+.fh-calendar .fh-cal-month .mantine-Calendar-calendarHeader {
+  width: 100%;
+  max-width: 100%;
+}
+
+.fh-calendar .fh-cal-month .mantine-Calendar-levelsGroup > div {
+  width: 100%;
+}
+
+.fh-calendar .fh-cal-month .mantine-Calendar-day {
+  width: 100% !important;
+  height: 46px !important;
+  border-radius: 14px;
+}
+
+.fh-calendar .fh-cal-month .mantine-Calendar-day[data-selected] {
+  background: var(--fh-blue, #0a6cff);
+  color: #fff;
+}
+
+.fh-calendar .fh-cal-month .mantine-Calendar-day[data-today]:not([data-selected]) {
+  outline: 2px solid rgba(var(--fh-blue-rgb, 10, 108, 255), 0.5);
+  outline-offset: -2px;
+}
+
+.fh-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.fh-cal-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.fh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.fh-appt {
+  border-inline-start: 4px solid var(--fh-appt-color) !important;
+  transition: transform 0.12s ease;
+}
+
+.fh-calendar button:active .fh-appt {
+  transform: scale(0.98);
+}

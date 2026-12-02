@@ -56,6 +56,15 @@ changes. It is merged into `family` too, so we can use it before upstream does.
   `Dashboard.jsx`, `Footer.tsx` (app name), plus `index.html` and
   `public/manifest.json` (name and colours for the phone home screen).
 
+## Family calendar
+
+`/calendar` (menu and dashboard tile) shows every family member's visits on
+one month calendar, colour-coded per person. Appointments are ordinary
+MediKeep visits, so notes and links to lab results, treatments, procedures,
+medications etc. come from the visit itself; no database changes. Code:
+`frontend/src/family/calendar/`. Family-only strings live in the `family`
+i18n namespace in `frontend/src/family/i18n.ts`.
+
 ## Docker image
 
 The *Family image* workflow builds `ghcr.io/hemorocks/medikeep-family` on every

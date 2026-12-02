@@ -363,6 +363,13 @@ const Dashboard = () => {
       color: 'red',
       link: '/blood-donations',
     },
+    // FAMILY: family calendar
+    {
+      title: t('family:nav.calendar', 'Calendar'),
+      icon: IconCalendarEvent,
+      color: 'blue',
+      link: '/calendar',
+    },
     {
       title: t('dashboard.modules.visitHistory', 'Visit History'),
       icon: IconCalendarEvent,

@@ -9,6 +9,7 @@
  */
 import i18n from 'i18next';
 import { env } from '../config/env';
+import { installFamilyI18n } from './i18n';
 
 export const APP_NAME = env.NAME;
 export const UPSTREAM_NAME = 'MediKeep';
@@ -35,6 +36,7 @@ const brandPostProcessor = {
 };
 
 export function installFamilyBrand() {
+  installFamilyI18n();
   i18n.use(brandPostProcessor);
   const current = i18n.options.postProcess;
   const list = Array.isArray(current) ? current : current ? [current] : [];

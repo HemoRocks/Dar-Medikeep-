@@ -125,6 +125,14 @@ export const NAVIGATION_SECTIONS = {
         icon: '🩸',
         id: 'blood-donations',
       },
+      // FAMILY: family calendar
+      {
+        nameKey: 'family:nav.calendar',
+        name: 'Calendar',
+        path: '/calendar',
+        icon: '🗓️',
+        id: 'calendar',
+      },
       {
         nameKey: 'sidebarNav.items.visitHistory',
         name: 'Visit History',
