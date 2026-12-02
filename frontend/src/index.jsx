@@ -10,6 +10,11 @@ import { isProduction } from './config/env';
 // Initialize i18n
 import './i18n';
 
+// FAMILY: family edition branding and theme
+import { installFamilyBrand } from './family/brand';
+import './family/liquid-glass.css';
+installFamilyBrand();
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
 

@@ -43,6 +43,19 @@ changes. It is merged into `family` too, so we can use it before upstream does.
 4. When an upstream file must change, keep the edit small and mark it with a
    `FAMILY:` comment so conflicts are easy to spot.
 
+## Family Health branding and theme
+
+- The app name comes from `VITE_NAME` in `frontend/.env.production`. Translation
+  strings that say "MediKeep" are rewritten at runtime by
+  `frontend/src/family/brand.ts`, so no locale files are edited.
+- The One UI style "liquid glass" look lives in `frontend/src/family/theme.js`
+  (extends upstream's Mantine theme) and `frontend/src/family/liquid-glass.css`
+  (CSS layered on top of upstream styles).
+- Upstream files touched, each with a `FAMILY` marker: `App.jsx` (theme import),
+  `index.jsx` (brand + CSS import), `Login.jsx`, `ForceChangePassword.tsx`,
+  `Dashboard.jsx`, `Footer.tsx` (app name), plus `index.html` and
+  `public/manifest.json` (name and colours for the phone home screen).
+
 ## Docker image
 
 The *Family image* workflow builds `ghcr.io/hemorocks/medikeep-family` on every

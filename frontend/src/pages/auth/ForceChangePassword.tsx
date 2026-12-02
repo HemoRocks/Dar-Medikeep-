@@ -10,6 +10,7 @@ import logger from '../../services/logger';
 import { buildLoginPath } from '../../utils/loginRedirect';
 import styles from '../../styles/pages/Login.module.css';
 import '../../components/auth/ChangePasswordModal.css';
+import { APP_NAME } from '../../family/brand'; // FAMILY
 
 /**
  * Forced password change page.
@@ -124,13 +125,12 @@ const ForceChangePassword = () => {
         <h1>
           <img
             src="/medikeep-icon.svg"
-            alt="MediKeep"
+            alt={APP_NAME}
             width={40}
             height={40}
             style={{ verticalAlign: 'middle', marginRight: '8px' }}
           />
-          {/* eslint-disable-next-line i18next/no-literal-string -- brand name */}
-          {'MediKeep'}
+          {APP_NAME /* FAMILY: configurable app name */}
         </h1>
         <h2>{t('settings:security.password.forceChange.title')}</h2>
         <p

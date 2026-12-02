@@ -37,7 +37,7 @@ import 'dayjs/locale/pl';
 import 'dayjs/locale/th';
 import 'dayjs/locale/zh';
 
-import { theme, cssVariablesResolver } from './theme';
+import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';

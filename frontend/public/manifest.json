@@ -1,7 +1,7 @@
 {
-  "short_name": "MediKeep",
-  "name": "MediKeep",
-  "description": "Your personal health record keeper",
+  "short_name": "Family Health",
+  "name": "Family Health",
+  "description": "Our family's health records",
   "icons": [
     {
       "src": "icon-256.png",
@@ -25,8 +25,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#2563eb",
-  "background_color": "#ffffff",
+  "theme_color": "#0a6cff",
+  "background_color": "#eef3fb",
   "orientation": "portrait-primary",
   "categories": ["medical", "health", "productivity"],
   "lang": "en-US",
@@ -37,7 +37,7 @@
       "sizes": "256x256",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "MediKeep Dashboard"
+      "label": "Family Health Dashboard"
     }
   ]
 }

@@ -1,0 +1,477 @@
+/*
+ * FAMILY: Family Health "liquid glass" skin, One UI inspired.
+ *
+ * Layered on top of upstream styles (imported after them in index.jsx), so
+ * upstream CSS stays untouched. Everything is keyed off --fh-* tokens.
+ */
+
+/* ---------- Tokens ---------- */
+:root {
+  --fh-blue: #0a6cff;
+  --fh-blue-rgb: 10, 108, 255;
+  --fh-bg-base: #eef3fb;
+  --fh-bg-image:
+    radial-gradient(60vmax 60vmax at 0% 0%, rgba(10, 108, 255, 0.22), transparent 60%),
+    radial-gradient(50vmax 50vmax at 100% 10%, rgba(0, 196, 180, 0.18), transparent 60%),
+    radial-gradient(55vmax 55vmax at 80% 100%, rgba(255, 128, 170, 0.18), transparent 60%),
+    radial-gradient(45vmax 45vmax at 10% 90%, rgba(140, 110, 255, 0.14), transparent 60%);
+  --fh-glass-bg: rgba(255, 255, 255, 0.62);
+  --fh-glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --fh-glass-border: rgba(255, 255, 255, 0.75);
+  --fh-glass-edge: rgba(15, 23, 41, 0.07);
+  --fh-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --fh-glass-shadow:
+    0 1px 2px rgba(15, 23, 41, 0.04), 0 8px 28px rgba(15, 23, 41, 0.08);
+  --fh-blur: blur(22px) saturate(180%);
+  --fh-text: #0f1729;
+  --fh-text-dim: #4a5568;
+  --fh-radius-card: 28px;
+  --fh-radius-control: 16px;
+
+  /* Upstream variables, retuned */
+  --color-primary: var(--fh-blue);
+  --color-primary-rgb: var(--fh-blue-rgb);
+  --color-primary-dark: #005ee0;
+  --color-primary-light: #78a9ff;
+  --color-primary-text: #005ee0;
+  --color-bg-primary: var(--fh-glass-bg);
+  --color-bg-secondary: transparent;
+  --color-text-primary: var(--fh-text);
+  --color-text-secondary: #1f2a40;
+  --color-text-muted: var(--fh-text-dim);
+  --color-border-light: rgba(15, 23, 41, 0.1);
+  --surface-color: var(--fh-glass-bg);
+  --card-border-radius: var(--fh-radius-card);
+  --card-shadow: var(--fh-glass-shadow);
+  --card-border: 1px solid var(--fh-glass-border);
+  --border-radius-lg: 18px;
+  --border-radius-xl: 22px;
+  --border-radius-2xl: 28px;
+  --form-input-border-radius: var(--fh-radius-control);
+  --form-input-focus-shadow: 0 0 0 4px rgba(10, 108, 255, 0.18);
+}
+
+[data-theme='dark'],
+[data-mantine-color-scheme='dark'] {
+  --fh-blue: #3e91ff;
+  --fh-blue-rgb: 62, 145, 255;
+  --fh-bg-base: #0a0f1d;
+  --fh-bg-image:
+    radial-gradient(60vmax 60vmax at 0% 0%, rgba(30, 110, 255, 0.28), transparent 60%),
+    radial-gradient(50vmax 50vmax at 100% 15%, rgba(0, 170, 160, 0.16), transparent 60%),
+    radial-gradient(55vmax 55vmax at 85% 100%, rgba(190, 70, 160, 0.18), transparent 60%),
+    radial-gradient(45vmax 45vmax at 5% 95%, rgba(110, 80, 255, 0.16), transparent 60%);
+  --fh-glass-bg: rgba(28, 34, 52, 0.58);
+  --fh-glass-bg-strong: rgba(28, 34, 52, 0.85);
+  --fh-glass-border: rgba(255, 255, 255, 0.09);
+  --fh-glass-edge: rgba(0, 0, 0, 0.3);
+  --fh-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --fh-glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 32px rgba(0, 0, 0, 0.35);
+  --fh-text: #eef2fb;
+  --fh-text-dim: #a4afc4;
+
+  --color-primary-text: #78a9ff;
+  --color-text-secondary: #d5dcea;
+  --color-border-light: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Page backdrop ---------- */
+html,
+body {
+  background-color: var(--fh-bg-base) !important;
+}
+
+body {
+  background-image: var(--fh-bg-image) !important;
+  background-attachment: fixed !important;
+  color: var(--fh-text);
+  font-family: var(--mantine-font-family) !important;
+}
+
+/* ---------- Glass surfaces ---------- */
+/* Papers given an explicit colour by upstream (bg prop) keep it */
+.mantine-Card-root:not([style*='background']),
+.mantine-Paper-root:not([style*='background']),
+.dashboard-card,
+.medical-card,
+.stat-card {
+  background: var(--fh-glass-bg) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border: 1px solid var(--fh-glass-border) !important;
+  box-shadow: var(--fh-glass-highlight), var(--fh-glass-shadow) !important;
+}
+
+/* Hero panels painted with the primary colour become glossy blue glass */
+.mantine-Paper-root[style*='primary-color-filled'] {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #2b7bff 0%, #0a6cff 45%, #5b5bff 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 32px rgba(10, 108, 255, 0.3) !important;
+}
+
+/* Glass inside glass gets lighter, not blurrier */
+.mantine-Card-root .mantine-Card-root,
+.mantine-Card-root .mantine-Paper-root,
+.mantine-Paper-root .mantine-Paper-root,
+.mantine-Paper-root .mantine-Card-root {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.35) !important;
+  box-shadow: none !important;
+}
+
+[data-mantine-color-scheme='dark'] .mantine-Card-root .mantine-Card-root,
+[data-mantine-color-scheme='dark'] .mantine-Card-root .mantine-Paper-root,
+[data-mantine-color-scheme='dark'] .mantine-Paper-root .mantine-Paper-root,
+[data-mantine-color-scheme='dark'] .mantine-Paper-root .mantine-Card-root {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Floating layers: menus, selects, popovers, modals, drawers */
+.mantine-Popover-dropdown,
+.mantine-Menu-dropdown,
+.mantine-Combobox-dropdown,
+.mantine-Select-dropdown,
+.mantine-MultiSelect-dropdown,
+.mantine-Modal-content,
+.mantine-Drawer-content,
+.mantine-Notification-root {
+  background: var(--fh-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border: 1px solid var(--fh-glass-border) !important;
+  box-shadow: var(--fh-glass-highlight), 0 20px 60px rgba(15, 23, 41, 0.22) !important;
+}
+
+.mantine-Modal-content,
+.mantine-Drawer-content {
+  border-radius: var(--fh-radius-card) !important;
+}
+
+.mantine-Modal-header,
+.mantine-Drawer-header {
+  background: transparent !important;
+}
+
+.mantine-Modal-overlay,
+.mantine-Drawer-overlay {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Header and navigation ---------- */
+.page-header {
+  background: var(--fh-glass-bg) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border-bottom: 1px solid var(--fh-glass-border) !important;
+  box-shadow: var(--fh-glass-highlight), 0 4px 24px rgba(15, 23, 41, 0.06) !important;
+}
+
+/* Dashboard header: upstream paints it purple; make it glass like the rest */
+.page-header.dashboard-header {
+  border-radius: var(--fh-radius-card);
+  border: 1px solid var(--fh-glass-border) !important;
+  padding: 10px 14px 10px 20px !important;
+}
+
+.page-title,
+.dashboard-header .page-title {
+  color: var(--fh-text) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.dashboard-header .title-icon {
+  background: transparent !important;
+}
+
+/* Round glass buttons in the header (menu, back) */
+.header-mobile-nav-toggle,
+.page-header .back-button {
+  border-radius: 999px !important;
+  background: rgba(var(--fh-blue-rgb), 0.1) !important;
+  border: 1px solid var(--fh-glass-border) !important;
+  color: var(--fh-text) !important;
+}
+
+.header-mobile-nav-toggle .hamburger-line {
+  background: var(--fh-text) !important;
+}
+
+.main-navigation {
+  background: var(--fh-glass-bg) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border-bottom: 1px solid var(--fh-glass-border) !important;
+}
+
+.main-navigation .nav-items a {
+  color: var(--fh-text-dim) !important;
+  border-radius: 999px;
+  border-bottom: none !important;
+  margin: 6px 2px;
+  padding: 0.55rem 1rem !important;
+}
+
+.main-navigation .nav-items a:hover {
+  background: rgba(var(--fh-blue-rgb), 0.08) !important;
+  color: var(--fh-blue) !important;
+}
+
+.main-navigation .nav-items a.active {
+  background: rgba(var(--fh-blue-rgb), 0.14) !important;
+  color: var(--fh-blue) !important;
+}
+
+/* Phone navigation drawer: One UI style grouped list on frosted glass */
+.mobile-navigation {
+  background: var(--fh-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border-left: 1px solid var(--fh-glass-border);
+  border-radius: var(--fh-radius-card) 0 0 var(--fh-radius-card);
+  box-shadow: -12px 0 40px rgba(15, 23, 41, 0.18) !important;
+}
+
+.mobile-navigation-overlay {
+  background: rgba(15, 23, 41, 0.28) !important;
+}
+
+.mobile-nav-header {
+  border-bottom: none !important;
+}
+
+.mobile-section-title {
+  color: var(--fh-text-dim) !important;
+  letter-spacing: 0.06em;
+  padding-inline-start: 12px !important;
+}
+
+.mobile-nav-section {
+  margin: 4px 12px 12px !important;
+  padding: 6px !important;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme='dark'] .mobile-nav-section {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mobile-navigation .mobile-nav-item {
+  text-align: start !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  color: var(--fh-text) !important;
+  font-size: 15px !important;
+}
+
+.mobile-navigation .mobile-nav-item:hover {
+  background: rgba(var(--fh-blue-rgb), 0.08) !important;
+}
+
+.mobile-navigation .mobile-nav-item.active {
+  background: rgba(var(--fh-blue-rgb), 0.14) !important;
+  color: var(--fh-blue) !important;
+}
+
+/* ---------- Controls ---------- */
+.mantine-Input-input,
+.mantine-InputBase-input,
+.mantine-TextInput-input,
+.mantine-PasswordInput-input,
+.mantine-Select-input,
+.mantine-Textarea-input {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: var(--fh-radius-control);
+  border-color: var(--input-bd);
+}
+
+[data-mantine-color-scheme='dark'] .mantine-Input-input,
+[data-mantine-color-scheme='dark'] .mantine-InputBase-input,
+[data-mantine-color-scheme='dark'] .mantine-TextInput-input,
+[data-mantine-color-scheme='dark'] .mantine-PasswordInput-input,
+[data-mantine-color-scheme='dark'] .mantine-Select-input,
+[data-mantine-color-scheme='dark'] .mantine-Textarea-input {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mantine-Button-root {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.mantine-Button-root:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.mantine-Button-root[data-variant='filled'] {
+  box-shadow: 0 6px 18px rgba(var(--fh-blue-rgb), 0.3);
+}
+
+.mantine-SegmentedControl-root {
+  background: rgba(15, 23, 41, 0.06) !important;
+}
+
+[data-mantine-color-scheme='dark'] .mantine-SegmentedControl-root {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Tables sit on glass, so their rows should not paint solid white */
+.mantine-Table-table,
+.mantine-Table-thead,
+.mantine-Table-tr {
+  background: transparent;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  background: transparent !important;
+  border-top: none !important;
+}
+
+/* ---------- Phones: One UI reachability and touch targets ---------- */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 0.75rem 1rem !important;
+    min-height: 64px !important;
+  }
+
+  /* One UI: big title on the left, actions on the right */
+  .page-header .header-left:empty {
+    display: none !important;
+  }
+
+  .page-header .header-center {
+    justify-content: flex-start !important;
+  }
+
+  .page-header .header-right {
+    flex: 0 0 auto !important;
+  }
+
+  .page-header .header-left:not(:empty) {
+    flex: 0 0 auto !important;
+    margin-inline-end: 10px;
+  }
+
+  /* Back button becomes a round chevron; its label stays for screen readers */
+  .page-header .back-button {
+    font-size: 0 !important;
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page-header .back-button::before {
+    content: '\2039';
+    font-size: 28px;
+    line-height: 1;
+    margin-top: -3px;
+  }
+
+  [dir='rtl'] .page-header .back-button::before {
+    content: '\203A';
+  }
+
+  .page-header .page-title {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .page-title,
+  .dashboard-header .page-title {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+  }
+
+  .mantine-Card-root,
+  .mantine-Paper-root {
+    border-radius: 24px !important;
+  }
+
+  .mantine-Button-root {
+    min-height: 44px;
+  }
+
+  .mantine-Modal-content {
+    border-radius: 28px 28px 0 0 !important;
+  }
+}
+
+/* Respect users who ask for less transparency or motion */
+@media (prefers-reduced-transparency: reduce) {
+  .mantine-Card-root,
+  .mantine-Paper-root,
+  .page-header,
+  .main-navigation {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--fh-glass-bg-strong) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Button-root {
+    transition: none;
+  }
+}
+
+/* ---------- Sign-in and account pages ---------- */
+[class*='loginContainer'] {
+  --login-bg-gradient: var(--fh-bg-image), var(--fh-bg-base) !important;
+  --login-btn-gradient: linear-gradient(135deg, #2b7bff 0%, #0a6cff 55%, #3d5bff 100%) !important;
+  --login-shadow: var(--fh-glass-highlight), var(--fh-glass-shadow) !important;
+}
+
+[class*='loginContainer']::after {
+  display: none !important;
+}
+
+[class*='loginForm'] {
+  background: var(--fh-glass-bg) !important;
+  -webkit-backdrop-filter: var(--fh-blur);
+  backdrop-filter: var(--fh-blur);
+  border: 1px solid var(--fh-glass-border) !important;
+  border-radius: var(--fh-radius-card) !important;
+}
+
+[class*='loginContainer'] [class*='loginHeader'] h1 {
+  color: var(--fh-text) !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+[class*='loginContainer'] [class*='inputWrapper'] input {
+  border-radius: var(--fh-radius-control) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-theme='dark'] [class*='loginContainer'] [class*='inputWrapper'] input {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+[class*='loginContainer'] button[class*='submitBtn'],
+[class*='loginContainer'] button[class*='createUserBtn'],
+[class*='loginContainer'] button[class*='ssoBtn'] {
+  border-radius: 999px !important;
+}
+
+[class*='loginContainer'] button[class*='submitBtn'] {
+  box-shadow: 0 8px 22px rgba(var(--fh-blue-rgb), 0.35) !important;
+}

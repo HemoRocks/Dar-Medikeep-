@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLatestVersion } from '../../hooks/useLatestVersion';
 import UpdateAvailableLabel from './UpdateAvailableLabel';
+import { APP_NAME } from '../../family/brand'; // FAMILY
 
 interface FooterProps {
   className?: string;
@@ -32,7 +33,7 @@ const Footer: React.FC<FooterProps> = ({ className = '' }) => {
       <Group justify="center" gap="xs">
         <Text size="sm" c="dimmed">
           {/* eslint-disable-next-line i18next/no-literal-string -- brand name with copyright */}
-          {`© ${currentYear} MediKeep`}
+          {`© ${currentYear} ${APP_NAME}`}
         </Text>
         <UpdateAvailableLabel version={latestVersion} size="sm" />
         <Text size="sm" c="dimmed">

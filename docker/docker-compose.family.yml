@@ -10,3 +10,5 @@ services:
     image: ghcr.io/hemorocks/medikeep-family:${MEDIKEEP_TAG:-latest}
     environment:
       TZ: ${TZ:-Asia/Dubai}
+      # Name shown in authenticator apps for two-factor sign-in
+      TOTP_ISSUER: ${TOTP_ISSUER:-Family Health}
