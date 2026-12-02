@@ -65,6 +65,25 @@ medications etc. come from the visit itself; no database changes. Code:
 `frontend/src/family/calendar/`. Family-only strings live in the `family`
 i18n namespace in `frontend/src/family/i18n.ts`.
 
+## Arabic and right-to-left
+
+Built on `feat/arabic-rtl` (cut from upstream `main`, so it can be offered
+upstream as a PR) and merged into `family`. It adds:
+
+- `ar` as a language, with every namespace translated in
+  `frontend/public/locales/ar/`. Layout flips through Mantine's
+  DirectionProvider and CSS logical properties (`inset-inline-*`,
+  `margin-inline-*`); side drawers use `LogicalDrawer`.
+- Arabic PDF reports: `app/services/report_rtl.py` joins letters
+  (arabic-reshaper) and reorders lines (python-bidi), mirrors tables and
+  page headers. It switches on per report via a ContextVar, so other
+  languages are untouched. The image installs `fonts-dejavu-core`, whose
+  DejaVu Sans has the Arabic glyphs.
+- Family-only strings get their Arabic in `frontend/src/family/i18n.ts`.
+
+Dates in Arabic follow dayjs's `ar` locale, which uses Arabic-Indic digits
+in some formats.
+
 ## Docker image
 
 The *Family image* workflow builds `ghcr.io/hemorocks/medikeep-family` on every
