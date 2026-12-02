@@ -178,7 +178,7 @@
 
 .inputIconPrefix {
   position: absolute;
-  left: 0.9rem;
+  inset-inline-start: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-primary-light);
@@ -190,7 +190,7 @@
 
 .inputIconSuffix {
   position: absolute;
-  right: 0.9rem;
+  inset-inline-end: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-primary-light);
@@ -355,8 +355,8 @@
   content: '';
   position: absolute;
   top: 50%;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   height: 1px;
   background: var(--color-border-light);
 }
@@ -387,7 +387,7 @@
 .loginFooter {
   position: fixed;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   padding: var(--spacing-xl) 0;
   text-align: center;

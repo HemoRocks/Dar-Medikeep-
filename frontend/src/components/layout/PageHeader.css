@@ -187,14 +187,14 @@
   display: flex !important;
   align-items: center !important;
   gap: clamp(0.25rem, 1vw, 0.75rem) !important;
-  margin-left: clamp(0.5rem, 2vw, 1rem) !important;
-  padding-left: clamp(0.5rem, 2vw, 1rem) !important;
-  border-left: 1px solid rgba(0, 0, 0, 0.1) !important;
+  margin-inline-start: clamp(0.5rem, 2vw, 1rem) !important;
+  padding-inline-start: clamp(0.5rem, 2vw, 1rem) !important;
+  border-inline-start: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 
 /* Medical page global actions */
 .medical-page-header .global-actions {
-  border-left: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 
 .global-actions .settings-button,
@@ -359,7 +359,7 @@
   display: none;
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  inset-inline-end: 20px;
   z-index: 1000;
 }
 
@@ -413,7 +413,7 @@
   width: clamp(280px, 85vw, 400px);
   max-width: 90vw;
   background: var(--color-bg-primary);
-  border-left: 1px solid var(--color-border-light);
+  border-inline-start: 1px solid var(--color-border-light);
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   transform: translateX(100%);
@@ -430,7 +430,7 @@
 .nav-overlay {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 100vh;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);

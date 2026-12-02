@@ -704,7 +704,7 @@ const PatientSharingModal = ({ opened, onClose, patient, onShareUpdate }) => {
         {pendingInvitations.length > 0 && (
           <div>
             <Title order={5} mb="md">
-              <IconClock size="1rem" style={{ marginRight: 8 }} />
+              <IconClock size="1rem" style={{ marginInlineEnd: 8 }} />
               {t('manager.pendingInvitationsCount', {
                 count: pendingInvitations.length,
               })}
@@ -771,7 +771,7 @@ const PatientSharingModal = ({ opened, onClose, patient, onShareUpdate }) => {
         {/* Existing Shares */}
         <div>
           <Title order={5} mb="md">
-            <IconUsers size="1rem" style={{ marginRight: 8 }} />
+            <IconUsers size="1rem" style={{ marginInlineEnd: 8 }} />
             {t('sharing.currentlySharedWith')} ({shares.length})
           </Title>
 

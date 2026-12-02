@@ -1,0 +1,322 @@
+{
+  "builder": {
+    "buttons": {
+      "addRecords": "إضافة سجلات طبية",
+      "clearSelections": "مسح كل التحديدات",
+      "generateReportSummary": "إنشاء التقرير ({{summary}})",
+      "selectAll": "تحديد كل السجلات",
+      "selectAllRecordTypes": "تحديد كل أنواع السجلات"
+    },
+    "configuration": {
+      "description": "اختر ما تريد تضمينه وحدّد العناصر أدناه، ثم أنشئ تقريرك. يمكنك أيضاً تحميل قالب محفوظ أو تعديل إعدادات التقرير هنا.",
+      "title": "إعدادات التقرير"
+    },
+    "counts": {
+      "charts_one": "رسم بياني واحد ({{count}})",
+      "charts_other": "{{count}} رسوم بيانية",
+      "charts_zero": "{{count}} رسوم بيانية",
+      "charts_two": "رسمان بيانيان ({{count}})",
+      "charts_few": "{{count}} رسوم بيانية",
+      "charts_many": "{{count}} رسوم بيانية"
+    },
+    "flow": {
+      "chartsDescription": "أضف العلامات الحيوية أو فحوصات المختبر التي تريد عرضها كرسم بياني عبر الزمن.",
+      "chooseDescription": "بدّل بين السجلات الطبية والرسوم البيانية للاتجاهات. يمكن أن يتضمن التقرير الواحد كليهما.",
+      "chooseTitle": "1. اختر ما تريد تضمينه",
+      "generateDescription": "راجع اختياراتك ثم أنشئ التقرير.",
+      "generateTitle": "3. إنشاء التقرير",
+      "recordsDescription": "اختر تبويب نوع السجل، ثم فعّل السجلات التي تريدها، أو حدّد الكل دفعة واحدة.",
+      "selectTitle": "2. تحديد العناصر"
+    },
+    "icon": "📊",
+    "loading": "جارٍ تحميل منشئ التقارير...",
+    "noData": {
+      "description": "أضف بعض السجلات الطبية أولاً لاستخدام منشئ التقارير.",
+      "title": "لا توجد بيانات طبية"
+    },
+    "notifications": {
+      "noRecordsFound": "لم يُعثر على سجلات",
+      "noRecordsFoundMessage": "لم يُعثر على أي سجلات للتقرير.",
+      "templateLoaded": "تم تحميل القالب",
+      "templateLoadedMessage": "تم تحميل القالب «{{name}}»."
+    },
+    "progress": {
+      "recordsSelected": "السجلات المحددة"
+    },
+    "settingsModal": {
+      "includeHeaderFooter": {
+        "description": "طباعة اسم التقرير في أعلى كل صفحة، ورقم الصفحة والتاريخ في أسفلها",
+        "label": "تضمين الترويسة والتذييل"
+      },
+      "includePatientInfo": {
+        "description": "إضافة المعلومات الشخصية ومعلومات الاتصال",
+        "label": "تضمين معلومات المريض"
+      },
+      "includeProfilePicture": {
+        "description": "إضافة صورة المريض إلى ترويسة التقرير",
+        "label": "تضمين الصورة الشخصية"
+      },
+      "includeSummary": {
+        "description": "إضافة قسم النظرة العامة والإحصاءات",
+        "label": "تضمين إحصاءات ملخصة"
+      },
+      "reportTitle": {
+        "label": "عنوان التقرير"
+      },
+      "title": "إعدادات التقرير"
+    },
+    "title": "منشئ التقارير المخصصة",
+    "trendCharts": {
+      "dateFrom": "من",
+      "dateTo": "إلى",
+      "emptyState": "لا تتوفر بيانات اتجاهات. أضف علامات حيوية أو نتائج مختبر لتفعيل رسوم الاتجاهات.",
+      "labTestCharts": {
+        "description": "ابحث عن فحوصات المختبر واخترها لعرضها",
+        "resultCount": "{{count}} نتيجة",
+        "resultCount_one": "نتيجة واحدة ({{count}})",
+        "resultCount_other": "{{count}} نتائج",
+        "resultCount_zero": "{{count}} نتائج",
+        "resultCount_two": "نتيجتان ({{count}})",
+        "resultCount_few": "{{count}} نتائج",
+        "resultCount_many": "{{count}} نتائج",
+        "searchPlaceholder": "ابحث في فحوصات المختبر...",
+        "title": "رسوم فحوصات المختبر"
+      },
+      "legacyUnitWarning": "الوحدة غير محددة، وقد تجمع النتائج بين عدة وحدات. أعد اختيار هذا الفحص مع وحدة محددة.",
+      "maxReached": "تم بلوغ الحد الأقصى وهو 10 رسوم بيانية",
+      "recordCount": "{{count}} سجل",
+      "recordCount_one": "سجل واحد ({{count}})",
+      "recordCount_other": "{{count}} سجلات",
+      "recordCount_zero": "{{count}} سجلات",
+      "recordCount_two": "سجلان ({{count}})",
+      "recordCount_few": "{{count}} سجلات",
+      "recordCount_many": "{{count}} سجلات",
+      "removeChart": "إزالة رسم {{name}}",
+      "selectedCharts": "الرسوم المحددة ({{count}})",
+      "selectedCharts_one": "الرسوم المحددة ({{count}})",
+      "selectedCharts_other": "الرسوم المحددة ({{count}})",
+      "selectedCharts_zero": "الرسوم المحددة ({{count}})",
+      "selectedCharts_two": "الرسوم المحددة ({{count}})",
+      "selectedCharts_few": "الرسوم المحددة ({{count}})",
+      "selectedCharts_many": "الرسوم المحددة ({{count}})",
+      "vitalCharts": {
+        "description": "اختر العلامات الحيوية لعرضها",
+        "title": "رسوم العلامات الحيوية"
+      }
+    },
+    "filters": {
+      "title": "عوامل التصفية",
+      "description": "لا يمكن تحديد إلا السجلات المطابقة لهذه العوامل أدناه. تُحفظ عوامل التصفية مع القوالب.",
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
+      "invalidRange": "يجب أن يكون تاريخ الانتهاء في يوم البدء أو بعده",
+      "tags": "الوسوم",
+      "tagsPlaceholder": "أضف وسوماً للتصفية...",
+      "note": "يطابق السجل إذا كان يحمل أياً من الوسوم. تُستبعد السجلات بلا تاريخ عند تحديد تاريخ. تستخدم رسوم الاتجاهات تواريخها الخاصة.",
+      "chips": {
+        "dateBetween": "من {{start}} إلى {{end}}",
+        "dateFrom": "من {{date}}",
+        "dateUntil": "حتى {{date}}",
+        "none": "لا توجد عوامل تصفية",
+        "remove": "إزالة عامل التصفية {{name}}"
+      }
+    },
+    "matchingCount": {
+      "loading": "جارٍ عدّ السجلات المطابقة...",
+      "none": "لا توجد سجلات تطابق التحديد وعوامل التصفية الحالية. عدّلها لإنشاء تقرير.",
+      "result": "سيتضمن التقرير {{count}} سجل",
+      "result_one": "سيتضمن التقرير سجلاً واحداً ({{count}})",
+      "result_other": "سيتضمن التقرير {{count}} سجلات",
+      "result_zero": "سيتضمن التقرير {{count}} سجلات",
+      "result_two": "سيتضمن التقرير سجلين ({{count}})",
+      "result_few": "سيتضمن التقرير {{count}} سجلات",
+      "result_many": "سيتضمن التقرير {{count}} سجلات"
+    },
+    "recordsPanel": {
+      "title": "تحديد السجلات للتقرير",
+      "filtering": "جارٍ تصفية البيانات..."
+    }
+  },
+  "categories": {
+    "clearSelection": "مسح التحديد",
+    "hideRecords": "إخفاء السجلات",
+    "noCategories": "لا توجد فئات",
+    "noCategoriesDescription": "لا تتوفر فئات بيانات طبية لإنشاء التقارير.",
+    "noRecords": "لا توجد سجلات",
+    "recordCount": "{{count}} سجل",
+    "recordCount_one": "سجل واحد ({{count}})",
+    "recordCount_other": "{{count}} سجلات",
+    "recordCount_zero": "{{count}} سجلات",
+    "recordCount_two": "سجلان ({{count}})",
+    "recordCount_few": "{{count}} سجلات",
+    "recordCount_many": "{{count}} سجلات",
+    "selected": "{{count}} محدد",
+    "selected_one": "{{count}} محدد",
+    "selected_other": "{{count}} محددة",
+    "selected_zero": "{{count}} محددة",
+    "selected_two": "{{count}} محددة",
+    "selected_few": "{{count}} محددة",
+    "selected_many": "{{count}} محددة",
+    "showRecords": "عرض السجلات",
+    "showingFirst": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_one": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_other": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_zero": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_two": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_few": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "showingFirst_many": "عرض أول {{count}} سجلات. توجد سجلات أخرى لم تُعرض حفاظاً على الأداء.",
+    "totalCount": "الإجمالي {{count}}",
+    "totalCount_one": "الإجمالي {{count}}",
+    "totalCount_other": "الإجمالي {{count}}",
+    "totalCount_zero": "الإجمالي {{count}}",
+    "totalCount_two": "الإجمالي {{count}}",
+    "totalCount_few": "الإجمالي {{count}}",
+    "totalCount_many": "الإجمالي {{count}}"
+  },
+  "export": {
+    "availableData": {
+      "moreItems_one": "عنصر آخر ({{count}})",
+      "moreItems_other": "{{count}} عناصر أخرى",
+      "moreItems_zero": "{{count}} عناصر أخرى",
+      "moreItems_two": "عنصران آخران ({{count}})",
+      "moreItems_few": "{{count}} عناصر أخرى",
+      "moreItems_many": "{{count}} عناصر أخرى",
+      "title": "البيانات المتاحة"
+    },
+    "buttons": {
+      "bulkExport": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "bulkExport_one": "تصدير نوع واحد ({{count}}) كملف ZIP",
+      "bulkExport_other": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "bulkExport_zero": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "bulkExport_two": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "bulkExport_few": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "bulkExport_many": "تصدير {{count}} أنواع دفعة واحدة كملف ZIP",
+      "creatingZip": "جارٍ إنشاء ملف ZIP...",
+      "exportAs": "تصدير {{scope}} بصيغة {{format}}",
+      "exporting": "جارٍ التصدير...",
+      "goToDashboard": "الذهاب إلى لوحة التحكم",
+      "refreshPage": "تحديث الصفحة"
+    },
+    "configuration": {
+      "bulkSelection": {
+        "label": "اختر أنواع البيانات للتصدير الجماعي"
+      },
+      "dataToExport": {
+        "label": "البيانات المراد تصديرها",
+        "placeholder": "اختر نوع البيانات"
+      },
+      "dateRange": {
+        "endDate": "تاريخ الانتهاء (اختياري)",
+        "startDate": "تاريخ البدء (اختياري)"
+      },
+      "format": {
+        "label": "صيغة التصدير",
+        "placeholder": "اختر الصيغة"
+      },
+      "includeFiles": "تضمين الملفات المرفقة (ينشئ ملف ZIP)",
+      "includePatientInfo": {
+        "description": "ألغِ التحديد لاستبعاد التفاصيل الشخصية للمريض حفاظاً على الخصوصية",
+        "label": "تضمين معلومات المريض (الاسم والبيانات الشخصية وغيرها)"
+      },
+      "title": "إعدادات التصدير"
+    },
+    "description": "نزّل بياناتك الطبية بصيغ متعددة للنسخ الاحتياطي أو لمشاركتها مع مقدمي الرعاية الصحية",
+    "errors": {
+      "bulkExportFailed": "فشل التصدير الجماعي: {{message}}",
+      "bulkInvalidSettings": "يرجى مراجعة إعدادات التصدير الجماعي. تأكد من اختيار نوع بيانات واحد على الأقل وصيغة صحيحة.",
+      "bulkNoDataFound": "لا توجد بيانات تطابق معايير التصدير المحددة. جرّب أنواع بيانات أخرى أو عدّل الفترة الزمنية.",
+      "exportFailed": "فشل التصدير: {{message}}",
+      "invalidSettings": "يرجى مراجعة إعدادات التصدير. تأكد من اختيار نوع بيانات وصيغة صحيحين.",
+      "loadFailed": "تعذّر تحميل بيانات التصدير: {{message}}",
+      "noActivePatient": "لم يتم اختيار ملف مريض حالياً. يرجى اختيار مريض من لوحة التحكم لاستخدام ميزة التصدير.",
+      "noDataFound": "لا توجد بيانات تطابق معايير التصدير المحددة. جرّب نوع بيانات أو فترة زمنية أخرى.",
+      "noDataType": "يرجى اختيار نوع بيانات واحد على الأقل للتصدير الجماعي",
+      "sessionExpired": "انتهت جلستك. يرجى تحديث الصفحة أو تسجيل الدخول مجدداً لاستخدام ميزات التصدير.",
+      "validationFailed": "{{errors}}"
+    },
+    "exportMode": {
+      "bulkDescription": "تصدير عدة أنواع بيانات معاً في ملف ZIP مع ملفاتها المرفقة",
+      "bulkExport": "تصدير جماعي",
+      "singleDescription": "تصدير نوع بيانات واحد بالصيغة التي تختارها",
+      "singleExport": "تصدير فردي",
+      "title": "طريقة التصدير"
+    },
+    "icon": "📤",
+    "information": {
+      "bulk": {
+        "description": "ينشئ ملف ZIP يحتوي على عدة أنواع بيانات بالصيغة التي تختارها لنسخة احتياطية شاملة.",
+        "title": "التصدير الجماعي:"
+      },
+      "csv": {
+        "description": "قيم مفصولة بفواصل تناسب برامج الجداول مثل Excel أو Google Sheets.",
+        "title": "صيغة CSV:"
+      },
+      "fileAttachments": {
+        "description": "تُضاف الملفات المرفقة بالسجلات المصدّرة إلى أرشيف ZIP: دائماً في التصدير الجماعي، وفي التصدير الفردي عند تحديد خيار الملفات المرفقة.",
+        "title": "الملفات المرفقة:"
+      },
+      "json": {
+        "description": "صيغة بيانات منظمة قابلة للقراءة آلياً، مثالية للاستيراد إلى أنظمة أو تطبيقات أخرى.",
+        "title": "صيغة JSON:"
+      },
+      "pdf": {
+        "description": "صيغة مستند سهلة القراءة، مثالية للطباعة أو المشاركة مع مقدمي الرعاية الصحية.",
+        "title": "صيغة PDF:"
+      },
+      "title": "معلومات التصدير"
+    },
+    "loading": "جارٍ تحميل خيارات التصدير...",
+    "scopes": {
+      "all": "كل السجلات",
+      "encounters": "الزيارات"
+    },
+    "success": {
+      "bulkExportComplete": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "bulkExportComplete_one": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على نوع بيانات واحد ({{count}}).",
+      "bulkExportComplete_other": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "bulkExportComplete_zero": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "bulkExportComplete_two": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "bulkExportComplete_few": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "bulkExportComplete_many": "اكتمل التصدير الجماعي بنجاح! تم تنزيل ملف ZIP يحتوي على {{count}} أنواع بيانات.",
+      "exportComplete": "اكتمل التصدير بنجاح! تم تنزيل ملف {{format}}."
+    },
+    "title": "تصدير السجلات الصحية"
+  },
+  "templates": {
+    "categories": "{{count}} فئات",
+    "categories_one": "فئة واحدة ({{count}})",
+    "categories_other": "{{count}} فئات",
+    "categories_zero": "{{count}} فئات",
+    "categories_two": "فئتان ({{count}})",
+    "categories_few": "{{count}} فئات",
+    "categories_many": "{{count}} فئات",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا القالب؟",
+    "deletedMessage": "تم حذف القالب «{{name}}».",
+    "deletedTitle": "تم حذف القالب",
+    "descriptionPlaceholder": "وصف اختياري",
+    "editTemplate": "تعديل القالب",
+    "loadTemplate": "تحميل القالب",
+    "manageTemplates": "إدارة القوالب",
+    "moreTemplates": "... و{{count}} قوالب أخرى",
+    "moreTemplates_one": "... وقالب آخر ({{count}})",
+    "moreTemplates_other": "... و{{count}} قوالب أخرى",
+    "moreTemplates_zero": "... و{{count}} قوالب أخرى",
+    "moreTemplates_two": "... و{{count}} قوالب أخرى",
+    "moreTemplates_few": "... و{{count}} قوالب أخرى",
+    "moreTemplates_many": "... و{{count}} قوالب أخرى",
+    "namePlaceholder": "أدخل اسم القالب",
+    "nameRequired": "اسم القالب مطلوب.",
+    "noSaved": "لا توجد قوالب محفوظة",
+    "noSelectionsMessage": "يرجى تحديد سجل واحد على الأقل قبل حفظ القالب.",
+    "noSelectionsTitle": "لم يتم تحديد سجلات",
+    "records": "{{count}} سجلات",
+    "reportTemplates": "قوالب التقارير",
+    "saveAsNew": "حفظ كقالب جديد",
+    "saveAsTemplate": "حفظ كقالب",
+    "saveDescription": "سيحفظ هذا القالب إعدادات التقرير الحالية والسجلات والرسوم البيانية المحددة.",
+    "savedTemplates": "القوالب المحفوظة",
+    "saveModalTitle": "حفظ قالب التقرير",
+    "updateCurrent": "تحديث «{{name}}»",
+    "updateTemplate": "تحديث القالب"
+  }
+}

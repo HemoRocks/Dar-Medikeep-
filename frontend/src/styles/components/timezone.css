@@ -35,7 +35,7 @@
   font-size: 0.75rem;
   color: #6b7280;
   font-weight: normal;
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
 }
 
 /* Timezone hints for datetime inputs */
@@ -46,7 +46,7 @@
 .datetime-input-group::after {
   content: attr(data-timezone);
   position: absolute;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
   font-size: 0.75rem;
@@ -65,7 +65,7 @@
 
 .medical-card-dates .date-item strong {
   color: #374151;
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 /* Responsive Design */

@@ -483,7 +483,7 @@ const FamilyHistorySharingModal = ({
                             <Text size="xs" c="dimmed" italic>
                               <IconMessageCircle
                                 size="0.8rem"
-                                style={{ marginRight: 4 }}
+                                style={{ marginInlineEnd: 4 }}
                               />
                               &ldquo;{share.sharing_note}&rdquo;
                             </Text>

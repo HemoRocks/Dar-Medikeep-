@@ -198,7 +198,7 @@ const PaperlessUploadStatus = ({
 
       {/* Detailed status message */}
       {showDetailedStatus && (
-        <Text size="xs" c="dimmed" ml={28}>
+        <Text size="xs" c="dimmed" ms={28}>
           {detailedMessage}
         </Text>
       )}
@@ -208,7 +208,7 @@ const PaperlessUploadStatus = ({
         storageBackend === 'paperless' &&
         documentId &&
         showDetailedStatus && (
-          <Text size="xs" c="dimmed" ml={28}>
+          <Text size="xs" c="dimmed" ms={28}>
             {/* eslint-disable-next-line i18next/no-literal-string -- technical ID display */}
             {'Document ID: '}
             {documentId}

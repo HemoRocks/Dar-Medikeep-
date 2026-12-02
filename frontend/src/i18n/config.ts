@@ -129,4 +129,16 @@ i18n
     },
   });
 
+// Right-to-left languages (Arabic) need <html dir="rtl"> so the browser, the
+// CSS logical properties and Mantine's DirectionProvider all flip the layout.
+export const applyDocumentDirection = (lng?: string) => {
+  if (typeof document === 'undefined') return;
+  const language = lng || i18n.resolvedLanguage || i18n.language || 'en';
+  document.documentElement.dir = i18n.dir(language);
+  document.documentElement.lang = language;
+};
+
+i18n.on('languageChanged', applyDocumentDirection);
+applyDocumentDirection();
+
 export default i18n;

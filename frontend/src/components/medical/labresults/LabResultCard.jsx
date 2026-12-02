@@ -52,7 +52,7 @@ const LabResultCard = React.memo(
         badges.push({
           label: (
             <>
-              <IconFlask size={10} style={{ marginRight: 3, verticalAlign: 'middle' }} />
+              <IconFlask size={10} style={{ marginInlineEnd: 3, verticalAlign: 'middle' }} />
               {t('labresults:stackedView.panel', 'Panel')}
             </>
           ),

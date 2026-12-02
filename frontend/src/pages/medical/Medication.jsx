@@ -561,7 +561,7 @@ const Medication = () => {
             <Text size="sm" fw={500} c="dimmed">
               <IconFilter
                 size={16}
-                style={{ verticalAlign: 'middle', marginRight: 4 }}
+                style={{ verticalAlign: 'middle', marginInlineEnd: 4 }}
               />
               {t('medications.quickFilter', 'Quick Filter')}:
             </Text>
@@ -577,7 +577,7 @@ const Medication = () => {
               }
             >
               {t('medications.allTypes', 'All Types')}
-              <Badge size="xs" ml={4} variant="filled" color="dark">
+              <Badge size="xs" ms={4} variant="filled" color="dark">
                 {medications.length}
               </Badge>
             </Button>
@@ -598,7 +598,7 @@ const Medication = () => {
               }
             >
               {t('medications.types.prescription')}
-              <Badge size="xs" ml={4} variant="filled" color="dark">
+              <Badge size="xs" ms={4} variant="filled" color="dark">
                 {
                   medications.filter(
                     m => m.medication_type === MEDICATION_TYPES.PRESCRIPTION
@@ -622,7 +622,7 @@ const Medication = () => {
               }
             >
               {t('medications.types.supplement')}
-              <Badge size="xs" ml={4} variant="filled" color="dark">
+              <Badge size="xs" ms={4} variant="filled" color="dark">
                 {
                   medications.filter(
                     m => m.medication_type === MEDICATION_TYPES.SUPPLEMENT
@@ -645,7 +645,7 @@ const Medication = () => {
               }
             >
               {t('medications.types.otc')}
-              <Badge size="xs" ml={4} variant="filled" color="dark">
+              <Badge size="xs" ms={4} variant="filled" color="dark">
                 {
                   medications.filter(
                     m => m.medication_type === MEDICATION_TYPES.OTC
@@ -669,7 +669,7 @@ const Medication = () => {
               }
             >
               {t('medications.types.herbal')}
-              <Badge size="xs" ml={4} variant="filled" color="dark">
+              <Badge size="xs" ms={4} variant="filled" color="dark">
                 {
                   medications.filter(
                     m => m.medication_type === MEDICATION_TYPES.HERBAL

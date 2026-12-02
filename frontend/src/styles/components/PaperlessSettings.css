@@ -196,12 +196,12 @@
 }
 
 .paperless-token-input-group .paperless-form-input {
-  padding-right: 3rem;
+  padding-inline-end: 3rem;
 }
 
 .paperless-token-toggle {
   position: absolute;
-  right: 0.75rem;
+  inset-inline-end: 0.75rem;
   background: none;
   border: none;
   font-size: 1.125rem;
@@ -304,7 +304,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-left: 2rem;
+  margin-inline-start: 2rem;
 }
 
 .paperless-storage-option-header {
@@ -338,7 +338,7 @@
 }
 
 .paperless-storage-radio {
-  margin-right: 0.75rem;
+  margin-inline-end: 0.75rem;
   cursor: pointer;
 }
 

@@ -26,6 +26,7 @@ const PLURAL_CATEGORIES = {
   ru: ['one', 'few', 'many', 'other'],
   th: ['other'],
   zh: ['other'],
+  ar: ['zero', 'one', 'two', 'few', 'many', 'other'],
 };
 
 // Only `one` and `other` are required. `few`/`many` are accepted but not

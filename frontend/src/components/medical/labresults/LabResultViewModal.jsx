@@ -416,7 +416,7 @@ const LabResultViewModal = ({
                               <Text>
                                 {labResult.value}
                                 {labResult.unit && (
-                                  <Text span size="sm" c="dimmed" ml={4}>
+                                  <Text span size="sm" c="dimmed" ms={4}>
                                     {labResult.unit}
                                   </Text>
                                 )}

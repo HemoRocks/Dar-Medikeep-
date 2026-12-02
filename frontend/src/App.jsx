@@ -14,7 +14,11 @@ import './i18n';
 import { useTranslation } from 'react-i18next';
 
 // Mantine
-import { MantineProvider } from '@mantine/core';
+import {
+  DirectionProvider,
+  MantineProvider,
+  useDirection,
+} from '@mantine/core';
 import { DatesProvider } from '@mantine/dates';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -35,6 +39,7 @@ import 'dayjs/locale/sv';
 import 'dayjs/locale/nl';
 import 'dayjs/locale/pl';
 import 'dayjs/locale/th';
+import 'dayjs/locale/ar';
 import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './theme';
@@ -229,6 +234,7 @@ function NavigationTracker() {
 // Component to handle theme-aware toast notifications
 function ThemedToastContainer() {
   const { theme } = useTheme();
+  const { i18n } = useTranslation(undefined, { useSuspense: false });
 
   return (
     <ToastContainer
@@ -237,7 +243,7 @@ function ThemedToastContainer() {
       hideProgressBar={false}
       newestOnTop={false}
       closeOnClick
-      rtl={false}
+      rtl={i18n.dir() === 'rtl'}
       pauseOnFocusLoss
       draggable
       pauseOnHover
@@ -331,6 +337,17 @@ function WhatsNewTrigger() {
   );
 }
 
+// Keeps Mantine's direction in step with the UI language (Arabic is RTL).
+function DirectionSync() {
+  const { i18n } = useTranslation(undefined, { useSuspense: false });
+  const { setDirection } = useDirection();
+  const dir = i18n.dir(i18n.resolvedLanguage || i18n.language);
+  useEffect(() => {
+    setDirection(dir);
+  }, [dir, setDirection]);
+  return null;
+}
+
 // Bridge: reads theme from ThemeContext, passes forceColorScheme to MantineProvider
 // so both CSS variables and Mantine switch in the same render - no flash.
 function ThemedMantineProvider({ children }) {
@@ -339,20 +356,23 @@ function ThemedMantineProvider({ children }) {
   // so there's no reason to suspend this high-tree component during language changes.
   const { i18n } = useTranslation(undefined, { useSuspense: false });
   return (
-    <MantineProvider
-      theme={theme}
-      forceColorScheme={colorScheme}
-      cssVariablesResolver={cssVariablesResolver}
-    >
-      {/* Above every dialog (2000-4000), so a message raised while one is open is seen */}
-      <Notifications zIndex={5000} />
-      <ResponsiveProvider>
-        <DatesProvider settings={{ locale: i18n.language }}>
-          {/* Hosts create dialogs opened from inside other dialogs */}
-          <InlineCreateProvider>{children}</InlineCreateProvider>
-        </DatesProvider>
-      </ResponsiveProvider>
-    </MantineProvider>
+    <DirectionProvider initialDirection={i18n.dir(i18n.language)}>
+      <MantineProvider
+        theme={theme}
+        forceColorScheme={colorScheme}
+        cssVariablesResolver={cssVariablesResolver}
+      >
+        <DirectionSync />
+        {/* Above every dialog (2000-4000), so a message raised while one is open is seen */}
+        <Notifications zIndex={5000} />
+        <ResponsiveProvider>
+          <DatesProvider settings={{ locale: i18n.language }}>
+            {/* Hosts create dialogs opened from inside other dialogs */}
+            <InlineCreateProvider>{children}</InlineCreateProvider>
+          </DatesProvider>
+        </ResponsiveProvider>
+      </MantineProvider>
+    </DirectionProvider>
   );
 }
 

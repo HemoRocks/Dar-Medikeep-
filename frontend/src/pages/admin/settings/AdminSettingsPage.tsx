@@ -129,7 +129,7 @@ const AdminSettingsPage = () => {
           variant="pills"
           keepMounted={false}
         >
-          <Tabs.List mb={isMobile ? 'md' : 0} mr={isMobile ? 0 : 'lg'}>
+          <Tabs.List mb={isMobile ? 'md' : 0} me={isMobile ? 0 : 'lg'}>
             {SECTIONS.map(s => (
               <Tabs.Tab
                 key={s.id}

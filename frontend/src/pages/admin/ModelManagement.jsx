@@ -771,7 +771,7 @@ const ModelManagement = () => {
                     defaultValue: `This will permanently delete this ${modelName} record and all associated data:`,
                   })}
                 </Text>
-                <ul style={{ margin: 0, paddingLeft: 20 }}>
+                <ul style={{ margin: 0, paddingInlineStart: 20 }}>
                   {getCascadeTypes(modelName).map(type => (
                     <li key={type}>
                       <Text size="sm">{type}</Text>

@@ -172,7 +172,7 @@ const InvitationResponseModal = ({
           </Text>
 
           <Text size="sm" c="dimmed">
-            <IconCalendarEvent size="0.9rem" style={{ marginRight: 4 }} />
+            <IconCalendarEvent size="0.9rem" style={{ marginInlineEnd: 4 }} />
             {t('response.sent', {
               date: formatDateTime(invitation.created_at),
             })}
@@ -180,7 +180,7 @@ const InvitationResponseModal = ({
 
           {invitation.expires_at && (
             <Text size="sm" c="dimmed">
-              <IconAlertTriangle size="0.9rem" style={{ marginRight: 4 }} />
+              <IconAlertTriangle size="0.9rem" style={{ marginInlineEnd: 4 }} />
               {t('manager.expires', {
                 date: formatDateTime(invitation.expires_at),
               })}

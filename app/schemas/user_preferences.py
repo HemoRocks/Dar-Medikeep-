@@ -27,6 +27,7 @@ SUPPORTED_LANGUAGES = [
     "zh",
     "el",
     "th",
+    "ar",
 ]
 
 # Supported date formats - single source of truth

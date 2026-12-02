@@ -21,7 +21,7 @@
 .tablet-sidebar .nav-item {
   text-decoration: none;
   width: 100%;
-  text-align: left;
+  text-align: start;
   border: none;
   background: none;
   cursor: pointer;
@@ -41,13 +41,13 @@
 .tablet-sidebar {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 /* High contrast mode support */
 @media (prefers-contrast: high) {
   .tablet-sidebar {
-    border-right: 2px solid var(--mantine-color-gray-9);
+    border-inline-end: 2px solid var(--mantine-color-gray-9);
   }
 
   .tablet-sidebar .nav-item.active {

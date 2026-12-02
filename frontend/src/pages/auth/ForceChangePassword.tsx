@@ -127,7 +127,7 @@ const ForceChangePassword = () => {
             alt="MediKeep"
             width={40}
             height={40}
-            style={{ verticalAlign: 'middle', marginRight: '8px' }}
+            style={{ verticalAlign: 'middle', marginInlineEnd: '8px' }}
           />
           {/* eslint-disable-next-line i18next/no-literal-string -- brand name */}
           {'MediKeep'}

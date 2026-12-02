@@ -8,8 +8,8 @@
 .mobile-navigation-overlay {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
@@ -20,7 +20,7 @@
 .mobile-navigation {
   position: fixed;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: min(320px, 85vw);
   background: var(--color-bg-primary, #fff);
@@ -83,7 +83,7 @@
 .mobile-nav-item {
   display: block;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border: none;
   background: none;

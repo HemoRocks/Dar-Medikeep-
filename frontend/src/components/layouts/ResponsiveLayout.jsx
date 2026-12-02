@@ -73,7 +73,7 @@ const ResponsiveLayout = ({
         className="responsive-layout-content"
         style={{
           flex: 1,
-          marginLeft:
+          marginInlineStart:
             withNavigation &&
             (responsive.isAbove('md') || responsive.matches('lg'))
               ? '280px'

@@ -783,12 +783,12 @@ const Settings = () => {
                           borderRadius: '4px',
                           border: '1px solid var(--color-border-light)',
                           fontSize: '14px',
-                          textAlign: 'right',
+                          textAlign: 'end',
                         }}
                       />
                       <span
                         style={{
-                          marginLeft: '10px',
+                          marginInlineStart: '10px',
                           fontSize: '14px',
                           color: 'var(--color-text-muted)',
                         }}

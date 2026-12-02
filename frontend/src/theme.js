@@ -1,7 +1,7 @@
 import { createTheme } from '@mantine/core';
 
 const FONT_FAMILY =
-  'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+  'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
 
 /**
  * Mantine v8 CSS Variables Resolver.

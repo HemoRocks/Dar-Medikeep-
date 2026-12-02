@@ -16,8 +16,8 @@
   font-size: 1rem;
   margin-bottom: 30px;
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 
 .export-card {
@@ -226,7 +226,7 @@
 
 .export-card.info ul {
   margin: 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .export-card.info ul li {
