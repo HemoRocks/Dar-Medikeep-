@@ -1,0 +1,1859 @@
+{
+  "entityNames": {
+    "allergy": "الحساسية",
+    "bloodDonation": "التبرع بالدم",
+    "condition": "الحالة المرضية",
+    "equipment": "المعدّة",
+    "familyMember": "فرد العائلة",
+    "immunization": "التطعيم",
+    "injury": "الإصابة",
+    "insurance": "التأمين",
+    "labResult": "نتيجة المختبر",
+    "medication": "الدواء",
+    "pharmacy": "الصيدلية",
+    "practitioner": "الطبيب",
+    "procedure": "الإجراء",
+    "treatment": "العلاج",
+    "visit": "الزيارة",
+    "vitals": "سجل العلامات الحيوية"
+  },
+  "allergies": {
+    "allergen": {
+      "description": "اسم مسبب الحساسية",
+      "label": "مسبب الحساسية",
+      "placeholder": "أدخل اسم مسبب الحساسية"
+    },
+    "allergyType": {
+      "description": "فئة الحساسية",
+      "label": "نوع الحساسية",
+      "options": {
+        "environmental": "بيئية",
+        "food": "غذائية",
+        "insect": "حشرات",
+        "medication": "دوائية"
+      },
+      "placeholder": "اختر نوع الحساسية"
+    },
+    "cardSubtitle": "حساسية طبية",
+    "editTitle": "تعديل الحساسية",
+    "emptyState": {
+      "noData": "انقر «إضافة حساسية جديدة» للبدء.",
+      "title": "لم يُعثر على حساسية"
+    },
+    "messages": {
+      "loading": "جارٍ تحميل الحساسية...",
+      "saving": "جارٍ حفظ الحساسية..."
+    },
+    "modal": {
+      "title": "تفاصيل الحساسية"
+    },
+    "noMedicationLinked": "لا يوجد دواء مرتبط",
+    "onsetDate": {
+      "description": "متى اكتُشفت الحساسية لأول مرة",
+      "placeholder": "اختر تاريخ الظهور"
+    },
+    "reaction": {
+      "description": "أعراض التفاعل وتفاصيله",
+      "label": "وصف التفاعل",
+      "placeholder": "صف التفاعل التحسسي"
+    },
+    "reactionInformation": "معلومات التفاعل",
+    "reactionType": {
+      "description": "نوع التفاعل التحسسي",
+      "label": "نوع التفاعل",
+      "options": {
+        "anaphylaxis": "حساسية مفرطة (تأق)",
+        "gastrointestinal": "هضمي",
+        "respiratory": "تنفسي",
+        "skin": "تفاعل جلدي"
+      },
+      "placeholder": "اختر نوع التفاعل"
+    },
+    "relatedMedication": {
+      "description": "الدواء المسبب لهذه الحساسية",
+      "label": "الدواء المرتبط",
+      "placeholder": "اختر الدواء"
+    },
+    "severity": {
+      "description": "شدة التفاعل التحسسي",
+      "placeholder": "اختر درجة الشدة"
+    },
+    "status": {
+      "description": "الحالة الحالية للحساسية"
+    },
+    "tabs": {
+      "reactionDetails": "تفاصيل التفاعل"
+    },
+    "viewMedication": "عرض تفاصيل الدواء",
+    "filters": {
+      "sort": {
+        "severity": "الشدة",
+        "allergen": "مسبب الحساسية",
+        "onsetDate": "تاريخ الظهور"
+      }
+    }
+  },
+  "bloodDonations": {
+    "loading": "جارٍ تحميل التبرعات بالدم...",
+    "add": "+ إضافة تبرع",
+    "addTitle": "إضافة تبرع بالدم",
+    "editTitle": "تعديل التبرع بالدم",
+    "noneFound": "لم يُعثر على تبرعات بالدم",
+    "startAdding": "ابدأ بتسجيل أول تبرع بالدم.",
+    "addFirst": "سجّل أول تبرع",
+    "types": {
+      "whole_blood": "دم كامل",
+      "plasma": "بلازما",
+      "platelets": "صفائح دموية",
+      "double_red_cells": "كريات حمراء مضاعفة"
+    },
+    "fields": {
+      "donationDate": "تاريخ التبرع",
+      "donationType": "نوع التبرع",
+      "location": "الموقع",
+      "bloodPressure": "ضغط الدم",
+      "systolic": "الانقباضي (ملم زئبق)",
+      "diastolic": "الانبساطي (ملم زئبق)",
+      "temperature": "الحرارة",
+      "hemoglobin": "الهيموغلوبين"
+    },
+    "tabs": {
+      "donation": "التبرع",
+      "screening": "الفحص قبل التبرع"
+    },
+    "form": {
+      "locationPlaceholder": "مثال: حملة تبرع، مستشفى المدينة",
+      "notesPlaceholder": "ملاحظات إضافية حول هذا التبرع",
+      "save": "حفظ التبرع",
+      "update": "تحديث التبرع",
+      "saving": "جارٍ حفظ التبرع..."
+    },
+    "viewModal": {
+      "title": "تفاصيل التبرع بالدم"
+    },
+    "eligibility": {
+      "title": "التبرع التالي",
+      "eligibleNow": "يمكنك التبرع الآن",
+      "nextDate": "يمكنك التبرع مجدداً في {{date}}",
+      "daysRemaining_one": "يبقى يوم واحد ({{count}})",
+      "daysRemaining_other": "يبقى {{count}} يوماً",
+      "daysRemaining_zero": "يبقى {{count}} يوماً",
+      "daysRemaining_two": "يبقى يومان ({{count}})",
+      "daysRemaining_few": "تبقى {{count}} أيام",
+      "daysRemaining_many": "يبقى {{count}} يوماً",
+      "basedOn": "بناءً على تبرع {{type}} بتاريخ {{date}} وفاصل {{days}} يوماً",
+      "estimateNote": "هذا تقدير فقط. قواعد بنك الدم هي المرجع.",
+      "noDonations": "لم يُسجَّل أي تبرع بعد",
+      "loadError": "تعذّر حساب تاريخ التبرع التالي"
+    },
+    "validation": {
+      "dateRequired": "تاريخ التبرع مطلوب",
+      "typeRequired": "نوع التبرع مطلوب",
+      "bpOrder": "يجب أن يكون الانقباضي أكبر من الانبساطي",
+      "outOfRange": "يجب أن يكون {{field}} بين {{min}} و{{max}}"
+    },
+    "filters": {
+      "allTypes": "كل الأنواع",
+      "allLocations": "كل المواقع"
+    }
+  },
+  "componentCatalog": {
+    "fetchError": "تعذّر تحميل دليل الفحوصات",
+    "noData": "أضف نتائج مختبر لتظهر هنا.",
+    "noResults": "لم يُعثر على نتائج فحوصات",
+    "refRange": "المرجع",
+    "searchPlaceholder": "البحث في الفحوصات...",
+    "sort": {
+      "alphabetical": "اسم الفحص"
+    },
+    "status": {
+      "abnormal": "غير طبيعي",
+      "borderline": "حدّي",
+      "critical": "حرج",
+      "high": "مرتفع",
+      "low": "منخفض",
+      "normal": "طبيعي"
+    },
+    "trend": {
+      "decreasing": "متناقص",
+      "improving": "يتحسن",
+      "increasing": "متزايد",
+      "stable": "مستقر",
+      "worsening": "يسوء"
+    }
+  },
+  "conditions": {
+    "codeDescription": {
+      "description": "وصف مقروء للرمز",
+      "label": "وصف الرمز",
+      "placeholder": "وصف الرمز الطبي"
+    },
+    "diagnosis": {
+      "description": "اسم الحالة المرضية أو التشخيص",
+      "label": "التشخيص",
+      "placeholder": "مثال: ارتفاع ضغط الدم، السكري من النوع 2، الربو"
+    },
+    "endDate": {
+      "description": "متى شُفيت الحالة (إن وُجد)",
+      "placeholder": "اختر تاريخ الانتهاء"
+    },
+    "icd10Code": {
+      "description": "رمز التصنيف الدولي للأمراض",
+      "label": "رمز ICD-10",
+      "placeholder": "مثال: I10، E11.9"
+    },
+    "notes": {
+      "description": "تفاصيل إضافية عن الحالة أو سجل العلاج أو المشاهدات"
+    },
+    "onsetDate": {
+      "description": "متى ظهرت الحالة لأول مرة",
+      "placeholder": "اختر تاريخ الظهور"
+    },
+    "relatedMedication": {
+      "description": "اربط هذه الحالة بدواء محدد",
+      "label": "الدواء المرتبط",
+      "placeholder": "اختر الدواء (اختياري)"
+    },
+    "severity": {
+      "description": "مدى شدة الحالة",
+      "placeholder": "اختر درجة الشدة"
+    },
+    "snomedCode": {
+      "description": "رمز مصطلحات SNOMED CT السريرية",
+      "label": "رمز SNOMED",
+      "placeholder": "مثال: 38341003"
+    },
+    "status": {
+      "description": "الحالة الحالية لهذا المرض"
+    },
+    "filters": {
+      "status": {
+        "all": "كل الحالات",
+        "active": "نشطة",
+        "resolved": "شُفيت",
+        "chronic": "مزمنة",
+        "inactive": "غير نشطة"
+      },
+      "sort": {
+        "onsetDate": "تاريخ الظهور",
+        "diagnosis": "التشخيص",
+        "status": "الحالة"
+      }
+    }
+  },
+  "emergencyContacts": {
+    "entityName": "جهة اتصال الطوارئ",
+    "filters": {
+      "allRelationships": "كل صلات القرابة"
+    },
+    "form": {
+      "actions": {
+        "create": "إنشاء جهة اتصال للطوارئ",
+        "update": "تحديث جهة اتصال الطوارئ"
+      },
+      "address": {
+        "description": "عنوان جهة الاتصال (اختياري)",
+        "label": "العنوان",
+        "placeholder": "مثال: شارع الشيخ زايد، دبي"
+      },
+      "email": {
+        "description": "بريد إلكتروني اختياري",
+        "label": "البريد الإلكتروني",
+        "placeholder": "مثال: name@email.com"
+      },
+      "isActive": {
+        "description": "جهة الاتصال هذه متاحة حالياً",
+        "label": "جهة اتصال نشطة"
+      },
+      "isPrimary": {
+        "description": "سيُتصل بهذا الشخص أولاً في الطوارئ",
+        "label": "جهة اتصال الطوارئ الأساسية"
+      },
+      "name": {
+        "description": "الاسم الكامل لجهة اتصال الطوارئ",
+        "label": "الاسم الكامل",
+        "placeholder": "مثال: أحمد محمد"
+      },
+      "notes": {
+        "description": "أي ملاحظات إضافية عن جهة الاتصال هذه",
+        "placeholder": "معلومات إضافية (مثال: «متاح أيام العمل فقط»، «يتحدث الإنجليزية»)"
+      },
+      "primaryPhone": {
+        "label": "الهاتف الأساسي",
+        "placeholder": "مثال: +971 50 123 4567"
+      },
+      "relationship": {
+        "description": "صلة القرابة بالمريض",
+        "label": "صلة القرابة",
+        "placeholder": "اختر صلة القرابة",
+        "options": {
+          "aunt": "عمة/خالة",
+          "brother": "أخ",
+          "caregiver": "مقدم رعاية",
+          "child": "ابن/ابنة",
+          "cousin": "ابن/ابنة عم أو خال",
+          "daughter": "ابنة",
+          "father": "أب",
+          "friend": "صديق",
+          "grandchild": "حفيد/حفيدة",
+          "granddaughter": "حفيدة",
+          "grandfather": "جد",
+          "grandmother": "جدة",
+          "grandparent": "جد/جدة",
+          "grandson": "حفيد",
+          "guardian": "ولي الأمر",
+          "mother": "أم",
+          "neighbor": "جار",
+          "other": "أخرى",
+          "parent": "أحد الوالدين",
+          "partner": "شريك الحياة",
+          "sibling": "أخ/أخت",
+          "sister": "أخت",
+          "son": "ابن",
+          "spouse": "زوج/زوجة",
+          "uncle": "عم/خال"
+        }
+      },
+      "secondaryPhone": {
+        "description": "رقم هاتف ثانوي اختياري",
+        "label": "الهاتف الثانوي",
+        "placeholder": "مثال: +971 4 123 4567"
+      }
+    },
+    "messages": {
+      "saving": "جارٍ حفظ جهة اتصال الطوارئ..."
+    },
+    "tabs": {
+      "contactInfo": "معلومات الاتصال"
+    }
+  },
+  "equipment": {
+    "tabs": {
+      "deviceDetails": "تفاصيل الجهاز",
+      "serviceDates": "الصيانة والتواريخ"
+    }
+  },
+  "familyHistory": {
+    "form": {
+      "condition": {
+        "conditionName": {
+          "description": "اسم الحالة المرضية",
+          "label": "اسم الحالة",
+          "placeholder": "مثال: السكري، أمراض القلب، السرطان"
+        },
+        "conditionType": {
+          "description": "فئة الحالة المرضية",
+          "label": "نوع الحالة",
+          "placeholder": "اختر نوع الحالة"
+        },
+        "diagnosisAge": {
+          "description": "العمر عند التشخيص",
+          "label": "عمر التشخيص",
+          "placeholder": "مثال: 45"
+        },
+        "icd10Code": {
+          "description": "رمز التشخيص الطبي (إن كان معروفاً)",
+          "label": "رمز ICD-10",
+          "placeholder": "مثال: E11.9"
+        },
+        "notes": {
+          "description": "تفاصيل العلاج أو النتائج أو معلومات أخرى مهمة",
+          "placeholder": "تفاصيل إضافية عن الحالة..."
+        },
+        "severity": {
+          "description": "مدى شدة الحالة سابقاً أو حالياً",
+          "label": "الشدة",
+          "placeholder": "اختر درجة الشدة"
+        },
+        "severityOptions": {
+          "critical": "🚨 حرجة - مهددة للحياة",
+          "mild": "💛 خفيفة - تأثير بسيط",
+          "moderate": "⚡ متوسطة - تأثير ملحوظ",
+          "none": "🚫 لا شيء - بدون انزعاج",
+          "severe": "⚠️ شديدة - تأثير كبير"
+        },
+        "status": {
+          "description": "الحالة الحالية للمرض",
+          "label": "الحالة",
+          "placeholder": "اختر الحالة"
+        },
+        "statusOptions": {
+          "active": "نشطة - حالة مستمرة",
+          "chronic": "مزمنة - حالة طويلة الأمد",
+          "resolved": "شُفيت - لم تعد موجودة"
+        },
+        "typeOptions": {
+          "autoimmune": "مناعة ذاتية - اضطرابات الجهاز المناعي",
+          "cancer": "سرطان - حالات خبيثة",
+          "cardiovascular": "قلب وأوعية - القلب والأوعية الدموية",
+          "diabetes": "سكري - اضطرابات سكر الدم",
+          "endocrine": "غدد صماء - اضطرابات الهرمونات",
+          "genetic": "وراثية - حالات موروثة",
+          "mentalHealth": "صحة نفسية - حالات نفسية",
+          "neurological": "عصبية - الدماغ والجهاز العصبي",
+          "other": "أخرى - حدّدها في الملاحظات",
+          "respiratory": "تنفسية - حالات الرئة والتنفس"
+        }
+      },
+      "member": {
+        "birthYear": {
+          "description": "سنة ميلاد فرد العائلة",
+          "label": "سنة الميلاد",
+          "placeholder": "مثال: 1965"
+        },
+        "deathYear": {
+          "description": "سنة وفاة فرد العائلة",
+          "label": "سنة الوفاة",
+          "placeholder": "مثال: 2020"
+        },
+        "deceased": {
+          "description": "حدّد هذا إذا كان فرد العائلة متوفى",
+          "label": "متوفى"
+        },
+        "gender": {
+          "description": "جنس فرد العائلة",
+          "label": "الجنس",
+          "placeholder": "اختر الجنس"
+        },
+        "genderOptions": {
+          "female": "أنثى",
+          "male": "ذكر"
+        },
+        "name": {
+          "description": "الاسم الكامل لفرد العائلة",
+          "label": "الاسم الكامل",
+          "placeholder": "أدخل اسم فرد العائلة"
+        },
+        "notes": {
+          "description": "أي ملاحظات إضافية أو معلومات مهمة",
+          "placeholder": "معلومات إضافية عن فرد العائلة..."
+        },
+        "relationship": {
+          "description": "صلة القرابة بك",
+          "label": "صلة القرابة",
+          "placeholder": "اختر صلة القرابة"
+        },
+        "relationshipOptions": {
+          "aunt": "عمة/خالة",
+          "brother": "أخ",
+          "cousin": "ابن/ابنة عم أو خال",
+          "father": "أب",
+          "maternalGrandfather": "الجد لأم",
+          "maternalGrandmother": "الجدة لأم",
+          "mother": "أم",
+          "paternalGrandfather": "الجد لأب",
+          "paternalGrandmother": "الجدة لأب",
+          "sister": "أخت",
+          "uncle": "عم/خال"
+        }
+      }
+    }
+  },
+  "form": {
+    "invalidPhoneDigits": "يمكن أن يحتوي رقم الهاتف على أرقام ومسافات وشرطات وأقواس ونقاط و+ فقط",
+    "invalidWebsiteUrl": "يرجى إدخال رابط موقع صحيح"
+  },
+  "immunizations": {
+    "dateAdministered": {
+      "description": "متى أُعطي اللقاح",
+      "label": "تاريخ الإعطاء",
+      "placeholder": "اختر تاريخ الإعطاء"
+    },
+    "doseNumber": {
+      "description": "رقم الجرعة في السلسلة",
+      "label": "رقم الجرعة",
+      "placeholder": "1، 2، 3..."
+    },
+    "expirationDate": {
+      "description": "تاريخ انتهاء صلاحية عبوة/جرعة اللقاح المستخدمة",
+      "label": "تاريخ انتهاء صلاحية اللقاح",
+      "placeholder": "اختر تاريخ الانتهاء"
+    },
+    "form": {
+      "linkStatusLinked": "✓ مرتبط بالمكتبة: {{name}}",
+      "linkStatusUnlinked": "⚠ غير مرتبط بالمكتبة. اختر لقاحاً من القائمة لربطه."
+    },
+    "history": {
+      "dateRangePlaceholder": "تصفية حسب الفترة الزمنية",
+      "doseLabel": "الجرعة {{n}}",
+      "dosesCount": "{{count}} جرعات",
+      "dosesCount_one": "جرعة واحدة ({{count}})",
+      "dosesCount_other": "{{count}} جرعات",
+      "dosesCount_zero": "{{count}} جرعات",
+      "dosesCount_two": "جرعتان ({{count}})",
+      "dosesCount_few": "{{count}} جرعات",
+      "dosesCount_many": "{{count}} جرعات",
+      "dosesCountSingular": "جرعة واحدة",
+      "emptyAll": "لا توجد تطعيمات مسجلة بعد.",
+      "emptyRange": "لا توجد تطعيمات في هذه الفترة.",
+      "linkActionLabel": "ربط بالمكتبة",
+      "lotLabel": "التشغيلة {{lot}}",
+      "miscGroup": "متنوعة / غير مرتبطة",
+      "miscGroupHint": "هذه السجلات غير مرتبطة بمكتبة اللقاحات بعد. انقر على أحدها لتعديله واختيار لقاح من المكتبة.",
+      "noDiseaseData": "لا توجد تطعيمات مرتبطة بالمكتبة. انتقل إلى عرض «حسب التاريخ» لرؤية كل السجلات، أو عدّل سجلاً وأعد اختيار اللقاح من الاقتراحات لربطه.",
+      "recordCount": "{{count}} تطعيمات",
+      "recordCount_one": "تطعيم واحد ({{count}})",
+      "recordCount_other": "{{count}} تطعيمات",
+      "recordCount_zero": "{{count}} تطعيمات",
+      "recordCount_two": "تطعيمان ({{count}})",
+      "recordCount_few": "{{count}} تطعيمات",
+      "recordCount_many": "{{count}} تطعيمات",
+      "recordCountSingular": "تطعيم واحد",
+      "unlinkedTag": "غير مرتبط",
+      "unmatchedBanner": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_one": "{{count}} سجل غير مرتبط. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_other": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_zero": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_two": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_few": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedBanner_many": "{{count}} سجلات غير مرتبطة. عدّل السجل وأعد الاختيار من الاقتراحات لربطه.",
+      "unmatchedTitle": "بعض السجلات غير مرتبطة بمكتبة اللقاحات",
+      "viewMode": {
+        "byDate": "حسب التاريخ",
+        "byDisease": "حسب المرض"
+      }
+    },
+    "location": {
+      "description": "مكان إعطاء اللقاح",
+      "placeholder": "مثال: صيدلية، مستشفى، عيادة، مركز صحي"
+    },
+    "lotNumber": {
+      "description": "معرّف التشغيلة للتتبع",
+      "label": "رقم التشغيلة",
+      "placeholder": "رقم تشغيلة اللقاح"
+    },
+    "manufacturer": {
+      "description": "الشركة المصنعة للقاح",
+      "label": "الشركة المصنعة",
+      "placeholder": "اختر الشركة المصنعة"
+    },
+    "manufacturerOptions": {
+      "astraZeneca": "AstraZeneca",
+      "glaxoSmithKline": "GlaxoSmithKline",
+      "johnsonJohnson": "Johnson & Johnson",
+      "merck": "Merck",
+      "moderna": "Moderna",
+      "pfizerBioNTech": "Pfizer-BioNTech",
+      "sanofi": "Sanofi"
+    },
+    "ndcNumber": {
+      "description": "الرمز الوطني للدواء الخاص باللقاح",
+      "label": "رقم NDC",
+      "placeholder": "مثال: 12345-6789-01"
+    },
+    "notes": {
+      "description": "أي تفاصيل مهمة عن التطعيم",
+      "placeholder": "ملاحظات إضافية عن هذا التطعيم..."
+    },
+    "route": {
+      "description": "طريقة الإعطاء",
+      "label": "طريقة الإعطاء",
+      "placeholder": "اختر الطريقة"
+    },
+    "routeOptions": {
+      "intradermal": "داخل الأدمة (ID)",
+      "intramuscular": "عضلي (IM)",
+      "subcutaneous": "تحت الجلد (SC)"
+    },
+    "site": {
+      "description": "موضع إعطاء اللقاح",
+      "label": "موضع الحقن",
+      "placeholder": "اختر موضع الحقن"
+    },
+    "siteOptions": {
+      "leftArm": "الذراع اليسرى",
+      "leftDeltoid": "الكتف الأيسر (الدالية)",
+      "leftThigh": "الفخذ الأيسر",
+      "rightArm": "الذراع اليمنى",
+      "rightDeltoid": "الكتف الأيمن (الدالية)",
+      "rightThigh": "الفخذ الأيمن"
+    },
+    "vaccineName": {
+      "combinedHint": "لقاح مركّب - المكونات: {{components}}",
+      "description": "اسم اللقاح المُعطى",
+      "label": "اسم اللقاح",
+      "matchedCommonName": "مطابق: {{name}}",
+      "placeholder": "مثال: كوفيد-19 mRNA، الإنفلونزا، MMR",
+      "searchPlaceholder": "اكتب للبحث في اللقاحات..."
+    }
+  },
+  "injuries": {
+    "addNew": "إضافة إصابة جديدة",
+    "addTitle": "إضافة إصابة جديدة",
+    "bodyLocation": {
+      "description": "الجزء المحدد من الجسم المتأثر بالإصابة",
+      "label": "موضع الإصابة",
+      "placeholder": "مثال: الركبة اليسرى، الكتف الأيمن"
+    },
+    "bodyPart": {
+      "description": "جزء الجسم أو المنطقة المتأثرة",
+      "label": "جزء الجسم",
+      "placeholder": "مثال: الكاحل، الرسغ، الركبة"
+    },
+    "cardSubtitle": "إصابة جسدية",
+    "cause": {
+      "description": "كيف حدثت الإصابة (سقوط، رياضة، حادث، إلخ)",
+      "label": "السبب / الآلية",
+      "placeholder": "صف كيف حدثت الإصابة..."
+    },
+    "dateOfInjury": {
+      "description": "تاريخ حدوث الإصابة (اختياري إن لم يكن معروفاً)",
+      "label": "تاريخ الإصابة"
+    },
+    "editTitle": "تعديل الإصابة",
+    "emptyState": {
+      "noData": "انقر «إضافة إصابة جديدة» للبدء.",
+      "title": "لم يُعثر على إصابات"
+    },
+    "injuryDate": {
+      "description": "متى حدثت الإصابة",
+      "label": "تاريخ الإصابة",
+      "placeholder": "اختر تاريخ الإصابة"
+    },
+    "injuryName": {
+      "description": "اسم وصفي لهذه الإصابة",
+      "label": "اسم الإصابة",
+      "placeholder": "مثال: التواء الكاحل الأيمن"
+    },
+    "injuryType": {
+      "description": "فئة الإصابة (مثل الالتواء أو الكسر)",
+      "label": "نوع الإصابة",
+      "noResults": "لا توجد أنواع مطابقة",
+      "placeholder": "اختر نوعاً أو أنشئ نوعاً جديداً"
+    },
+    "laterality": {
+      "description": "أي جانب من الجسم متأثر",
+      "label": "الجانب",
+      "options": {
+        "bilateral": "الجانبان",
+        "left": "الأيسر",
+        "notApplicable": "لا ينطبق",
+        "right": "الأيمن"
+      },
+      "placeholder": "اختر الجانب"
+    },
+    "mechanism": {
+      "description": "صف كيف حدثت الإصابة",
+      "label": "كيف حدثت",
+      "placeholder": "مثال: سقوط أثناء المشي في الجبال"
+    },
+    "messages": {
+      "loading": "جارٍ تحميل الإصابات...",
+      "saving": "جارٍ حفظ الإصابة..."
+    },
+    "notes": {
+      "description": "ملاحظات عامة أو تفاصيل إضافية",
+      "placeholder": "أي معلومات أخرى مهمة..."
+    },
+    "practitioner": {
+      "description": "مقدم الرعاية الذي يعالج هذه الإصابة",
+      "label": "الطبيب المعالج",
+      "placeholder": "اختر الطبيب"
+    },
+    "recoveryNotes": {
+      "description": "ملاحظات حول تقدم التعافي",
+      "label": "ملاحظات التعافي",
+      "placeholder": "تحديثات التقدم أو المراحل أو المشاهدات"
+    },
+    "severity": {
+      "description": "مدى شدة هذه الإصابة",
+      "options": {
+        "lifeThreatening": "مهددة للحياة - تحتاج رعاية طارئة",
+        "mild": "خفيفة - انزعاج بسيط",
+        "moderate": "متوسطة - تأثير ملحوظ",
+        "none": "لا شيء - بدون انزعاج",
+        "severe": "شديدة - تأثير كبير"
+      },
+      "placeholder": "اختر الشدة"
+    },
+    "status": {
+      "description": "الحالة الحالية لهذه الإصابة",
+      "options": {
+        "active": "نشطة - قيد العلاج حالياً",
+        "chronic": "مزمنة - آثار طويلة الأمد",
+        "healing": "تتعافى - في مرحلة الشفاء",
+        "resolved": "شُفيت - تعافٍ كامل"
+      }
+    },
+    "treatment": {
+      "description": "العلاج الطبي المقدم للإصابة",
+      "label": "العلاج المتلقى",
+      "placeholder": "صف العلاج المتلقى..."
+    },
+    "treatmentReceived": {
+      "description": "وصف العلاج المتلقى",
+      "placeholder": "مثال: راحة وثلج وضغط ورفع، تجبير"
+    },
+    "viewModal": {
+      "additionalInfo": "معلومات إضافية",
+      "injuryDetails": "تفاصيل الإصابة"
+    }
+  },
+  "insurance": {
+    "form": {
+      "addInsurance": "إضافة تأمين",
+      "annualMaximum": {
+        "description": "الحد الأقصى السنوي للمنافع",
+        "label": "الحد الأقصى السنوي للمنافع",
+        "placeholder": "مثال: 1500"
+      },
+      "basicCoverage": {
+        "description": "نسبة التغطية للإجراءات الأساسية",
+        "label": "نسبة التغطية الأساسية %",
+        "placeholder": "مثال: 80"
+      },
+      "binNumber": {
+        "description": "رقم تعريف البنك للصيدلية",
+        "label": "رقم BIN",
+        "placeholder": "مثال: 123456"
+      },
+      "claimsAddress": {
+        "description": "العنوان المخصص لتقديم المطالبات",
+        "label": "عنوان المطالبات",
+        "placeholder": "أدخل العنوان البريدي للمطالبات..."
+      },
+      "companyName": {
+        "description": "اسم شركة التأمين",
+        "label": "شركة التأمين",
+        "placeholder": "مثال: ضمان، أكسا، دبي للتأمين"
+      },
+      "contactAllowance": {
+        "description": "البدل السنوي للعدسات اللاصقة",
+        "label": "بدل العدسات اللاصقة",
+        "placeholder": "مثال: 150"
+      },
+      "copayBrand": {
+        "description": "نسبة التحمل للأدوية ذات العلامة التجارية",
+        "label": "نسبة التحمل للأدوية التجارية",
+        "placeholder": "مثال: 30"
+      },
+      "copayEmergencyRoom": {
+        "description": "نسبة التحمل لزيارات الطوارئ",
+        "label": "نسبة التحمل للطوارئ",
+        "placeholder": "مثال: 200"
+      },
+      "copayGeneric": {
+        "description": "نسبة التحمل للأدوية الجنيسة",
+        "label": "نسبة التحمل للأدوية الجنيسة",
+        "placeholder": "مثال: 10"
+      },
+      "copayPrimaryCare": {
+        "description": "نسبة التحمل لزيارات الرعاية الأولية",
+        "label": "نسبة التحمل للرعاية الأولية",
+        "placeholder": "مثال: 25"
+      },
+      "copaySpecialist": {
+        "description": "نسبة التحمل لزيارات الأخصائي",
+        "label": "نسبة التحمل للأخصائي",
+        "placeholder": "مثال: 50"
+      },
+      "copaySpecialty": {
+        "description": "نسبة التحمل للأدوية التخصصية",
+        "label": "نسبة التحمل للأدوية التخصصية",
+        "placeholder": "مثال: 50"
+      },
+      "copayUrgentCare": {
+        "description": "نسبة التحمل لزيارات الرعاية العاجلة",
+        "label": "نسبة التحمل للرعاية العاجلة",
+        "placeholder": "مثال: 75"
+      },
+      "coveragePeriodStatus": "فترة التغطية والحالة",
+      "customerServicePhone": {
+        "description": "رقم هاتف خدمة العملاء",
+        "label": "هاتف خدمة العملاء",
+        "placeholder": "مثال: 800 123 4567"
+      },
+      "deductibleFamily": {
+        "description": "المبلغ المقتطع السنوي للعائلة",
+        "label": "المبلغ المقتطع للعائلة",
+        "placeholder": "مثال: 2000"
+      },
+      "deductibleIndividual": {
+        "description": "المبلغ المقتطع السنوي للفرد",
+        "label": "المبلغ المقتطع للفرد",
+        "placeholder": "مثال: 1000"
+      },
+      "dentalPlanType": {
+        "description": "نوع خطة تأمين الأسنان",
+        "label": "نوع خطة الأسنان",
+        "options": {
+          "dhmo": "DHMO (منظمة صيانة صحة الأسنان)",
+          "discount": "خطة خصومات",
+          "dppo": "DPPO (منظمة مقدمي خدمات الأسنان المفضلين)"
+        },
+        "placeholder": "اختر نوع خطة الأسنان"
+      },
+      "dividers": {
+        "additionalInfo": "معلومات إضافية",
+        "basicInfo": "معلومات التأمين الأساسية",
+        "contactInfo": "معلومات الاتصال",
+        "coverageDetails": "تفاصيل التغطية",
+        "coveragePeriodStatus": "فترة التغطية والحالة",
+        "memberInfo": "معلومات المؤمَّن عليه"
+      },
+      "effectiveDate": {
+        "description": "تاريخ بدء التغطية",
+        "label": "تاريخ السريان",
+        "placeholder": "اختر تاريخ السريان"
+      },
+      "employerGroup": {
+        "description": "الشركة أو الجهة المقدمة للتأمين (إن وُجدت)",
+        "label": "جهة العمل/راعي المجموعة",
+        "placeholder": "مثال: شركة ABC، عمل حر"
+      },
+      "examCopay": {
+        "description": "نسبة التحمل لفحص النظر",
+        "label": "نسبة التحمل للفحص",
+        "placeholder": "مثال: 10"
+      },
+      "expirationDate": {
+        "description": "تاريخ انتهاء التغطية (إن كان معروفاً)",
+        "label": "تاريخ الانتهاء",
+        "placeholder": "اختر تاريخ الانتهاء"
+      },
+      "frameAllowance": {
+        "description": "البدل السنوي للإطارات",
+        "label": "بدل الإطار",
+        "placeholder": "مثال: 150"
+      },
+      "groupNumber": {
+        "description": "رقم المجموعة (إن وُجد)",
+        "label": "رقم المجموعة",
+        "placeholder": "مثال: GRP123"
+      },
+      "insuranceType": {
+        "description": "نوع التغطية التأمينية",
+        "label": "نوع التأمين",
+        "options": {
+          "dental": "🦷 تأمين الأسنان",
+          "medical": "🏥 تأمين طبي",
+          "prescription": "💊 تأمين الأدوية",
+          "vision": "👁️ تأمين النظر"
+        },
+        "placeholder": "اختر نوع التأمين"
+      },
+      "isPrimary": {
+        "description": "حدّد هذا إذا كان تأمينك الأساسي (للتأمين الطبي فقط)",
+        "label": "التأمين الأساسي"
+      },
+      "lensCoverage": {
+        "description": "تفاصيل تغطية العدسات",
+        "label": "تغطية العدسات",
+        "placeholder": "مثال: مغطاة 100%"
+      },
+      "majorCoverage": {
+        "description": "نسبة التغطية للإجراءات الكبرى",
+        "label": "نسبة التغطية الكبرى %",
+        "placeholder": "مثال: 50"
+      },
+      "memberId": {
+        "description": "رقم العضوية من بطاقة التأمين",
+        "label": "رقم العضوية",
+        "placeholder": "مثال: ABC123456789"
+      },
+      "memberName": {
+        "description": "الاسم كما يظهر على بطاقة التأمين",
+        "label": "اسم المؤمَّن عليه",
+        "placeholder": "مثال: أحمد محمد"
+      },
+      "notes": {
+        "description": "أي تفاصيل أو ملاحظات إضافية",
+        "placeholder": "معلومات إضافية عن هذا التأمين..."
+      },
+      "pcnNumber": {
+        "description": "رقم التحكم بالمعالج",
+        "label": "رقم PCN",
+        "placeholder": "مثال: ABC123"
+      },
+      "pharmacyNetworkInfo": {
+        "description": "معلومات عن شبكات الصيدليات المفضلة",
+        "label": "معلومات شبكة الصيدليات",
+        "placeholder": "أدخل تفاصيل شبكة الصيدليات..."
+      },
+      "planName": {
+        "description": "اسم خطة التأمين المحددة",
+        "label": "اسم الخطة",
+        "placeholder": "مثال: الخطة الذهبية"
+      },
+      "planType": {
+        "description": "نوع خطة التأمين الطبي",
+        "label": "نوع الخطة",
+        "options": {
+          "epo": "EPO (منظمة مقدمي الخدمة الحصريين)",
+          "hdhp": "HDHP (خطة صحية بمبلغ مقتطع مرتفع)",
+          "hmo": "HMO (منظمة الحفاظ على الصحة)",
+          "indemnity": "تعويض (رسوم مقابل الخدمة)",
+          "pos": "POS (نقطة الخدمة)",
+          "ppo": "PPO (منظمة مقدمي الخدمة المفضلين)"
+        },
+        "placeholder": "اختر نوع الخطة"
+      },
+      "policyHolderName": {
+        "description": "اسم حامل الوثيقة (إن كان مختلفاً عن المؤمَّن عليه)",
+        "label": "اسم حامل الوثيقة",
+        "placeholder": "مثال: فاطمة علي (اتركه فارغاً إن كان نفس المؤمَّن عليه)"
+      },
+      "preauthPhone": {
+        "description": "رقم الهاتف للموافقات المسبقة",
+        "label": "هاتف الموافقة المسبقة"
+      },
+      "prescriptionPlanType": {
+        "description": "نوع خطة تأمين الأدوية",
+        "label": "نوع خطة الأدوية",
+        "options": {
+          "formulary": "خطة قائمة الأدوية المعتمدة",
+          "integrated": "مدمجة مع التأمين الطبي",
+          "medicarePartD": "Medicare الجزء D",
+          "tieredCopay": "خطة تحمل متدرجة"
+        },
+        "placeholder": "اختر نوع خطة الأدوية"
+      },
+      "preventiveCoverage": {
+        "description": "نسبة التغطية للرعاية الوقائية",
+        "label": "نسبة التغطية الوقائية %",
+        "placeholder": "مثال: 100"
+      },
+      "primaryCarePhysician": {
+        "description": "اسم طبيب الرعاية الأولية",
+        "label": "طبيب الرعاية الأولية",
+        "placeholder": "مثال: د. أحمد"
+      },
+      "providerServicesPhone": {
+        "description": "رقم هاتف خدمات مقدمي الرعاية",
+        "label": "هاتف خدمات مقدمي الرعاية"
+      },
+      "relationshipToHolder": {
+        "description": "صلتك بحامل الوثيقة",
+        "label": "الصلة بحامل الوثيقة",
+        "options": {
+          "child": "ابن/ابنة",
+          "dependent": "مُعال",
+          "self": "نفسي",
+          "spouse": "زوج/زوجة"
+        },
+        "placeholder": "اختر الصلة"
+      },
+      "rxgroup": {
+        "description": "رقم مجموعة الأدوية",
+        "label": "مجموعة RX",
+        "placeholder": "مثال: RXGRP123"
+      },
+      "saving": "جارٍ حفظ التأمين...",
+      "status": {
+        "description": "الحالة الحالية للتأمين",
+        "options": {
+          "expired": "منتهي"
+        },
+        "placeholder": "اختر الحالة"
+      },
+      "tabs": {
+        "contact": "الاتصال",
+        "coverage": "التغطية",
+        "member": "المؤمَّن عليه"
+      },
+      "updateInsurance": "تحديث التأمين",
+      "visionPlanType": {
+        "description": "نوع خطة تأمين النظر",
+        "label": "نوع خطة النظر",
+        "options": {
+          "visionDiscount": "خطة خصومات النظر",
+          "visionHmo": "HMO للنظر",
+          "visionPpo": "PPO للنظر"
+        },
+        "placeholder": "اختر نوع خطة النظر"
+      },
+      "websiteUrl": {
+        "description": "رابط بوابة الأعضاء أو الموقع",
+        "label": "رابط الموقع",
+        "placeholder": "مثال: https://member.insurance.com"
+      }
+    },
+    "print": {
+      "errorTitle": "خطأ في الطباعة",
+      "readyMessage": "أُرسلت تفاصيل التأمين الكاملة إلى الطابعة",
+      "readyTitle": "جاهز للطباعة"
+    },
+    "viewModal": {
+      "coverageDetails": "تفاصيل التغطية"
+    }
+  },
+  "labResults": {
+    "addPanel": {
+      "componentPartialSaveMessage": "أُنشئت المجموعة لكن تعذّر حفظ بعض مكونات الفحص. عدّل المجموعة للمراجعة.",
+      "componentPartialSaveTitle": "لم تُحفظ بعض المكونات",
+      "componentSaveFailedMessage": "أُنشئت المجموعة لكن تعذّر حفظ مكونات الفحص. عدّل المجموعة لإضافتها.",
+      "componentSaveFailedTitle": "لم تُحفظ مكونات الفحص",
+      "createButton": "حفظ النتائج",
+      "createError": "تعذّر إنشاء مجموعة الفحوصات",
+      "creating": "جارٍ الإنشاء...",
+      "panelName": "مجموعة أو نوع نتائج المختبر",
+      "panelNameDescription": "اختر من القائمة أو اكتب اسماً مخصصاً",
+      "panelNamePlaceholder": "مثال: صورة الدم الكاملة، تحاليل الدم السنوية",
+      "tagsPlaceholder": "أضف وسوماً لتنظيم هذا السجل والبحث عنه لاحقاً",
+      "testResultRequired": "مطلوب نتيجة فحص واحدة على الأقل",
+      "title": "إضافة نتائج مختبر"
+    },
+    "buttons": {
+      "addLabResults": "إضافة نتائج مختبر"
+    },
+    "form": {
+      "componentCreationWarning": "حُفظت نتيجة المختبر لكن تعذّرت إضافة مكونات الفحص. يمكنك إضافتها من صفحة العرض.",
+      "relationshipCreationWarning": "حُفظت نتيجة المختبر لكن تعذّر إنشاء بعض الروابط. يمكنك إضافتها من صفحة التعديل."
+    }
+  },
+  "medications": {
+    "alternativeName": {
+      "description": "اسم بديل أو تجاري اختياري (2-100 حرف)",
+      "label": "الاسم البديل",
+      "placeholder": "مثال: الاسم التجاري أو العلمي"
+    },
+    "dosage": {
+      "description": "التركيز والكمية لكل جرعة",
+      "label": "الجرعة",
+      "placeholder": "مثال: 10 ملغ، قرص واحد"
+    },
+    "form": {
+      "addMedication": "إضافة دواء",
+      "conditionLinkFailed": "حُفظ الدواء لكن تعذّر ربط بعض الحالات. يمكنك ربطها لاحقاً بتعديل الدواء.",
+      "conditionLinkPartialFailure": "تعذّر ربط {{count}} حالات",
+      "conditionLinkPartialFailure_one": "تعذّر ربط حالة واحدة ({{count}})",
+      "conditionLinkPartialFailure_other": "تعذّر ربط {{count}} حالات",
+      "conditionLinkPartialFailure_zero": "تعذّر ربط {{count}} حالات",
+      "conditionLinkPartialFailure_two": "تعذّر ربط {{count}} حالات",
+      "conditionLinkPartialFailure_few": "تعذّر ربط {{count}} حالات",
+      "conditionLinkPartialFailure_many": "تعذّر ربط {{count}} حالات",
+      "saving": "جارٍ حفظ الدواء...",
+      "updateMedication": "تحديث الدواء"
+    },
+    "frequency": {
+      "description": "عدد مرات تناول الدواء",
+      "label": "التكرار",
+      "placeholder": "مثال: مرة يومياً، مرتين يومياً"
+    },
+    "indication": {
+      "description": "لماذا يُستخدم هذا الدواء؟ صف السبب أو الحالة المعالجة",
+      "label": "دواعي الاستعمال",
+      "placeholder": "مثال: ارتفاع ضغط الدم، عند الحاجة للألم، السكري"
+    },
+    "medicationName": {
+      "description": "الاسم العلمي أو التجاري للدواء (حرفان على الأقل)",
+      "label": "اسم الدواء",
+      "placeholder": "مثال: Lisinopril، Metformin"
+    },
+    "medicationType": {
+      "description": "فئة الدواء",
+      "label": "نوع الدواء",
+      "placeholder": "اختر النوع"
+    },
+    "pharmacy": {
+      "description": "الصيدلية التي يُصرف منها الدواء",
+      "label": "الصيدلية",
+      "placeholder": "اختر الصيدلية"
+    },
+    "prescribingProvider": {
+      "description": "الطبيب الذي وصف هذا الدواء",
+      "label": "الطبيب الواصف",
+      "placeholder": "اختر الطبيب"
+    },
+    "reminders": {
+      "days": {
+        "description": "اتركه فارغاً لتلقي التذكيرات كل يوم",
+        "fri": "الجمعة",
+        "label": "أيام التذكير",
+        "mon": "الإثنين",
+        "sat": "السبت",
+        "sun": "الأحد",
+        "thu": "الخميس",
+        "tue": "الثلاثاء",
+        "wed": "الأربعاء"
+      },
+      "enabled": {
+        "description": "إرسال إشعارات عند حلول موعد تناول هذا الدواء",
+        "label": "تفعيل التذكيرات"
+      },
+      "enabledBadge": "التذكيرات مفعّلة",
+      "message": {
+        "description": "ملاحظة اختيارية تظهر في إشعار التذكير (200 حرف كحد أقصى)",
+        "label": "رسالة تذكير مخصصة",
+        "placeholder": "مثال: تناوله مع الطعام، قِس ضغط الدم أولاً"
+      },
+      "noChannelsTitle": "لا توجد قناة إشعارات مفعّلة",
+      "noChannelsWarning": "لم تُضبط أي قناة إشعارات لتذكيرات الأدوية. افتح إعدادات الإشعارات لتفعيل قناة.",
+      "notFiring": {
+        "badge": "لن يعمل",
+        "dayNotActive": "التذكيرات غير مجدولة لهذا اليوم.",
+        "notStarted": "لا يبدأ هذا الدواء حتى {{date}}.",
+        "periodEnded": "هذا الدواء مُعلَّم كمتوقف منذ {{date}}.",
+        "statusNotActive": "حالة الدواء «{{status}}» — التذكيرات تعمل للأدوية النشطة فقط.",
+        "title": "التذكيرات لن تعمل"
+      },
+      "openSettings": "فتح إعدادات الإشعارات",
+      "saveBeforeTest": "احفظ الدواء أولاً لإرسال تذكير تجريبي.",
+      "tabLabel": "التذكيرات",
+      "testButton": "إرسال تذكير تجريبي الآن",
+      "testError": "تعذّر إرسال التذكير التجريبي",
+      "testSuccess": "أُرسل التذكير التجريبي",
+      "times": {
+        "addButton": "إضافة وقت",
+        "description": "أوقات التذكير بنظام 24 ساعة",
+        "duplicate": "هذا الوقت موجود في القائمة",
+        "empty": "لم تُضبط أوقات تذكير.",
+        "invalid": "يجب أن يكون الوقت بصيغة HH:MM (نظام 24 ساعة)",
+        "label": "أوقات التذكير",
+        "max": "{{count}} أوقات كحد أقصى",
+        "max_one": "{{count}} وقت كحد أقصى",
+        "max_other": "{{count}} أوقات كحد أقصى",
+        "max_zero": "{{count}} أوقات كحد أقصى",
+        "max_two": "{{count}} أوقات كحد أقصى",
+        "max_few": "{{count}} أوقات كحد أقصى",
+        "max_many": "{{count}} أوقات كحد أقصى",
+        "removeAriaLabel": "إزالة الوقت"
+      },
+      "viewNone": "لم تُضبط تذكيرات"
+    },
+    "route": {
+      "description": "طريقة إعطاء الدواء",
+      "label": "طريقة الإعطاء",
+      "options": {
+        "aural": "في الأذن",
+        "inhalation": "استنشاق",
+        "injection": "حقن",
+        "intramuscular": "عضلي",
+        "intravenous": "وريدي",
+        "nasal": "أنفي",
+        "oral": "فموي",
+        "rectal": "شرجي",
+        "subcutaneous": "تحت الجلد",
+        "sublingual": "تحت اللسان",
+        "topical": "موضعي"
+      },
+      "placeholder": "اختر الطريقة"
+    },
+    "sideEffects": {
+      "description": "الآثار الجانبية المعروفة أو التي حدثت لهذا الدواء",
+      "label": "الآثار الجانبية",
+      "placeholder": "اذكر أي آثار جانبية معروفة أو حدثت..."
+    },
+    "filters": {
+      "status": {
+        "all": "كل الحالات",
+        "active": "نشط",
+        "completed": "مكتمل",
+        "stopped": "متوقف",
+        "onHold": "معلّق"
+      },
+      "dateRange": {
+        "all": "كل الفترات",
+        "current": "نشطة حالياً",
+        "past": "أدوية سابقة",
+        "future": "أدوية مستقبلية"
+      },
+      "sort": {
+        "active": "الحالة (النشطة أولاً)",
+        "medicationName": "اسم الدواء",
+        "startDate": "تاريخ البدء",
+        "prescriber": "الطبيب الواصف",
+        "pharmacy": "الصيدلية"
+      },
+      "category": {
+        "all": "كل الطرق"
+      },
+      "practitioner": {
+        "all": "كل الأطباء الواصفين"
+      },
+      "pharmacy": {
+        "all": "كل الصيدليات"
+      }
+    }
+  },
+  "pharmacies": {
+    "form": {
+      "brand": {
+        "description": "سلسلة صيدليات كبرى أو نوع مستقل",
+        "label": "علامة الصيدلية",
+        "options": {
+          "amazonPharmacy": "Amazon Pharmacy",
+          "compoundingPharmacy": "صيدلية تركيبات",
+          "costcoPharmacy": "Costco Pharmacy",
+          "cvs": "CVS",
+          "hebPharmacy": "H-E-B Pharmacy",
+          "hospitalPharmacy": "صيدلية مستشفى",
+          "independent": "مستقلة",
+          "kaiserPermanente": "Kaiser Permanente",
+          "krogerPharmacy": "Kroger Pharmacy",
+          "meijerPharmacy": "Meijer Pharmacy",
+          "onlinePharmacy": "صيدلية إلكترونية",
+          "publixPharmacy": "Publix Pharmacy",
+          "riteAid": "Rite Aid",
+          "safewayPharmacy": "Safeway Pharmacy",
+          "specialtyPharmacy": "صيدلية تخصصية",
+          "targetPharmacy": "Target Pharmacy",
+          "walgreens": "Walgreens",
+          "walmartPharmacy": "Walmart Pharmacy"
+        },
+        "placeholder": "اختر سلسلة الصيدليات أو النوع"
+      },
+      "city": {
+        "description": "المدينة",
+        "label": "المدينة",
+        "placeholder": "دبي"
+      },
+      "country": {
+        "description": "الدولة التي تقع فيها الصيدلية",
+        "label": "الدولة",
+        "placeholder": "مثال: الإمارات العربية المتحدة"
+      },
+      "locationDivider": "معلومات الموقع",
+      "name": {
+        "description": "الاسم المحدد أو معرّف الفرع",
+        "label": "اسم الصيدلية",
+        "placeholder": "صيدلية آستر - شارع الشيخ زايد"
+      },
+      "phone": {
+        "description": "رقم هاتف الصيدلية الرئيسي",
+        "placeholder": "+971 4 123 4567"
+      },
+      "postalCode": {
+        "description": "الرمز البريدي",
+        "label": "الرمز البريدي",
+        "placeholder": "مثال: 00000"
+      },
+      "specialtyServices": {
+        "description": "الخدمات الخاصة التي تقدمها هذه الصيدلية",
+        "label": "التخصصات",
+        "placeholder": "مثال: التطعيمات، التركيبات، إدارة العلاج الدوائي"
+      },
+      "stateProvince": {
+        "description": "الإمارة أو المنطقة",
+        "label": "الإمارة / المنطقة",
+        "placeholder": "مثال: دبي، أبوظبي"
+      },
+      "storeNumber": {
+        "description": "المعرّف الداخلي للفرع",
+        "label": "رقم الفرع",
+        "placeholder": "مثال: 1234، #5678، الفرع أ"
+      },
+      "streetAddress": {
+        "description": "العنوان الفعلي",
+        "label": "العنوان",
+        "placeholder": "شارع الشيخ زايد، مبنى 12"
+      },
+      "website": {
+        "description": "موقع الصيدلية للطلب الإلكتروني أو المعلومات",
+        "placeholder": "https://www.example.com"
+      }
+    }
+  },
+  "practices": {
+    "form": {
+      "fax": {
+        "description": "رقم فاكس العيادة",
+        "label": "رقم الفاكس",
+        "placeholder": "+971 4 123 4568"
+      },
+      "name": {
+        "description": "اسم العيادة أو المنشأة الطبية",
+        "label": "اسم العيادة",
+        "placeholder": "مستشفى المدينة العام"
+      },
+      "notes": {
+        "description": "أي معلومات إضافية عن العيادة",
+        "placeholder": "ملاحظات إضافية عن هذه العيادة..."
+      },
+      "patientPortal": {
+        "description": "رابط بوابة المرضى",
+        "label": "رابط بوابة المرضى",
+        "placeholder": "https://portal.practice.com"
+      },
+      "phone": {
+        "description": "رقم الهاتف الرئيسي للعيادة",
+        "label": "هاتف العيادة"
+      },
+      "website": {
+        "description": "الموقع الرسمي للعيادة",
+        "label": "موقع العيادة",
+        "placeholder": "https://www.practice.com"
+      }
+    }
+  },
+  "practitioners": {
+    "form": {
+      "email": {
+        "description": "البريد الإلكتروني المهني",
+        "label": "البريد الإلكتروني",
+        "placeholder": "doctor@example.com"
+      },
+      "name": {
+        "description": "الاسم الكامل للطبيب مع اللقب",
+        "label": "الاسم الكامل",
+        "placeholder": "د. سارة أحمد"
+      },
+      "phone": {
+        "description": "رقم الاتصال الرئيسي",
+        "label": "رقم الهاتف",
+        "placeholder": "+971 50 123 4567"
+      },
+      "practice": {
+        "description": "اختر عيادة موجودة أو اكتب لإنشاء عيادة جديدة",
+        "label": "العيادة/المركز",
+        "placeholder": "ابحث عن عيادة أو أنشئ واحدة..."
+      },
+      "rating": {
+        "description": "تقييمك العام لهذا الطبيب (0-5)",
+        "label": "التقييم"
+      },
+      "specialty": {
+        "description": "اختر من القائمة أو اكتب تخصصاً مخصصاً",
+        "label": "التخصص الطبي",
+        "placeholder": "ابحث في التخصصات أو اكتب تخصصاً..."
+      },
+      "website": {
+        "description": "الموقع المهني أو صفحة العيادة",
+        "placeholder": "https://www.example.com"
+      }
+    }
+  },
+  "procedures": {
+    "anesthesiaNotes": {
+      "description": "أي ملاحظات عن إعطاء التخدير",
+      "label": "ملاحظات التخدير",
+      "placeholder": "ملاحظات متعلقة بالتخدير..."
+    },
+    "anesthesiaType": {
+      "description": "نوع التخدير المستخدم",
+      "label": "نوع التخدير",
+      "options": {
+        "general": "عام - فقدان كامل للوعي",
+        "local": "موضعي - تخدير منطقة محددة",
+        "none": "لا يوجد - لا يلزم تخدير",
+        "regional": "ناحي - تخدير منطقة أكبر",
+        "sedation": "تهدئة - مسترخٍ لكن واعٍ"
+      },
+      "placeholder": "اختر نوع التخدير"
+    },
+    "complications": {
+      "description": "وثّق أي مضاعفات أو أحداث سلبية أو نتائج غير متوقعة",
+      "label": "المضاعفات",
+      "placeholder": "أي مضاعفات حدثت أثناء الإجراء..."
+    },
+    "description": {
+      "description": "وصف تفصيلي لما يتضمنه الإجراء",
+      "placeholder": "صف الإجراء بالتفصيل..."
+    },
+    "facility": {
+      "description": "مكان إجراء العملية أو مكانها المقرر",
+      "label": "المنشأة",
+      "placeholder": "مثال: المستشفى العام، مركز العيادات الخارجية"
+    },
+    "notes": {
+      "description": "أي ملاحظات أو تعليمات قبل/بعد العملية أو تفاصيل مهمة",
+      "placeholder": "ملاحظات إضافية عن الإجراء..."
+    },
+    "practitioner": {
+      "description": "الطبيب أو الأخصائي الذي يجري الإجراء",
+      "label": "الطبيب المنفذ",
+      "placeholder": "اختر الطبيب"
+    },
+    "procedureCode": {
+      "description": "الترميز الطبي (CPT، ICD-10-PCS، إلخ)",
+      "label": "رمز الإجراء",
+      "placeholder": "مثال: CPT-12345، ICD-10-PCS"
+    },
+    "procedureDate": {
+      "description": "موعد إجراء العملية",
+      "label": "تاريخ الإجراء",
+      "placeholder": "اختر تاريخ الإجراء"
+    },
+    "procedureDuration": {
+      "description": "المدة التي استغرقها/سيستغرقها الإجراء",
+      "label": "المدة (بالدقائق)",
+      "placeholder": "مثال: 30، 120"
+    },
+    "procedureName": {
+      "description": "اسم الإجراء الطبي",
+      "label": "اسم الإجراء",
+      "placeholder": "مثال: استئصال الزائدة، تصوير بالرنين المغناطيسي، تنظير القولون"
+    },
+    "procedureSetting": {
+      "description": "مكان إجراء العملية",
+      "label": "بيئة الإجراء",
+      "options": {
+        "emergency": "طوارئ - قسم الطوارئ/الرعاية العاجلة",
+        "home": "منزلي - في منزل المريض",
+        "inpatient": "داخلي - يتطلب الإقامة في المستشفى",
+        "office": "عيادة - عيادة الطبيب",
+        "outpatient": "خارجي - خروج في نفس اليوم"
+      },
+      "placeholder": "اختر البيئة"
+    },
+    "procedureType": {
+      "description": "فئة الإجراء",
+      "label": "نوع الإجراء",
+      "options": {
+        "diagnostic": "تشخيصي - فحوصات/تصوير",
+        "emergency": "طارئ - رعاية عاجلة",
+        "preventive": "وقائي - رعاية وقائية",
+        "surgical": "جراحي - إجراء تدخلي",
+        "therapeutic": "علاجي - علاج"
+      },
+      "placeholder": "اختر النوع"
+    },
+    "status": {
+      "description": "الحالة الحالية للإجراء"
+    },
+    "filters": {
+      "status": {
+        "all": "كل الحالات",
+        "scheduled": "مجدول",
+        "inProgress": "قيد التنفيذ",
+        "completed": "مكتمل",
+        "postponed": "مؤجل",
+        "cancelled": "ملغى"
+      },
+      "sort": {
+        "date": "تاريخ الإجراء",
+        "procedureName": "اسم الإجراء",
+        "status": "الحالة",
+        "practitioner": "الطبيب"
+      },
+      "practitioner": {
+        "all": "كل الأطباء"
+      }
+    }
+  },
+  "symptoms": {
+    "messages": {
+      "saving": "جارٍ حفظ العَرَض..."
+    },
+    "occurrence": {
+      "additionalNotes": {
+        "description": "أي معلومات أخرى مهمة عن هذه النوبة",
+        "label": "ملاحظات إضافية",
+        "placeholder": "تفاصيل إضافية عن هذه النوبة..."
+      },
+      "associatedSymptoms": {
+        "description": "أعراض أخرى ظهرت مع هذه النوبة",
+        "label": "أعراض مصاحبة",
+        "placeholder": "أعراض أخرى (غثيان، دوخة، إلخ)"
+      },
+      "duration": {
+        "description": "كم استمرت هذه النوبة",
+        "label": "المدة",
+        "placeholder": "مثال: ساعتان، 30 دقيقة، طوال اليوم"
+      },
+      "impactLevel": {
+        "description": "إلى أي حد أثّر ذلك على أنشطتك اليومية",
+        "label": "التأثير على الحياة اليومية",
+        "placeholder": "اختر مستوى التأثير"
+      },
+      "impactLevelOptions": {
+        "debilitating": "مُعجِز - غير قادر على ممارسة الأنشطة",
+        "mild": "خفيف - صعوبة طفيفة في الأنشطة",
+        "moderate": "متوسط - بعض الأنشطة محدودة",
+        "noImpact": "بلا تأثير - قادر على العمل بشكل طبيعي",
+        "severe": "شديد - معظم الأنشطة صعبة"
+      },
+      "location": {
+        "description": "في أي مكان من جسمك شعرت بذلك",
+        "label": "الموضع",
+        "placeholder": "مثال: الصدغ الأيسر، أسفل الظهر، الجسم كله"
+      },
+      "occurrenceDate": {
+        "description": "تاريخ هذه النوبة تحديداً",
+        "label": "تاريخ الحدوث",
+        "placeholder": "متى حدثت هذه النوبة"
+      },
+      "painScale": {
+        "description": "قيّم مستوى الألم من 0 (لا يوجد) إلى 10 (أسوأ ألم ممكن)",
+        "label": "مقياس الألم (0-10)",
+        "placeholder": "0 = لا ألم، 10 = أسوأ ألم"
+      },
+      "reliefMethods": {
+        "description": "ما خفّف هذه النوبة",
+        "label": "وسائل التخفيف",
+        "placeholder": "ما الذي ساعد (دواء، راحة، ثلج، إلخ)"
+      },
+      "resolutionNotes": {
+        "description": "تفاصيل عن كيفية انتهاء هذه النوبة أو علاجها",
+        "label": "ملاحظات الزوال",
+        "placeholder": "كيف زالت هذه النوبة..."
+      },
+      "resolvedDate": {
+        "description": "اتركه فارغاً إن كانت النوبة مستمرة",
+        "label": "تاريخ الزوال",
+        "placeholder": "متى زالت هذه النوبة"
+      },
+      "resolvedTime": {
+        "description": "الوقت الذي زالت فيه هذه النوبة",
+        "label": "وقت الزوال",
+        "placeholder": "وقت زوال النوبة"
+      },
+      "severity": {
+        "description": "شدة العَرَض في هذه المرة",
+        "placeholder": "اختر مستوى الشدة"
+      },
+      "timeOfDay": {
+        "description": "في أي وقت من اليوم حدث ذلك",
+        "label": "وقت اليوم",
+        "placeholder": "اختر وقت اليوم"
+      },
+      "triggers": {
+        "description": "عوامل ربما سببت هذه النوبة أو زادتها سوءاً",
+        "label": "المحفّزات",
+        "placeholder": "ما الذي حفّز هذه النوبة (توتر، طعام، طقس، إلخ)"
+      }
+    },
+    "parent": {
+      "category": {
+        "description": "فئة اختيارية لتنظيم الأعراض",
+        "label": "الفئة",
+        "placeholder": "مثال: ألم، هضمي، تنفسي"
+      },
+      "firstOccurrenceDate": {
+        "description": "متى لاحظت هذا العَرَض لأول مرة",
+        "label": "تاريخ أول ظهور",
+        "placeholder": "متى عانيت منه أول مرة"
+      },
+      "generalNotes": {
+        "description": "معلومات عامة عن الأنماط أو التاريخ أو الملاحظات",
+        "label": "ملاحظات عامة",
+        "placeholder": "ملاحظات عامة عن هذا العَرَض..."
+      },
+      "isChronic": {
+        "description": "حدّد هذا إن كان عَرَضاً مستمراً/طويل الأمد",
+        "label": "حالة مزمنة"
+      },
+      "resolvedDate": {
+        "description": "تاريخ زوال هذا العَرَض تماماً",
+        "label": "تاريخ الزوال",
+        "placeholder": "متى زال هذا العَرَض"
+      },
+      "status": {
+        "description": "الحالة العامة الحالية لهذا العَرَض",
+        "label": "الحالة العامة",
+        "placeholder": "اختر الحالة"
+      },
+      "statusOptions": {
+        "active": "نشط - أعاني منه حالياً",
+        "recurring": "متكرر - يظهر ويختفي",
+        "resolved": "زال - لم أعد أعاني منه"
+      },
+      "symptomName": {
+        "description": "اسم العَرَض الذي تريد تتبعه",
+        "label": "اسم العَرَض",
+        "placeholder": "مثال: صداع نصفي، ألم ظهر مزمن"
+      },
+      "typicalTriggers": {
+        "description": "ما الذي يحفّز هذا العَرَض عادةً",
+        "label": "المحفّزات الشائعة",
+        "placeholder": "أضف المحفّزات الشائعة (توتر، طقس، أطعمة، إلخ)"
+      }
+    }
+  },
+  "treatmentPlan": {
+    "clickToExpand": "انقر للتوسيع وإضافة التفاصيل (اختياري)",
+    "conditions": "الحالات",
+    "encounters": "الزيارات",
+    "equipment": "المعدات",
+    "medications": "الأدوية",
+    "noEquipment": "لم يُعثر على معدات. يمكن إضافة المعدات بعد إنشاء العلاج.",
+    "noLabResults": "لم يُعثر على نتائج مختبر. أنشئ نتائج المختبر أولاً لربطها هنا.",
+    "noMedications": "لم يُعثر على أدوية. أنشئ الأدوية أولاً لربطها هنا.",
+    "noVisits": "لم يُعثر على زيارات. أنشئ الزيارات أولاً لربطها هنا."
+  },
+  "treatments": {
+    "amount": {
+      "description": "الكمية أو الشدة لكل جلسة",
+      "label": "الكمية",
+      "placeholder": "مثال: 500 ملغ، قرصان، 30 دقيقة"
+    },
+    "endDate": {
+      "description": "تاريخ الانتهاء المتوقع أو الفعلي",
+      "placeholder": "اختر تاريخ الانتهاء (إن كان معروفاً)"
+    },
+    "frequency": {
+      "description": "عدد مرات العلاج",
+      "label": "التكرار",
+      "placeholder": "اختر التكرار"
+    },
+    "frequencyOptions": {
+      "asNeeded": "عند الحاجة (PRN)",
+      "biWeekly": "كل أسبوعين",
+      "continuous": "مستمر",
+      "fourTimes": "أربع مرات يومياً (QID)",
+      "monthly": "شهرياً",
+      "onceDaily": "مرة يومياً",
+      "oneTime": "مرة واحدة فقط",
+      "threeTimes": "ثلاث مرات يومياً (TID)",
+      "twiceDaily": "مرتين يومياً (BID)",
+      "weekly": "أسبوعياً"
+    },
+    "medications": {
+      "specificEndDate": "تاريخ انتهاء العلاج",
+      "specificStartDate": "تاريخ بدء العلاج"
+    },
+    "mode": {
+      "advancedOption": "خطة علاج",
+      "description": "اختر طريقة تتبع هذا العلاج",
+      "label": "نمط العلاج",
+      "simpleOption": "بسيط"
+    },
+    "notes": {
+      "description": "تحديثات التقدم أو المشاهدات أو الملاحظات المهمة",
+      "label": "ملاحظات إضافية",
+      "placeholder": "ملاحظات التقدم، الآثار الجانبية، التعديلات، النتائج..."
+    },
+    "practitioner": {
+      "description": "عيّن طبيباً لهذا العلاج",
+      "placeholder": "اختر الطبيب (اختياري)"
+    },
+    "relatedCondition": {
+      "description": "اربط هذا العلاج بحالة طبية محددة",
+      "label": "الحالة المرتبطة",
+      "placeholder": "اختر الحالة (اختياري)"
+    },
+    "startDate": {
+      "description": "متى يبدأ/بدأ العلاج",
+      "placeholder": "اختر تاريخ البدء"
+    },
+    "treatmentDescription": {
+      "description": "تفاصيل شاملة عن نهج العلاج",
+      "label": "وصف العلاج",
+      "placeholder": "وصف تفصيلي لخطة العلاج..."
+    },
+    "treatmentName": {
+      "description": "الاسم المحدد للعلاج أو وصفه",
+      "label": "اسم العلاج",
+      "placeholder": "مثال: علاج طبيعي لألم أسفل الظهر"
+    },
+    "treatmentStatus": {
+      "description": "المرحلة الحالية في مسار العلاج",
+      "label": "حالة العلاج",
+      "options": {
+        "active": "نشط - قيد العلاج حالياً",
+        "cancelled": "ملغى - أُوقف العلاج",
+        "completed": "مكتمل - انتهى العلاج بنجاح",
+        "onHold": "معلّق - متوقف مؤقتاً",
+        "planned": "مخطط - العلاج مجدول مستقبلاً"
+      },
+      "placeholder": "اختر الحالة"
+    },
+    "treatmentType": {
+      "description": "فئة العلاج",
+      "label": "نوع العلاج",
+      "options": {
+        "behavioralTherapy": "علاج سلوكي - علاج الصحة النفسية",
+        "chemotherapy": "علاج كيميائي - علاج السرطان",
+        "dialysis": "غسيل الكلى - دعم وظائف الكلى",
+        "immunotherapy": "علاج مناعي - علاج الجهاز المناعي",
+        "medication": "دوائي - علاج بالأدوية",
+        "occupationalTherapy": "علاج وظيفي - تحسين القدرات الوظيفية",
+        "other": "أخرى - حدّد في الوصف",
+        "physicalTherapy": "علاج طبيعي - إعادة تأهيل",
+        "radiation": "إشعاعي - علاج بالأشعة",
+        "speechTherapy": "علاج النطق - تحسين التواصل",
+        "surgery": "جراحة - إجراء جراحي"
+      },
+      "placeholder": "اختر النوع"
+    },
+    "filters": {
+      "status": {
+        "all": "كل الحالات",
+        "active": "نشط",
+        "completed": "مكتمل",
+        "planned": "مخطط",
+        "onHold": "معلّق",
+        "cancelled": "ملغى"
+      },
+      "sort": {
+        "startDate": "تاريخ البدء",
+        "treatmentName": "اسم العلاج",
+        "status": "الحالة",
+        "practitioner": "الطبيب"
+      }
+    }
+  },
+  "visits": {
+    "attendingPractitioner": {
+      "label": "الطبيب المعالج"
+    },
+    "diagnosisAssessment": {
+      "label": "التشخيص/التقييم"
+    },
+    "filters": {
+      "timing": {
+        "all": "كل الزيارات",
+        "past": "السابقة",
+        "placeholder": "القادمة أو السابقة",
+        "upcoming": "القادمة"
+      }
+    },
+    "followUpInstructions": {
+      "label": "تعليمات المتابعة"
+    },
+    "form": {
+      "dividers": {
+        "clinicalInformation": "المعلومات السريرية"
+      },
+      "fields": {
+        "additionalNotes": {
+          "description": "أي ملاحظات أو تفاصيل إضافية مهمة",
+          "placeholder": "أي تفاصيل مهمة أخرى عن الزيارة..."
+        },
+        "attendingPractitioner": {
+          "description": "الطبيب الذي أجرى الزيارة",
+          "label": "الطبيب المعالج",
+          "placeholder": "اختر الطبيب (اختياري)"
+        },
+        "chiefComplaint": {
+          "description": "المشكلة الصحية أو العَرَض الرئيسي الذي استدعى الزيارة",
+          "placeholder": "الشكوى أو العَرَض الرئيسي"
+        },
+        "diagnosisAssessment": {
+          "description": "التشخيص الطبي أو التقييم السريري",
+          "label": "التشخيص/التقييم",
+          "placeholder": "التقييم السريري أو التشخيص من الزيارة..."
+        },
+        "durationMinutes": {
+          "description": "مدة الزيارة",
+          "label": "المدة (بالدقائق)",
+          "placeholder": "مدة الزيارة"
+        },
+        "followUpInstructions": {
+          "description": "تعليمات الرعاية المستمرة ومواعيد المتابعة",
+          "placeholder": "تعليمات رعاية المتابعة..."
+        },
+        "location": {
+          "description": "مكان الزيارة",
+          "placeholder": "أين تمت الزيارة"
+        },
+        "priority": {
+          "description": "مستوى أولوية الزيارة",
+          "placeholder": "اختر مستوى الأولوية"
+        },
+        "reason": {
+          "description": "الغرض الرئيسي من هذه الزيارة الطبية",
+          "label": "سبب الزيارة",
+          "placeholder": "مثال: فحص سنوي، متابعة، مراجعة أعراض"
+        },
+        "relatedCondition": {
+          "description": "اربط هذه الزيارة بحالة محددة إن وُجدت",
+          "label": "الحالة المرتبطة (اختياري)",
+          "placeholder": "اختر الحالة المرتبطة بهذه الزيارة"
+        },
+        "treatmentPlan": {
+          "description": "توصيات العلاج والتدخلات الموصوفة",
+          "placeholder": "العلاج الموصى به أو الخطوات التالية..."
+        },
+        "visitDate": {
+          "description": "متى تمت الزيارة أو موعدها المقرر",
+          "label": "تاريخ الزيارة",
+          "placeholder": "اختر تاريخ الزيارة"
+        },
+        "visitTime": {
+          "description": "اتركه فارغاً لزيارة طوال اليوم",
+          "label": "وقت البدء"
+        },
+        "visitType": {
+          "description": "نوع الزيارة الطبية",
+          "placeholder": "اختر نوع الزيارة"
+        }
+      },
+      "locationOptions": {
+        "clinic": "عيادة",
+        "doctorsOffice": "عيادة الطبيب",
+        "emergencyRoom": "قسم الطوارئ",
+        "homeVisit": "زيارة منزلية",
+        "hospital": "مستشفى",
+        "telehealth": "استشارة عن بُعد",
+        "urgentCare": "رعاية عاجلة"
+      },
+      "priorityOptions": {
+        "routine": "روتينية",
+        "urgent": "عاجلة"
+      },
+      "visitTypeOptions": {
+        "annualCheckup": "فحص سنوي",
+        "consultation": "استشارة",
+        "emergency": "طوارئ",
+        "followUp": "متابعة",
+        "preventiveCare": "رعاية وقائية",
+        "routineVisit": "زيارة روتينية",
+        "specialistReferral": "إحالة لأخصائي"
+      }
+    },
+    "relatedCondition": {
+      "label": "الحالة المرتبطة (اختياري)"
+    },
+    "reminders": {
+      "allDayNote": "لا يوجد وقت بدء، لذا هذه زيارة طوال اليوم: تُرسل التذكيرات الساعة {{time}}. أضف وقت بدء في تبويب معلومات الزيارة لاستخدام التذكيرات بالساعات أو الدقائق.",
+      "custom": {
+        "add": "إضافة",
+        "label": "وقت مخصص قبل الزيارة",
+        "unit": "الوحدة"
+      },
+      "enabled": {
+        "description": "يرسل إشعاراً عبر قنوات الإشعارات الخاصة بك.",
+        "label": "ذكّرني بهذه الزيارة"
+      },
+      "includeDetails": {
+        "description": "افتراضياً يُظهر التذكير سبب الزيارة ووقتها فقط.",
+        "label": "تضمين الطبيب والمكان"
+      },
+      "noChannelsTitle": "لا توجد قناة إشعارات مفعّلة",
+      "noChannelsWarning": "لا توجد قناة إشعارات مفعّلة لتذكيرات الزيارات. افتح إعدادات الإشعارات لتفعيل قناة.",
+      "noneSelected": "اختر تذكيراً واحداً على الأقل.",
+      "off": "متوقف",
+      "offsets": {
+        "dayOf": "يوم الزيارة",
+        "daysBefore_one": "قبل يوم واحد ({{count}})",
+        "daysBefore_other": "قبل {{count}} أيام",
+        "daysBefore_zero": "قبل {{count}} أيام",
+        "daysBefore_two": "قبل يومين ({{count}})",
+        "daysBefore_few": "قبل {{count}} أيام",
+        "daysBefore_many": "قبل {{count}} أيام",
+        "hoursBefore_one": "قبل ساعة واحدة ({{count}})",
+        "hoursBefore_other": "قبل {{count}} ساعات",
+        "hoursBefore_zero": "قبل {{count}} ساعات",
+        "hoursBefore_two": "قبل ساعتين ({{count}})",
+        "hoursBefore_few": "قبل {{count}} ساعات",
+        "hoursBefore_many": "قبل {{count}} ساعات",
+        "minutesBefore_one": "قبل دقيقة واحدة ({{count}})",
+        "minutesBefore_other": "قبل {{count}} دقائق",
+        "minutesBefore_zero": "قبل {{count}} دقائق",
+        "minutesBefore_two": "قبل دقيقتين ({{count}})",
+        "minutesBefore_few": "قبل {{count}} دقائق",
+        "minutesBefore_many": "قبل {{count}} دقائق"
+      },
+      "openSettings": "فتح إعدادات الإشعارات",
+      "pastVisit": "مضى تاريخ هذه الزيارة، لذا لن تُرسل تذكيراتها.",
+      "problems": {
+        "duplicate": "هذا التذكير مضبوط مسبقاً.",
+        "needsTime": "التذكيرات بالساعات أو الدقائق تحتاج وقت بدء.",
+        "tooFar": "يمكن أن تكون التذكيرات قبل الزيارة بـ 30 يوماً كحد أقصى.",
+        "tooMany": "يمكنك ضبط ما يصل إلى {{max}} تذكيرات."
+      },
+      "saveBeforeTest": "احفظ الزيارة أولاً لإرسال تذكير تجريبي.",
+      "tabLabel": "التذكيرات",
+      "testButton": "إرسال تذكير تجريبي الآن",
+      "testError": "تعذّر إرسال التذكير التجريبي",
+      "testSuccess": "أُرسل التذكير التجريبي",
+      "timedNote": "تُرسل تذكيرات الأيام الساعة {{time}}؛ أما التذكيرات بالساعات أو الدقائق فتُحسب رجوعاً من وقت البدء.",
+      "units": {
+        "days": "أيام",
+        "hours": "ساعات",
+        "minutes": "دقائق"
+      },
+      "when": "متى"
+    },
+    "table": {
+      "visitType": "نوع الزيارة"
+    },
+    "upcoming": "القادمة",
+    "viewModal": {
+      "chiefComplaint": "الشكوى الرئيسية",
+      "followUpInstructions": "تعليمات المتابعة",
+      "priority": "الأولوية"
+    }
+  }
+}
