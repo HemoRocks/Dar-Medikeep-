@@ -64,6 +64,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr-ell \
     fonts-noto-cjk \
     fonts-noto-core \
+    fonts-dejavu-core \
     poppler-utils \
     && install -d /usr/share/postgresql-common/pgdg \
     && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
