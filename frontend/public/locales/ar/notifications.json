@@ -1,0 +1,492 @@
+{
+  "categories": {
+    "medical": "طبي"
+  },
+  "channels": {
+    "add": "إضافة قناة",
+    "configTitle": "إعدادات {{type}}",
+    "confirmDelete": "هل أنت متأكد من حذف هذه القناة؟",
+    "createError": "تعذّر إنشاء القناة",
+    "createFailed": "تعذّر إنشاء القناة",
+    "createSuccess": "تم إنشاء القناة بنجاح",
+    "delete": "حذف القناة",
+    "deleteConfirm": "هل أنت متأكد من حذف هذه القناة؟",
+    "deleteError": "تعذّر حذف القناة",
+    "deleteFailed": "تعذّر حذف القناة",
+    "deleteSuccess": "تم حذف القناة بنجاح",
+    "description": "أضف قنوات توصيل الإشعارات وأدِرها",
+    "discord": {
+      "avatarUrl": {
+        "description": "صورة مخصصة لبوت الإشعارات",
+        "label": "رابط الصورة (اختياري)",
+        "placeholder": "https://example.com/avatar.png"
+      },
+      "username": {
+        "description": "اسم مخصص لبوت الإشعارات",
+        "label": "اسم البوت (اختياري)",
+        "placeholder": "MediKeep"
+      },
+      "webhookUrl": {
+        "description": "أنشئ Webhook من إعدادات خادم Discord",
+        "label": "رابط Webhook",
+        "placeholder": "https://discord.com/api/webhooks/..."
+      }
+    },
+    "edit": "تعديل القناة",
+    "email": {
+      "fromEmail": {
+        "description": "البريد الإلكتروني للمرسل",
+        "label": "البريد المرسِل",
+        "placeholder": "notifications@example.com"
+      },
+      "smtpHost": {
+        "description": "خادم SMTP لمزوّد بريدك",
+        "label": "خادم SMTP",
+        "placeholder": "smtp.gmail.com"
+      },
+      "smtpPassword": {
+        "description": "في Gmail استخدم كلمة مرور التطبيقات",
+        "label": "كلمة مرور SMTP",
+        "placeholder": "كلمة مرور التطبيق أو كلمة مرور البريد"
+      },
+      "smtpPort": {
+        "description": "عادةً 587 (TLS) أو 465 (SSL)",
+        "label": "منفذ SMTP",
+        "placeholder": "587"
+      },
+      "smtpUser": {
+        "description": "بريدك الإلكتروني أو اسم المستخدم",
+        "label": "اسم مستخدم SMTP",
+        "placeholder": "your-email@gmail.com"
+      },
+      "toEmail": {
+        "description": "العنوان الذي تُرسل إليه الإشعارات",
+        "label": "البريد المستلِم",
+        "placeholder": "your-email@example.com"
+      },
+      "useTls": {
+        "description": "تفعيل تشفير TLS (موصى به)",
+        "label": "استخدام TLS"
+      }
+    },
+    "empty": "لا توجد قنوات إشعارات.",
+    "emptyHint": "أضف قناة لتبدأ باستلام الإشعارات عبر Discord أو البريد الإلكتروني أو Gotify أو ntfy أو Webhook.",
+    "errors": {
+      "fieldRequired": "{{field}} مطلوب",
+      "nameRequired": "اسم القناة مطلوب"
+    },
+    "fields": {
+      "enabled": "تفعيل هذه القناة",
+      "name": "اسم القناة",
+      "namePlaceholder": "خادم Discord الخاص بي",
+      "type": "نوع القناة"
+    },
+    "form": {
+      "configSection": "إعدادات القناة",
+      "enabled": {
+        "description": "استلام الإشعارات عبر هذه القناة",
+        "label": "تفعيل القناة"
+      },
+      "name": {
+        "description": "اسم مألوف للتعرف على هذه القناة",
+        "label": "اسم القناة",
+        "placeholder": "مثال: خادم Discord الخاص بي"
+      },
+      "title": "تفاصيل القناة",
+      "type": {
+        "description": "الخدمة التي تُرسل عبرها الإشعارات",
+        "label": "نوع القناة",
+        "placeholder": "اختر نوع القناة"
+      }
+    },
+    "gotify": {
+      "appToken": {
+        "description": "أنشئ تطبيقاً في Gotify للحصول على رمز",
+        "label": "رمز التطبيق",
+        "placeholder": "رمز التطبيق من Gotify"
+      },
+      "priority": {
+        "description": "أولوية الرسالة (1-10، الافتراضي 5)",
+        "placeholder": "5"
+      },
+      "serverUrl": {
+        "description": "رابط خادم Gotify",
+        "label": "رابط الخادم",
+        "placeholder": "https://gotify.example.com"
+      }
+    },
+    "lastUsed": "آخر استخدام",
+    "loadError": "تعذّر تحميل تفاصيل القناة",
+    "noChannels": "لا توجد قنوات إشعارات",
+    "noChannelsHint": "أضف قناة لتبدأ باستلام الإشعارات",
+    "notificationsSent": "{{count}} إشعارات مرسلة",
+    "ntfy": {
+      "authToken": {
+        "description": "رمز Bearer للمواضيع المحمية (اتركه فارغاً للمواضيع العامة)",
+        "label": "رمز المصادقة (اختياري)",
+        "placeholder": "tk_..."
+      },
+      "priority": {
+        "description": "أولوية الرسالة (1=الأدنى، 3=الافتراضي، 5=الأعلى)",
+        "label": "الأولوية",
+        "placeholder": "3"
+      },
+      "serverUrl": {
+        "description": "رابط خادم ntfy (الافتراضي: https://ntfy.sh)",
+        "label": "رابط الخادم",
+        "placeholder": "https://ntfy.sh"
+      },
+      "topic": {
+        "description": "اسم موضوع فريد. اشترك في الموضوع نفسه على ntfy.sh أو في تطبيق ntfy.",
+        "label": "الموضوع",
+        "placeholder": "my-alerts"
+      }
+    },
+    "sentCount_one": "{{count}} مرسل",
+    "sentCount_other": "{{count}} مرسلة",
+    "sentCount_zero": "{{count}} مرسلة",
+    "sentCount_two": "{{count}} مرسلة",
+    "sentCount_few": "{{count}} مرسلة",
+    "sentCount_many": "{{count}} مرسلة",
+    "test": "اختبار",
+    "testError": "تعذّر إرسال إشعار الاختبار",
+    "testFailed": "فشل إشعار الاختبار",
+    "testing": "جارٍ الاختبار...",
+    "testSuccess": "تم إرسال إشعار الاختبار بنجاح!",
+    "title": "قنوات الإشعارات",
+    "types": {
+      "discord": "Discord",
+      "gotify": "Gotify",
+      "ntfy": "ntfy",
+      "webhook": "Webhook"
+    },
+    "updateError": "تعذّر تحديث القناة",
+    "updateFailed": "تعذّر تحديث القناة",
+    "updateSuccess": "تم تحديث القناة بنجاح",
+    "verified": "تم التحقق",
+    "webhook": {
+      "authToken": {
+        "description": "رمز التفويض للـ Webhook",
+        "label": "رمز المصادقة (اختياري)",
+        "placeholder": "رمز Bearer أو مفتاح API"
+      },
+      "headers": {
+        "description": "كائن JSON يحتوي على ترويسات مخصصة",
+        "label": "ترويسات مخصصة (اختياري)",
+        "placeholder": "{\"Authorization\": \"Bearer token\"}"
+      },
+      "method": {
+        "description": "طريقة HTTP لطلب الـ Webhook",
+        "label": "طريقة HTTP"
+      },
+      "url": {
+        "description": "الرابط الذي يستلم بيانات الإشعارات",
+        "label": "رابط Webhook",
+        "placeholder": "https://api.example.com/webhook"
+      }
+    }
+  },
+  "description": "اضبط طريقة استلام الإشعارات للأحداث المهمة",
+  "error": "تعذّر تحميل إعدادات الإشعارات",
+  "events": {
+    "backup_code_used": {
+      "description": "عند استخدام رمز احتياطي لتسجيل الدخول إلى حسابك",
+      "name": "استخدام رمز احتياطي"
+    },
+    "backup_completed": {
+      "description": "عند اكتمال نسخة احتياطية بنجاح",
+      "name": "اكتمال النسخ الاحتياطي"
+    },
+    "backup_failed": {
+      "description": "عند فشل النسخ الاحتياطي",
+      "name": "فشل النسخ الاحتياطي"
+    },
+    "immunization_due": {
+      "description": "عند اقتراب موعد تطعيم",
+      "name": "موعد تطعيم قريب"
+    },
+    "immunization_overdue": {
+      "description": "عند فوات موعد تطعيم",
+      "name": "تطعيم متأخر"
+    },
+    "invitation_accepted": {
+      "description": "عند قبول دعوة المشاركة الخاصة بك",
+      "name": "قبول الدعوة"
+    },
+    "invitation_received": {
+      "description": "عندما يشارك أحدهم سجلات معك",
+      "name": "استلام دعوة"
+    },
+    "lab_result_abnormal": {
+      "description": "عندما تكون نتائج المختبر خارج المعدل الطبيعي",
+      "name": "نتائج مختبر غير طبيعية"
+    },
+    "lab_result_available": {
+      "description": "عند إضافة نتائج مختبر جديدة",
+      "name": "نتائج المختبر متاحة"
+    },
+    "login_from_new_device": {
+      "description": "عند الدخول إلى حسابك من جهاز جديد",
+      "name": "دخول من جهاز جديد"
+    },
+    "medication_reminder_due": {
+      "description": "عند حلول موعد تناول دواء مجدول",
+      "name": "تذكير بالدواء"
+    },
+    "password_changed": {
+      "description": "عند تغيير كلمة المرور",
+      "name": "تغيير كلمة المرور"
+    },
+    "sessions_revoked": {
+      "description": "عند تسجيل الخروج من أجهزتك الأخرى",
+      "name": "تسجيل الخروج من الأجهزة الأخرى"
+    },
+    "share_revoked": {
+      "description": "عند إلغاء الوصول إلى السجلات المشتركة",
+      "name": "إلغاء المشاركة"
+    },
+    "test_notification": {
+      "description": "إشعار اختبار يدوي",
+      "name": "إشعار اختبار"
+    },
+    "two_factor_disabled": {
+      "description": "عند إيقاف المصادقة الثنائية لحسابك",
+      "name": "إيقاف المصادقة الثنائية"
+    },
+    "two_factor_failures": {
+      "description": "عند استخدام كلمة مرورك مع رموز مصادقة ثنائية خاطئة كثيرة",
+      "name": "رموز خاطئة متكررة"
+    },
+    "visit_reminder_due": {
+      "description": "قبل زيارة قادمة",
+      "name": "تذكير بالزيارة"
+    }
+  },
+  "history": {
+    "description": "آخر الإشعارات المرسلة عبر قنواتك",
+    "fields": {
+      "channel": "القناة"
+    },
+    "loading": "جارٍ تحميل السجل...",
+    "noHistory": "لم تُرسل أي إشعارات بعد",
+    "noHistoryHint": "ستظهر الإشعارات هنا بعد إرسالها",
+    "page": "صفحة {{current}} من {{total}}",
+    "showLess": "عرض أقل",
+    "showMore": "عرض المزيد",
+    "status": {
+      "failed": "فشل",
+      "sent": "أُرسل"
+    },
+    "title": "سجل الإشعارات"
+  },
+  "loading": "جارٍ تحميل إعدادات الإشعارات...",
+  "preferences": {
+    "categories": {
+      "collaboration": "المشاركة والتعاون",
+      "medical": "أحداث طبية",
+      "other": "أحداث أخرى",
+      "security": "تنبيهات أمنية",
+      "sharing": "المشاركة والدعوات",
+      "system": "أحداث النظام"
+    },
+    "comingSoon": "قريباً",
+    "description": "اختر الأحداث التي تُطلق إشعارات على كل قناة",
+    "loading": "جارٍ تحميل التفضيلات...",
+    "noChannels": "أضف قناة إشعارات أولاً لضبط تفضيلات الأحداث",
+    "saveFailed": "تعذّر حفظ التفضيل",
+    "saveSuccess": "تم حفظ التفضيل",
+    "title": "إشعارات الأحداث",
+    "updateError": "تعذّر تحديث التفضيل"
+  },
+  "title": "إعدادات الإشعارات",
+  "toasts": {
+    "auth": {
+      "accessDeniedAdmin": "تم رفض الوصول: يتطلب صلاحيات المسؤول",
+      "accessDeniedRole": "تم رفض الوصول: يتطلب دور {{role}}",
+      "accessDeniedRoles": "تم رفض الوصول: يتطلب أحد هذه الأدوار: {{roles}}",
+      "accountCreatedSuccess": "تم إنشاء الحساب بنجاح! جارٍ تسجيل دخولك...",
+      "loginFailed": "فشل تسجيل الدخول",
+      "loginRequired": "يرجى تسجيل الدخول للوصول إلى هذه الصفحة",
+      "loginSuccess": "تم تسجيل الدخول بنجاح!",
+      "logoutIncomplete": "تم تسجيل خروجك على هذا الجهاز، لكن الخادم لم يؤكد ذلك. أغلق المتصفح للتأكد.",
+      "logoutSuccess": "تم تسجيل الخروج بنجاح",
+      "sessionExpired": "انتهت الجلسة بسبب عدم النشاط",
+      "sessionExpiredLogin": "انتهت الجلسة. يرجى تسجيل الدخول مجدداً.",
+      "ssoFailed": "تعذّر بدء الدخول الموحّد",
+      "userCreatedSuccess": "تم إنشاء حساب المستخدم بنجاح!",
+      "userCreatedWithLinkSuccess": "تم إنشاء المستخدم وربطه بمريض موجود بنجاح!"
+    },
+    "documents": {
+      "linkFailed": "تعذّر ربط المستند",
+      "linkSuccess": "تم ربط المستند بنجاح",
+      "unlinkFailed": "تعذّر فك ربط المستند",
+      "unlinkSuccess": "تم فك ربط المستند بنجاح"
+    },
+    "familySharing": {
+      "accessRevoked": "تم إلغاء الوصول",
+      "invitationFailed": "تعذّر إرسال الدعوة",
+      "invitationSent": "تم إرسال الدعوة بنجاح!",
+      "loadFailed": "تعذّر تحميل معلومات المشاركة",
+      "revokeFailed": "تعذّر إلغاء الوصول"
+    },
+    "files": {
+      "downloadFailed": "فشل تنزيل الملف"
+    },
+    "generic": {
+      "allOperationsFailed": "فشلت جميع عمليات {{operation}}. يرجى المحاولة مجدداً.",
+      "allOperationsSuccess": "اكتملت جميع عمليات {{operation}} ({{total}}) بنجاح!",
+      "downloadFailed": "فشل التنزيل",
+      "operationFailed": "فشلت العملية",
+      "operationFailedTitle": "فشل {{operation}}",
+      "operationPartial": "اكتملت {{success}}/{{total}} من عمليات {{operation}} بنجاح. فشلت {{failed}}.",
+      "operationPartialTitle": "اكتمل {{operation}} مع أخطاء",
+      "operationSuccess": "اكتمل {{operation}} بنجاح!",
+      "saveFailed": "فشل الحفظ",
+      "success": "تم بنجاح!",
+      "warning": "تحذير"
+    },
+    "invitations": {
+      "accessRevoked": "تم إلغاء الوصول",
+      "accessRevokedMessage": "تم إلغاء الوصول.",
+      "alreadyRevoked": "ملغاة مسبقاً",
+      "alreadyRevokedMessage": "تم إلغاء هذه الدعوة مسبقاً.",
+      "cancelFailed": "تعذّر إلغاء الدعوة",
+      "cancelled": "تم إلغاء الدعوة",
+      "cancelledMessage": "تم إلغاء الدعوة.",
+      "respondFailed": "تعذّر الرد على الدعوة",
+      "revokeFailed": "تعذّر إلغاء الوصول"
+    },
+    "labResults": {
+      "addedMessage": "تمت إضافة {{count}} من مكونات الفحص إلى نتيجة المختبر.",
+      "addedSuccess": "تم بنجاح!",
+      "addFailed": "تعذّرت إضافة مكونات الفحص",
+      "deletedMessage": "تم حذف {{name}}",
+      "deletedSuccess": "تم حذف المكوّن",
+      "noTextMessage": "يرجى لصق نص نتائج المختبر في مربع الإدخال.",
+      "noTextToParse": "لا يوجد نص للتحليل",
+      "parsedCount": "تم العثور على {{count}} من مكونات الفحص. راجعها في تبويب المعاينة.",
+      "parseWarning": "تعذّر تحليل بعض الأسطر",
+      "templateApplied": "تم تطبيق القالب",
+      "templateAppliedMessage": "تمت إضافة {{count}} مكونات من القالب «{{name}}».",
+      "textParsed": "تم تحليل النص",
+      "trendExportFailed": "تعذّر تصدير الرسم البياني",
+      "trendExportSuccess": "تم تصدير الرسم البياني بنجاح",
+      "updateFailed": "تعذّر تحديث المكوّن"
+    },
+    "patient": {
+      "createdSuccess": "تم إنشاء {{name}} بنجاح",
+      "deletedNoOthers": "تم حذف {{name}} بنجاح. لا يوجد مرضى آخرون.",
+      "deletedSuccess": "تم حذف {{name}} بنجاح",
+      "deletedSwitched": "تم حذف {{name}} بنجاح. تم التبديل إلى {{fallbackName}}.",
+      "deleteFailed": "فشل الحذف: {{message}}",
+      "deleteOwnOnly": "يمكنك حذف المرضى الذين تملكهم فقط",
+      "nowViewing": "تعرض الآن {{name}}",
+      "removeAccessFailed": "فشلت إزالة الوصول: {{message}}",
+      "removedAccess": "تمت إزالة الوصول إلى {{name}}",
+      "removeOwnOnly": "لا يمكنك إزالة الوصول إلى مرضى تملكهم",
+      "switchFailed": "فشل التبديل: {{message}}",
+      "updatedSuccess": "تم تحديث {{name}} بنجاح"
+    },
+    "photo": {
+      "photoBeingUploaded": "يتم رفع صورة حالياً. يرجى الانتظار حتى يكتمل الرفع.",
+      "pleaseWait": "يرجى الانتظار",
+      "uploadSuccess": "تم رفع الصورة بنجاح"
+    },
+    "reports": {
+      "noRecordsMessage": "يرجى تحديد سجل واحد على الأقل من الفئات أدناه لإنشاء تقرير.",
+      "noRecordsSelected": "لم يتم تحديد سجلات",
+      "templateDeleted": "تم حذف القالب بنجاح",
+      "templateDeleteFailed": "تعذّر حذف القالب",
+      "templateLoaded": "تم تحميل القالب «{{name}}»",
+      "templateNameRequired": "اسم القالب مطلوب",
+      "templateSaved": "تم حفظ القالب بنجاح",
+      "templateSaveFailed": "تعذّر حفظ القالب",
+      "validationError": "خطأ في التحقق"
+    },
+    "security": {
+      "backupCodesLow_one": "تبقّى لديك رمز احتياطي واحد ({{count}}). أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesLow_other": "تبقّى لديك {{count}} رموز احتياطية. أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesLow_zero": "تبقّى لديك {{count}} رموز احتياطية. أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesLow_two": "تبقّى لديك رمزان احتياطيان ({{count}}). أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesLow_few": "تبقّى لديك {{count}} رموز احتياطية. أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesLow_many": "تبقّى لديك {{count}} رموز احتياطية. أنشئ رموزاً جديدة من الإعدادات.",
+      "backupCodesRegenerated": "تم إنشاء رموز احتياطية جديدة. الرموز القديمة لم تعد تعمل.",
+      "lockoutCleared": "يمكن لـ {{username}} محاولة تسجيل الدخول مجدداً.",
+      "lockoutClearFailed": "تعذّر رفع قفل تسجيل الدخول. يرجى المحاولة مجدداً.",
+      "otherSessionsFailed": "تعذّر تسجيل الخروج من أجهزتك الأخرى. يرجى المحاولة مجدداً.",
+      "otherSessionsSignedOut": "تم تسجيل الخروج من أجهزتك الأخرى.",
+      "printBlocked": "حظر متصفحك نافذة الطباعة. اسمح بالنوافذ المنبثقة لهذا الموقع، أو استخدم التنزيل بدلاً من ذلك.",
+      "trustedDeviceForgetFailed": "تعذّر نسيان الجهاز. يرجى المحاولة مجدداً.",
+      "trustedDeviceForgotten": "سيطلب ذلك المتصفح رمزاً عند تسجيل الدخول التالي.",
+      "trustedDevicesForgotten": "ستطلب كل المتصفحات رمزاً عند تسجيل الدخول التالي.",
+      "twoFactorDisabled": "تم إيقاف المصادقة الثنائية.",
+      "twoFactorEnabled": "تم تفعيل المصادقة الثنائية. تم تسجيل الخروج من أجهزتك الأخرى.",
+      "twoFactorResetByAdmin": "تم إيقاف المصادقة الثنائية لـ {{username}}.",
+      "twoFactorResetFailed": "تعذّرت إعادة تعيين المصادقة الثنائية. يرجى المحاولة مجدداً."
+    },
+    "settings": {
+      "cleanupComplete": "اكتمل التنظيف: تم تنظيف {{cleaned}} ملفات وحذف {{deleted}} ملفات",
+      "cleanupFailed": "تعذّر تنظيف الملفات. يرجى المحاولة لاحقاً.",
+      "noOutOfSync": "لا توجد ملفات غير متزامنة لتنظيفها",
+      "saved": "تم حفظ الإعدادات بنجاح",
+      "saveFailed": "تعذّر حفظ الإعدادات",
+      "sessionTimeoutUpdated": "تم تحديث مهلة الجلسة إلى {{minutes}} دقيقة. تم تجديد جلستك."
+    },
+    "sharing": {
+      "accessRevoked": "تم إلغاء وصول المستخدم {{userId}}",
+      "cancelFailed": "تعذّر إلغاء الدعوة: {{message}}",
+      "invalidJson": "صيغة JSON غير صحيحة في {{fieldName}}. يرجى التحقق من الصياغة.",
+      "invitationCancelled": "تم إلغاء الدعوة بنجاح",
+      "invitationFailed": "فشلت الدعوة: {{message}}",
+      "invitationSent": "تم إرسال الدعوة بنجاح إلى {{recipient}}",
+      "revokeFailed": "فشل الإلغاء: {{message}}",
+      "shareUpdated": "تم تحديث مشاركة المريض بنجاح",
+      "updateFailed": "فشل التحديث: {{message}}"
+    },
+    "tagSearch": {
+      "loadFailed": "تعذّر تحميل الوسوم الشائعة",
+      "noTagsSelected": "يرجى اختيار وسم واحد على الأقل للبحث",
+      "noTagsSelectedTitle": "لم يتم اختيار وسوم",
+      "searchFailed": "تعذّر البحث في السجلات بالوسوم"
+    },
+    "upload": {
+      "backgroundProcessing": "تتم معالجة «{{fileName}}» في الخلفية. سيتم إشعارك عند الاكتمال.",
+      "completedWithErrors": "اكتمل الرفع مع أخطاء",
+      "documentAdded": "تمت إضافة المستند إلى Paperless",
+      "duplicateDocument": "مستند مكرر",
+      "fileUploadedSuccess": "تم رفع «{{fileName}}» إلى Paperless بنجاح!",
+      "fileUploadFailed": "فشل رفع الملف",
+      "paperlessUploadFailed": "فشل الرفع إلى Paperless",
+      "partialSuccess": "تم رفع {{completed}}/{{total}} ملفات بنجاح. فشل {{failed}}."
+    },
+    "vitals": {
+      "deleteFailed": "تعذّر حذف سجل العلامات الحيوية",
+      "deleteSuccess": "تم حذف سجل العلامات الحيوية بنجاح",
+      "formErrors": "يرجى تصحيح أخطاء النموذج",
+      "savedSuccess": "تم {{action}} العلامات الحيوية بنجاح!",
+      "saveFailed": "تعذّر {{action}} العلامات الحيوية"
+    }
+  },
+  "validation": {
+    "appTokenRequired": "رمز التطبيق مطلوب",
+    "fromEmailInvalid": "صيغة البريد الإلكتروني غير صحيحة",
+    "fromEmailRequired": "البريد المرسِل مطلوب",
+    "headersInvalid": "يجب أن تكون الترويسات بصيغة JSON صحيحة",
+    "nameRequired": "اسم القناة مطلوب",
+    "nameTooLong": "لا يمكن أن يتجاوز الاسم 100 حرف",
+    "serverUrlInvalid": "صيغة الرابط غير صحيحة",
+    "serverUrlRequired": "رابط الخادم مطلوب",
+    "smtpHostRequired": "خادم SMTP مطلوب",
+    "smtpPasswordRequired": "كلمة مرور SMTP مطلوبة",
+    "smtpPortInvalid": "يجب أن يكون المنفذ بين 1 و65535",
+    "smtpPortRequired": "منفذ SMTP مطلوب",
+    "smtpUserRequired": "اسم مستخدم SMTP مطلوب",
+    "toEmailInvalid": "صيغة البريد الإلكتروني غير صحيحة",
+    "toEmailRequired": "البريد المستلِم مطلوب",
+    "typeRequired": "نوع القناة مطلوب",
+    "urlInvalid": "صيغة الرابط غير صحيحة",
+    "urlRequired": "رابط Webhook مطلوب",
+    "webhookUrlInvalid": "صيغة رابط Webhook غير صحيحة",
+    "webhookUrlRequired": "رابط Webhook مطلوب"
+  }
+}
