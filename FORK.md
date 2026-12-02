@@ -17,7 +17,7 @@ changes. It is merged into `family` too, so we can use it before upstream does.
 
 ## Staying in sync with upstream
 
-- **Automatic:** the *Family sync upstream* workflow runs daily at 06:00 Dubai time.
+- **Automatic:** the *Family sync upstream* workflow runs at 06:00 Dubai time on the 1st of each month (run it by hand from the Actions tab any time).
   It fast-forwards `main` to upstream and opens a PR `main -> family` when there
   is something new. Review and merge it with a **merge commit** (not squash).
   You can also run it any time from the Actions tab.

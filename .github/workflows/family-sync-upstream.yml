@@ -11,7 +11,7 @@ name: Family sync upstream
 
 on:
   schedule:
-    - cron: '0 2 * * *' # 06:00 Dubai
+    - cron: '0 2 1 * *' # 06:00 Dubai on the 1st of each month
   workflow_dispatch:
 
 concurrency:
