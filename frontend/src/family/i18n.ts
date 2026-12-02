@@ -23,6 +23,26 @@ const en = {
   },
 };
 
+const ar: typeof en = {
+  nav: { calendar: 'التقويم' },
+  calendar: {
+    title: 'التقويم',
+    everyone: 'الجميع',
+    addAppointment: 'إضافة موعد',
+    addFor: 'إضافة موعد لـ',
+    upcoming: 'القادمة',
+    noUpcoming: 'لا توجد مواعيد قادمة.',
+    noneOnDay: 'لا شيء في هذا اليوم.',
+    today: 'اليوم',
+    allDay: 'أي وقت',
+    showUpcoming: 'عرض القادمة',
+    loadFailed: 'تعذّر تحميل المواعيد.',
+    openVisits: 'فتح في الزيارات',
+    pickMember: 'لمن هذا الموعد؟',
+  },
+};
+
 export function installFamilyI18n() {
   i18n.addResourceBundle('en', 'family', en, true, false);
+  i18n.addResourceBundle('ar', 'family', ar, true, false);
 }

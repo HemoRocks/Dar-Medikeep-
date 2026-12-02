@@ -232,9 +232,14 @@ body {
   background: var(--fh-glass-bg-strong) !important;
   -webkit-backdrop-filter: var(--fh-blur);
   backdrop-filter: var(--fh-blur);
-  border-left: 1px solid var(--fh-glass-border);
-  border-radius: var(--fh-radius-card) 0 0 var(--fh-radius-card);
+  border-inline-start: 1px solid var(--fh-glass-border);
+  border-start-start-radius: var(--fh-radius-card);
+  border-end-start-radius: var(--fh-radius-card);
   box-shadow: -12px 0 40px rgba(15, 23, 41, 0.18) !important;
+}
+
+[dir='rtl'] .mobile-navigation {
+  box-shadow: 12px 0 40px rgba(15, 23, 41, 0.18) !important;
 }
 
 .mobile-navigation-overlay {
