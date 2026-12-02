@@ -1,0 +1,12 @@
+# Family override for docker-compose.yml. Use both files together:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.family.yml up -d
+#
+# Only differences from upstream live here, so upstream's compose file can be
+# updated freely without conflicts.
+
+services:
+  medikeep-app:
+    image: ghcr.io/hemorocks/medikeep-family:${MEDIKEEP_TAG:-latest}
+    environment:
+      TZ: ${TZ:-Asia/Dubai}

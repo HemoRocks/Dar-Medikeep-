@@ -1,0 +1,81 @@
+# MediKeep, family edition
+
+This is a personal fork of [afairgiant/MediKeep](https://github.com/afairgiant/MediKeep),
+self-hosted on a Synology NAS. Upstream's own docs (README, wiki) still apply;
+this file only covers what is different about the fork.
+
+## Branches
+
+| Branch   | What it is |
+|----------|------------|
+| `main`   | Exact mirror of upstream `main`. Never commit here. |
+| `family` | Default branch. `main` plus our personal changes. The NAS image is built from here. |
+
+Work for something we may contribute upstream (for example Arabic/RTL) goes on a
+short-lived branch cut from `main`, so the upstream PR contains no family-only
+changes. It is merged into `family` too, so we can use it before upstream does.
+
+## Staying in sync with upstream
+
+- **Automatic:** the *Family sync upstream* workflow runs daily at 06:00 Dubai time.
+  It fast-forwards `main` to upstream and opens a PR `main -> family` when there
+  is something new. Review and merge it with a **merge commit** (not squash).
+  You can also run it any time from the Actions tab.
+- **Manual / conflicts:** run `./scripts/family/sync-upstream.ps1 -Push` locally.
+  It stops and lists files if there are conflicts.
+- **SYNC_TOKEN:** GitHub's built-in token cannot push commits that touch
+  `.github/workflows/`. If the sync fails with a push error, create a
+  fine-grained personal access token for this repo only with *Contents*,
+  *Workflows* and *Pull requests* set to read & write, and save it as the
+  repository secret `SYNC_TOKEN`.
+
+## Rules that keep syncing painless
+
+1. **Prefer new files over editing upstream files.** Fork-only files are named
+   `family-*` or live under `*/family/` (workflows, compose override, scripts).
+2. **Configuration over code.** Use environment variables and the compose
+   override before touching source.
+3. **Database changes only as new Alembic migrations** in
+   `alembic/migrations/versions/`, with a filename containing `family`.
+   Never edit an upstream migration. When upstream later adds its own migration,
+   Alembic will report two heads; fix it with
+   `alembic -c alembic/alembic.ini merge heads -m "family merge heads"`.
+4. When an upstream file must change, keep the edit small and mark it with a
+   `FAMILY:` comment so conflicts are easy to spot.
+
+## Docker image
+
+The *Family image* workflow builds `ghcr.io/hemorocks/medikeep-family` on every
+push to `family` (tags `latest` and `sha-<commit>`, linux/amd64).
+Upstream's own workflows are disabled in this fork so they don't run or email.
+
+The package is private by default. Either make it public
+(GitHub > Packages > medikeep-family > Package settings > Change visibility), or
+log the NAS in once with a classic PAT that has `read:packages`:
+
+```sh
+docker login ghcr.io -u HemoRocks
+```
+
+## Running on the Synology NAS
+
+Copy `docker/docker-compose.yml`, `docker/docker-compose.family.yml` and a
+`.env` file to a folder on the NAS (for example `/volume1/docker/medikeep`), then:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.family.yml pull
+docker compose -f docker-compose.yml -f docker-compose.family.yml up -d
+```
+
+In Container Manager, create a Project from that folder and point it at the
+same two files. The override switches the image to the family build and sets
+`TZ` to `Asia/Dubai`. The app is on port `8005` unless `APP_PORT` says otherwise.
+
+Minimum `.env`:
+
+```env
+DB_PASSWORD=change-me
+SECRET_KEY=a-long-random-string
+```
+
+Pin a specific build with `MEDIKEEP_TAG=sha-abc1234` in `.env` to roll back.

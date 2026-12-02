@@ -1,0 +1,69 @@
+# Fork-only workflow: builds the family edition of MediKeep from the `family`
+# branch and publishes it to ghcr.io/hemorocks/medikeep-family.
+# Kept in its own file (family-*) so it never conflicts with upstream changes.
+
+name: Family image
+
+on:
+  push:
+    branches: [family]
+    paths-ignore:
+      - 'FORK.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: family-image
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Image name
+        id: name
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "image=${REGISTRY}/${OWNER}/medikeep-family" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.name.outputs.image }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      # Synology Container Manager runs on x86_64 models, so amd64 is enough.
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=family
+          cache-to: type=gha,mode=max,scope=family

@@ -1,0 +1,69 @@
+# Fork-only workflow: keeps `main` an exact mirror of afairgiant/MediKeep and
+# opens (or refreshes) a pull request from `main` into `family` whenever
+# upstream has new commits. Merging that PR rebuilds the family image.
+#
+# Token: the default GITHUB_TOKEN cannot push commits that change files under
+# .github/workflows. When upstream touches its workflows, add a repository
+# secret SYNC_TOKEN (fine-grained PAT on this repo with Contents, Workflows and
+# Pull requests: read & write). See FORK.md.
+
+name: Family sync upstream
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # 06:00 Dubai
+  workflow_dispatch:
+
+concurrency:
+  group: family-sync-upstream
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Fast-forward main to upstream
+        id: ff
+        run: |
+          git remote add upstream https://github.com/afairgiant/MediKeep.git
+          git fetch --no-tags upstream main
+          git fetch --no-tags origin family
+          BEFORE=$(git rev-parse HEAD)
+          if ! git merge --ff-only upstream/main; then
+            echo "::error::main has commits that are not in upstream. Keep personal changes on the family branch only."
+            exit 1
+          fi
+          if [ "$BEFORE" != "$(git rev-parse HEAD)" ]; then
+            if ! git push origin main; then
+              echo "::error::Push failed. If upstream changed .github/workflows, add the SYNC_TOKEN secret (see FORK.md)."
+              exit 1
+            fi
+          fi
+          AHEAD=$(git rev-list --count origin/family..main)
+          echo "ahead=$AHEAD" >> "$GITHUB_OUTPUT"
+          echo "main is $AHEAD commit(s) ahead of family"
+
+      - name: Open sync pull request
+        if: steps.ff.outputs.ahead != '0'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh pr list --base family --head main --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            echo "Sync PR #$EXISTING already open; it now includes the latest upstream commits."
+            exit 0
+          fi
+          gh pr create --base family --head main \
+            --title "Sync with upstream MediKeep" \
+            --body "Brings the latest commits from afairgiant/MediKeep into the family branch. Merge with a **merge commit** (not squash) so future syncs stay clean. If GitHub reports conflicts, resolve them locally with \`scripts/family/sync-upstream.ps1\`."
