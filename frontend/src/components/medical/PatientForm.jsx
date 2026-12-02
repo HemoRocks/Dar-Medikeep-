@@ -293,7 +293,7 @@ const PatientForm = ({
         {/* Header */}
         <Group justify="space-between" align="center">
           <Title order={isModal ? 4 : 3}>
-            <IconUser size="1.2rem" style={{ marginRight: 8 }} />
+            <IconUser size="1.2rem" style={{ marginInlineEnd: 8 }} />
             {t(
               isEditing
                 ? 'patients.form.editTitle'

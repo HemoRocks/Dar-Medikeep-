@@ -19,7 +19,6 @@
 
 import React from 'react';
 import {
-  Drawer,
   Stack,
   Group,
   Text,
@@ -31,6 +30,7 @@ import {
   Highlight,
   Paper,
 } from '@mantine/core';
+import { LogicalDrawer } from '../shared/LogicalDrawer';
 import { IconExternalLink } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { ClickableTagBadge } from '../common/ClickableTagBadge';
@@ -85,7 +85,7 @@ const SearchPreviewPanel: React.FC<SearchPreviewPanelProps> = ({
   const EntityIcon = item?.icon ?? null;
 
   return (
-    <Drawer
+    <LogicalDrawer
       opened={opened}
       onClose={onClose}
       position="right"
@@ -230,7 +230,7 @@ const SearchPreviewPanel: React.FC<SearchPreviewPanelProps> = ({
           </Text>
         </Stack>
       )}
-    </Drawer>
+    </LogicalDrawer>
   );
 };
 

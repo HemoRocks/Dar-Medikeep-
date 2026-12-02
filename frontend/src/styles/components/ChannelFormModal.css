@@ -19,7 +19,7 @@
 
 .channel-form .form-group .required {
   color: var(--color-danger);
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
 }
 
 .channel-form .form-group input[type='text'],

@@ -95,7 +95,7 @@ class ErrorBoundary extends React.Component {
                 onClick={this.handleRetry}
                 className="retry-button"
                 type="button"
-                style={{ marginRight: '10px' }}
+                style={{ marginInlineEnd: '10px' }}
               >
                 {i18n.t('errors:boundary.tryAgain')}
               </button>

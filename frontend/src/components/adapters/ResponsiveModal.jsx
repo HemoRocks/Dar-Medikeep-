@@ -429,8 +429,8 @@ export const ResponsiveModal = memo(
         styles={(theme, props, ctx) => {
           const internal = {
             inner: {
-              paddingLeft: isMobile ? 0 : theme.spacing.md,
-              paddingRight: isMobile ? 0 : theme.spacing.md,
+              paddingInlineStart: isMobile ? 0 : theme.spacing.md,
+              paddingInlineEnd: isMobile ? 0 : theme.spacing.md,
               paddingTop: isMobile ? 0 : theme.spacing.md,
               paddingBottom: isMobile ? 0 : theme.spacing.md,
             },

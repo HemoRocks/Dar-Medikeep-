@@ -48,7 +48,7 @@
   padding: 2px;
   border-radius: 4px;
   transition: background-color 0.2s ease;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .alert-close:hover {

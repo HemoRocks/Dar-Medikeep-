@@ -995,7 +995,7 @@ const VitalsList = ({
       }
     >
       <Table.Td>
-        <Text size="sm" fw={500} pl={isNested ? 'md' : undefined}>
+        <Text size="sm" fw={500} ps={isNested ? 'md' : undefined}>
           {isNested
             ? formatDateTime(vital.recorded_date)
             : formatDate(vital.recorded_date)}

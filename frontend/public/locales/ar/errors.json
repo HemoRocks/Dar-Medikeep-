@@ -1,0 +1,130 @@
+{
+  "alert": {
+    "errorCount": "{{count}} خطأ",
+    "errorCount_one": "خطأ واحد ({{count}})",
+    "errorCount_other": "{{count}} أخطاء",
+    "errorCount_zero": "{{count}} أخطاء",
+    "errorCount_two": "خطآن ({{count}})",
+    "errorCount_few": "{{count}} أخطاء",
+    "errorCount_many": "{{count}} أخطاء",
+    "formError": "خطأ في النموذج",
+    "highPriority": "{{count}} عالية الأولوية",
+    "highPriority_one": "{{count}} عالية الأولوية",
+    "highPriority_other": "{{count}} عالية الأولوية",
+    "highPriority_zero": "{{count}} عالية الأولوية",
+    "highPriority_two": "{{count}} عالية الأولوية",
+    "highPriority_few": "{{count}} عالية الأولوية",
+    "highPriority_many": "{{count}} عالية الأولوية",
+    "suggestions": "اقتراحات:"
+  },
+  "boundary": {
+    "componentLabel": "المكوّن:",
+    "errorDetails": "تفاصيل الخطأ",
+    "errorIdLabel": "رقم الخطأ:",
+    "errorLogged": "تم تسجيل الخطأ تلقائياً للتحقق منه.",
+    "reloadPage": "إعادة تحميل الصفحة",
+    "somethingWentWrong": "حدث خطأ ما",
+    "tryAgain": "حاول مجدداً",
+    "unexpectedError": "نعتذر، حدث خطأ غير متوقع في نظام السجلات الطبية."
+  },
+  "file": {
+    "deleteFailed": "تعذّر حذف الملف. يرجى المحاولة مجدداً.",
+    "downloadFailed": "تعذّر تنزيل الملف. يرجى المحاولة مجدداً.",
+    "notFound": "الملف غير موجود.",
+    "viewFailed": "تعذّر فتح الملف للعرض. يرجى المحاولة مجدداً."
+  },
+  "form": {
+    "entityNotFound": "تعذّر العثور على العنصر المطلوب.",
+    "equipmentFieldsRequired": "اسم المعدّة ونوعها مطلوبان",
+    "equipmentNotSelected": "يرجى اختيار معدّة واحدة على الأقل",
+    "invalidDate": "يرجى إدخال تاريخ صحيح.",
+    "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح.",
+    "invalidPhone": "يرجى إدخال رقم هاتف صحيح.",
+    "invalidPhoneDigits": "يرجى إدخال رقم هاتف صحيح",
+    "invalidWebsiteUrl": "يرجى إدخال رابط موقع صحيح",
+    "labResultNotSelected": "يرجى اختيار نتيجة مختبر واحدة على الأقل",
+    "medicationNotSelected": "يرجى اختيار دواء",
+    "mustBeValidNumber": "يجب أن يكون رقماً صحيحاً",
+    "patientNotSelected": "يرجى اختيار مريض.",
+    "requiredFieldMissing": "يرجى تعبئة جميع الحقول المطلوبة.",
+    "submissionFailed": "تعذّر حفظ النموذج. يرجى التحقق من المدخلات والمحاولة مجدداً.",
+    "endBeforeStart": "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء",
+    "endBeforeOnset": "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ الظهور",
+    "dateInFuture": "لا يمكن أن يكون {{field}} ({{date}}) في المستقبل. يرجى اختيار تاريخ اليوم ({{today}}) أو ما قبله.",
+    "requiredForPrescription": "{{field}} مطلوب لتأمين الأدوية",
+    "expirationBeforeEffective": "يجب أن يكون تاريخ الانتهاء بعد تاريخ السريان",
+    "invalidFormat": "الصيغة غير صحيحة.",
+    "tooShort": "استخدم {{min}} أحرف على الأقل.",
+    "tooLong": "استخدم {{max}} حرفاً كحد أقصى.",
+    "belowMinimum": "يجب ألا يقل عن {{min}}.",
+    "aboveMaximum": "يجب ألا يزيد عن {{max}}.",
+    "invalidValue": "هذه القيمة غير صحيحة."
+  },
+  "general": {
+    "maintenanceMode": "النظام قيد الصيانة حالياً. يرجى المحاولة لاحقاً.",
+    "permissionDenied": "ليست لديك صلاحية لتنفيذ هذا الإجراء.",
+    "rateLimitExceeded": "طلبات كثيرة جداً. يرجى الانتظار قليلاً ثم المحاولة مجدداً.",
+    "sessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مجدداً.",
+    "storageFull": "تم بلوغ حد التخزين. يرجى تفريغ بعض المساحة والمحاولة مجدداً.",
+    "unknownError": "حدث خطأ غير متوقع. يرجى المحاولة مجدداً.",
+    "validationError": "يرجى التحقق من المدخلات والمحاولة مجدداً."
+  },
+  "network": {
+    "connectionError": "خطأ في الاتصال. يرجى التحقق من الشبكة والمحاولة مجدداً.",
+    "serverError": "حدث خطأ في الخادم. يرجى المحاولة لاحقاً.",
+    "timeout": "انتهت مهلة الطلب. يرجى المحاولة مجدداً.",
+    "unavailable": "الشبكة غير متاحة. يرجى التحقق من اتصالك."
+  },
+  "paperless": {
+    "authFailed": "فشلت المصادقة مع خدمة Paperless. يرجى التحقق من بيانات الدخول.",
+    "configIncomplete": "إعدادات Paperless غير مكتملة. يرجى مراجعة الإعدادات.",
+    "connectionFailed": "تعذّر الاتصال بخدمة Paperless. يرجى مراجعة الإعدادات.",
+    "duplicateDocument": "هذا المستند موجود مسبقاً في Paperless. لا يمكن رفع المستندات المتطابقة مرتين.",
+    "notEnabled": "تكامل Paperless غير مفعّل. يرجى تفعيله من الإعدادات.",
+    "taskFailed": "فشل رفع المستند إلى Paperless. يرجى المحاولة مجدداً أو التواصل مع الدعم.",
+    "taskTimeout": "انتهت مهلة معالجة المستند. قد يكون المستند لا يزال قيد المعالجة في Paperless.",
+    "unavailable": "خدمة إدارة المستندات غير متاحة حالياً.",
+    "uploadFailed": "تعذّر الرفع إلى نظام إدارة المستندات Paperless."
+  },
+  "patientForm": {
+    "birthDateFuture": "لا يمكن أن يكون تاريخ الميلاد في المستقبل",
+    "birthDateRequired": "تاريخ الميلاد مطلوب",
+    "createFailed": "فشل الإنشاء: {{message}}",
+    "firstNameRequired": "الاسم الأول مطلوب",
+    "lastNameRequired": "اسم العائلة مطلوب",
+    "updateFailed": "فشل التحديث: {{message}}"
+  },
+  "patientNotAvailable": "معلومات المريض غير متاحة",
+  "relationships": {
+    "addFailed": "تعذّرت إضافة الارتباط",
+    "addMedicationFailed": "تعذّرت إضافة ارتباط الدواء",
+    "deleteFailed": "تعذّر حذف الارتباط",
+    "updateFailed": "تعذّر تحديث الارتباط"
+  },
+  "success": {
+    "batchUploadSuccess": "تم رفع جميع الملفات بنجاح!",
+    "fileDeleted": "تم حذف الملف بنجاح.",
+    "formSaved": "تم حفظ النموذج بنجاح!",
+    "paperlessSyncSuccess": "تمت المزامنة مع نظام Paperless بنجاح.",
+    "uploadMultipleSuccess": "تم رفع جميع الملفات بنجاح!",
+    "uploadSuccess": "تم رفع الملف بنجاح!"
+  },
+  "upload": {
+    "allUploadsFailed": "فشل رفع جميع الملفات. يرجى التحقق من اتصالك والمحاولة مجدداً.",
+    "batchUploadFailed": "تعذّر رفع بعض الملفات. يرجى مراجعة أخطاء كل ملف.",
+    "connectionError": "خطأ في الاتصال. يرجى التحقق من الشبكة والمحاولة مجدداً.",
+    "duplicateFile": "تم رفع هذا الملف مسبقاً.",
+    "failed": "تعذّر رفع الملف. يرجى المحاولة مجدداً.",
+    "fileProcessingFailed": "تعذّرت معالجة الملف. يرجى تجربة ملف آخر.",
+    "fileTooLarge": "حجم الملف يتجاوز الحد الأقصى.",
+    "invalidFileType": "نوع الملف غير مدعوم.",
+    "partialUploadSuccess": "اكتمل الرفع مع بعض الأخطاء. يرجى مراجعة الملفات التي فشلت."
+  },
+  "warnings": {
+    "duplicateWarning": "يبدو أن هذا الملف مكرر.",
+    "largeFileWarning": "تم اكتشاف ملف كبير. قد يستغرق الرفع عدة دقائق.",
+    "partialSuccess": "اكتملت العملية مع بعض التحذيرات.",
+    "slowConnection": "يستغرق الرفع وقتاً أطول من المعتاد بسبب بطء الاتصال."
+  },
+  "symptomNotAvailable": "معلومات العرَض غير متاحة"
+}

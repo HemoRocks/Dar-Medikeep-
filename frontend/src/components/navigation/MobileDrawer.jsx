@@ -8,7 +8,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Drawer,
   Stack,
   Group,
   Text,
@@ -17,6 +16,7 @@ import {
   ScrollArea,
   Button,
 } from '@mantine/core';
+import { LogicalDrawer } from '../shared/LogicalDrawer';
 import { IconLogout } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { ResponsiveComponentFactory } from '../../factories/ResponsiveComponentFactory';
@@ -99,7 +99,7 @@ const MobileDrawer = ({
       />
 
       {/* Mobile Drawer */}
-      <Drawer
+      <LogicalDrawer
         opened={isOpen}
         onClose={onClose}
         size="100%"
@@ -250,7 +250,7 @@ const MobileDrawer = ({
             )}
           </ResponsiveStack>
         </ResponsiveStack>
-      </Drawer>
+      </LogicalDrawer>
     </>
   );
 };

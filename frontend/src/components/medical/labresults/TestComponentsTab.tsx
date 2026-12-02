@@ -341,7 +341,7 @@ const TestComponentsTab: React.FC<TestComponentsTabProps> = ({
     switch (tabValue) {
       case 'display':
         return components.length > 0 ? (
-          <Badge size="sm" color="blue" style={{ marginLeft: 8 }}>
+          <Badge size="sm" color="blue" style={{ marginInlineStart: 8 }}>
             {components.length}
           </Badge>
         ) : null;

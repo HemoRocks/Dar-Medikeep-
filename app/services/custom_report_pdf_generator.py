@@ -21,15 +21,14 @@ from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph as BaseParagraph
 from reportlab.platypus import (
     CondPageBreak,
     Image,
     KeepTogether,
     PageBreak,
-    Paragraph,
     SimpleDocTemplate,
     Spacer,
-    Table,
     TableStyle,
 )
 
@@ -46,6 +45,8 @@ from app.services.blood_donation_units import (
     resolve_hemoglobin_unit,
 )
 from app.services.export_service import UnitConverter
+from app.services.report_rtl import RTLParagraph as Paragraph
+from app.services.report_rtl import RTLTable, rtl_active, rtl_context, visual
 from app.services.report_fonts import (
     CJK_BOLD_FONT_PATHS,
     CJK_LANGUAGES,
@@ -109,7 +110,7 @@ def escape_report_data(report_data: Dict[str, Any]) -> Dict[str, Any]:
     return escaped
 
 
-class _PlainTextTable(Table):
+class _PlainTextTable(RTLTable):
     """Table whose string cells are drawn literally.
 
     Plain string cells are not parsed as markup, so the escaping applied to
@@ -527,6 +528,13 @@ class CustomReportPDFGenerator:
         return styles
 
     async def generate_pdf(
+        self, report_data: Dict[str, Any], output_buffer: Optional[io.BytesIO] = None
+    ) -> bytes:
+        """Generate a PDF report; right-to-left languages are laid out mirrored."""
+        with rtl_context(report_data.get("language", "en")):
+            return await self._generate_pdf(report_data, output_buffer)
+
+    async def _generate_pdf(
         self, report_data: Dict[str, Any], output_buffer: Optional[io.BytesIO] = None
     ) -> bytes:
         """
@@ -1278,7 +1286,7 @@ class CustomReportPDFGenerator:
     def _is_header(self, flowable) -> bool:
         style = getattr(flowable, "style", None)
         return (
-            isinstance(flowable, Paragraph)
+            isinstance(flowable, BaseParagraph)
             and style is not None
             and style.name in self.HEADER_STYLE_NAMES
         )
@@ -1391,23 +1399,26 @@ class CustomReportPDFGenerator:
                 self.setStrokeColor(colors.HexColor("#dee2e6"))
                 self.setLineWidth(0.5)
 
-                # Even pages mirror odd pages, as in a printed book
-                mirrored = self._pageNumber % 2 == 0
+                # Even pages mirror odd pages, as in a printed book;
+                # right-to-left reports start from the right edge instead
+                mirrored = (self._pageNumber % 2 == 0) != rtl_active()
                 draw_start = self.drawRightString if mirrored else self.drawString
                 draw_end = self.drawString if mirrored else self.drawRightString
                 start_x, end_x = (right, left) if mirrored else (left, right)
 
                 header_y = height - 0.55 * inch
-                draw_start(start_x, header_y, fit_text(header_text, right - left))
+                draw_start(
+                    start_x, header_y, visual(fit_text(header_text, right - left))
+                )
                 self.line(left, header_y - 4, right, header_y - 4)
 
                 footer_y = 0.45 * inch
                 self.line(left, footer_y + 10, right, footer_y + 10)
-                draw_start(start_x, footer_y, date_text)
+                draw_start(start_x, footer_y, visual(date_text))
                 draw_end(
                     end_x,
                     footer_y,
-                    f"{page_word} {self._pageNumber} {of_word} {total}",
+                    visual(f"{page_word} {self._pageNumber} {of_word} {total}"),
                 )
                 self.restoreState()
 

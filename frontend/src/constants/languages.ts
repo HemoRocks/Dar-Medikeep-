@@ -25,6 +25,7 @@ export const LANGUAGES: readonly Language[] = [
   { value: 'zh', label: '中文', shortLabel: 'ZH' },
   { value: 'el', label: 'Ελληνικά', shortLabel: 'EL' },
   { value: 'th', label: 'ไทย', shortLabel: 'TH' },
+  { value: 'ar', label: 'العربية', shortLabel: 'AR' },
 ];
 
 export const SUPPORTED_LANGUAGE_CODES: readonly string[] = LANGUAGES.map(

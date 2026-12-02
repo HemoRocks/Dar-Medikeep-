@@ -55,6 +55,8 @@ python-multipart==0.0.32
 tzdata>=2024.1
 PyYAML==6.0.3
 reportlab==4.5.0
+arabic-reshaper==3.1.0  # Arabic letter joining in PDF reports
+python-bidi==0.6.12  # right-to-left text order in PDF reports
 matplotlib>=3.8.0,<3.11
 numpy>=1.26,<2.4
 requests==2.34.2

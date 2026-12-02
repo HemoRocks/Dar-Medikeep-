@@ -19,12 +19,12 @@
 
 .admin-main.sidebar-open {
   width: calc(100vw - 280px);
-  margin-left: 280px;
+  margin-inline-start: 280px;
 }
 
 .admin-main.sidebar-closed {
   width: calc(100vw - 60px);
-  margin-left: 60px;
+  margin-inline-start: 60px;
 }
 
 .admin-content {
@@ -44,7 +44,7 @@
   .admin-main.sidebar-open,
   .admin-main.sidebar-closed {
     width: 100vw;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .admin-content {

@@ -1,0 +1,1587 @@
+{
+  "actions": {
+    "delete": "حذف",
+    "view": "عرض"
+  },
+  "allergies": {
+    "messages": {
+      "loading": "جارٍ تحميل الحساسية..."
+    }
+  },
+  "buttons": {
+    "addNew": "إضافة جديد",
+    "back": "رجوع",
+    "cancelSelection": "إلغاء التحديد",
+    "clear": "مسح",
+    "create": "إنشاء",
+    "delete": "حذف",
+    "done": "تم",
+    "link": "ربط",
+    "linkEquipment": "ربط معدّة",
+    "linkLabResult": "ربط نتيجة مختبر",
+    "linkMedication": "ربط دواء",
+    "linkMedications": "ربط أدوية",
+    "linkVisit": "ربط زيارة",
+    "openCalendar": "فتح التقويم",
+    "print": "طباعة",
+    "refresh": "تحديث",
+    "restore": "استعادة",
+    "save": "حفظ",
+    "saveChanges": "حفظ التغييرات",
+    "search": "بحث",
+    "share": "مشاركة",
+    "showLess": "عرض أقل",
+    "showMore": "عرض المزيد",
+    "tryAgain": "حاول مجدداً",
+    "update": "تحديث",
+    "view": "عرض"
+  },
+  "conditions": {
+    "addNew": "إضافة حالة مرضية جديدة",
+    "addTitle": "إضافة حالة مرضية جديدة",
+    "card": {
+      "durationEnded": "{{duration}} (انتهت)",
+      "durationOngoing": "{{duration}} (مستمرة)"
+    },
+    "editTitle": "تعديل الحالة المرضية",
+    "form": {
+      "createCondition": "إنشاء الحالة المرضية",
+      "descriptions": {
+        "codeDescription": "وصف مقروء للرموز الطبية",
+        "conditionName": "اسم بديل اختياري",
+        "diagnosis": "التشخيص أو الحالة الرئيسية",
+        "endDate": "متى انتهت الحالة (إن وُجد)",
+        "icd10Code": "رمز التصنيف الدولي للأمراض",
+        "notes": "معلومات إضافية عن هذه الحالة",
+        "onsetDate": "متى بدأت الحالة",
+        "practitioner": "مقدم الرعاية الصحية المرتبط",
+        "snomedCode": "رمز SNOMED CT",
+        "tags": "أضف وسوماً لتصنيف الحالات وتنظيمها"
+      },
+      "placeholders": {
+        "codeDescription": "وصف الرمز الطبي",
+        "conditionName": "أدخل اسم الحالة",
+        "diagnosis": "أدخل التشخيص",
+        "icd10Code": "مثال: E11.9",
+        "notes": "أدخل الملاحظات السريرية أو المشاهدات أو تفاصيل إضافية",
+        "severity": "اختر الشدة",
+        "snomedCode": "مثال: 44054006"
+      },
+      "saving": "جارٍ حفظ الحالة المرضية...",
+      "severity": {
+        "lifeThreatening": "مهددة للحياة",
+        "mild": "خفيفة",
+        "moderate": "متوسطة",
+        "severe": "شديدة"
+      },
+      "status": {
+        "chronic": "مزمنة"
+      },
+      "updateCondition": "تحديث الحالة المرضية"
+    },
+    "getStarted": "انقر «إضافة حالة مرضية جديدة» للبدء.",
+    "loading": "جارٍ تحميل الحالات المرضية...",
+    "modal": {
+      "labels": {
+        "endDate": "الانتهاء",
+        "onsetDate": "البداية"
+      },
+      "noNotesAvailable": "لا توجد ملاحظات سريرية",
+      "sections": {
+        "medicalCodes": "الرموز الطبية"
+      },
+      "title": "تفاصيل الحالة المرضية"
+    },
+    "noResults": "لم يُعثر على حالات مرضية",
+    "notifications": {
+      "medicationLinkFailed": "تم إنشاء الحالة المرضية لكن تعذّر ربط بعض الأدوية. يمكنك ربطها يدوياً بتعديل الحالة.",
+      "medicationLinkWarning": "مشكلة في ربط الأدوية"
+    },
+    "table": {
+      "icd10": "ICD-10"
+    }
+  },
+  "device": {
+    "name": "{{browser}} على {{os}}",
+    "unknown": "متصفح غير معروف"
+  },
+  "emergencyContacts": {
+    "actions": {
+      "addNew": "إضافة جهة اتصال للطوارئ"
+    },
+    "card": {
+      "address": "العنوان:",
+      "email": "البريد الإلكتروني:",
+      "notes": "📝 ملاحظات",
+      "phone": "الهاتف:",
+      "primary": "أساسي",
+      "relationship": "صلة القرابة:",
+      "secondaryPhone": "الهاتف الثانوي:"
+    },
+    "form": {
+      "addTitle": "إضافة جهة اتصال للطوارئ",
+      "editTitle": "تعديل جهة اتصال الطوارئ"
+    },
+    "page": {
+      "loading": "جارٍ تحميل جهات اتصال الطوارئ...",
+      "noContacts": "لم يُعثر على جهات اتصال للطوارئ",
+      "noContactsDescription": "من المهم وجود جهات اتصال للطوارئ في حال حدوث طارئ طبي."
+    },
+    "table": {
+      "primary": "أساسي"
+    },
+    "viewModal": {
+      "contactInfo": "📞 معلومات الاتصال",
+      "icon": "🚨",
+      "notes": "📝 ملاحظات",
+      "primaryPhone": "الهاتف الأساسي",
+      "secondaryPhone": "الهاتف الثانوي",
+      "title": "تفاصيل جهة اتصال الطوارئ"
+    }
+  },
+  "equipment": {
+    "addEquipment": "إضافة معدّة",
+    "addFirstEquipment": "أضف أول معدّة",
+    "editEquipment": "تعديل المعدّة",
+    "fields": {
+      "modelNumber": "الطراز",
+      "nextService": "الصيانة التالية",
+      "prescribedDate": "تاريخ الوصف",
+      "serialNumber": "الرقم التسلسلي"
+    },
+    "form": {
+      "create": "إنشاء المعدّة",
+      "lastService": "تاريخ آخر صيانة",
+      "manufacturerPlaceholder": "مثال: ResMed، Philips",
+      "modelNumber": "رقم الطراز",
+      "modelPlaceholder": "مثال: AirSense 11",
+      "namePlaceholder": "مثال: ResMed AirSense 11",
+      "nextService": "تاريخ الصيانة التالية",
+      "notesPlaceholder": "ملاحظات إضافية حول هذه المعدّة",
+      "practitioner": "وصفها",
+      "prescribedDate": "تاريخ الوصف",
+      "saving": "جارٍ حفظ المعدّة...",
+      "serialPlaceholder": "الرقم التسلسلي للمعدّة",
+      "supplierPlaceholder": "مورّد المعدّة",
+      "type": "نوع المعدّة",
+      "update": "تحديث المعدّة",
+      "usageInstructions": "تعليمات الاستخدام",
+      "usagePlaceholder": "طريقة استخدام هذه المعدّة"
+    },
+    "loading": "جارٍ تحميل المعدات...",
+    "noEquipmentFound": "لم يُعثر على معدات",
+    "startAdding": "ابدأ بإضافة أول معدّة طبية.",
+    "viewModal": {
+      "dates": "تواريخ مهمة",
+      "lastService": "آخر صيانة",
+      "manufacturerDetails": "تفاصيل الشركة المصنعة",
+      "modelNumber": "رقم الطراز",
+      "nextService": "الصيانة التالية",
+      "prescribedBy": "وصفها",
+      "prescribedDate": "تاريخ الوصف",
+      "title": "تفاصيل المعدّة",
+      "type": "نوع المعدّة",
+      "usageInstructions": "تعليمات الاستخدام"
+    }
+  },
+  "errors": {
+    "invalidPhone": "يرجى إدخال رقم هاتف صحيح",
+    "loadFailed": "فشل التحميل"
+  },
+  "familyHistory": {
+    "addFamilyMember": "إضافة فرد من العائلة",
+    "card": {
+      "addCondition": "إضافة حالة مرضية",
+      "age": "العمر",
+      "birthYear": "سنة الميلاد",
+      "cannotEditSharedMember": "لا يمكن تعديل فرد مشترك",
+      "conditions": "حالات مرضية",
+      "deathYear": "سنة الوفاة",
+      "deceased": "متوفى",
+      "diagnosedAtAge": "شُخّص في عمر {{age}}",
+      "noConditionsRecorded": "لا توجد حالات مرضية مسجلة",
+      "notSelectable": "غير قابل للتحديد",
+      "selected": "محدد",
+      "sharedBy": "شاركه",
+      "subtitle": "فرد من العائلة",
+      "years": "سنة"
+    },
+    "conditionCountAcrossMembers": "{{conditionCount}} حالة مرضية لدى {{memberCount}} من أفراد العائلة",
+    "confirmations": {
+      "deleteCondition": "هل أنت متأكد من حذف هذه الحالة المرضية؟",
+      "deleteMember": "هل أنت متأكد من حذف فرد العائلة هذا؟"
+    },
+    "emptyState": {
+      "addFirstMember": "أضف أول فرد من العائلة",
+      "noFamilyMembers": "لا يوجد أفراد عائلة بعد",
+      "startBuilding": "ابدأ ببناء التاريخ الطبي لعائلتك بإضافة أول فرد."
+    },
+    "endSharingMode": "إنهاء وضع المشاركة",
+    "errors": {
+      "createdButFailedRefresh": "تم إنشاء فرد العائلة بنجاح لكن تعذّر تحديث القائمة. يرجى إعادة تحميل الصفحة لرؤية التغييرات.",
+      "failedToDeleteCondition": "تعذّر حذف الحالة المرضية",
+      "failedToSaveCondition": "تعذّر حفظ الحالة المرضية",
+      "familyMemberNotAvailable": "معلومات فرد العائلة غير متاحة",
+      "updatedButFailedRefresh": "تم تحديث فرد العائلة بنجاح لكن تعذّر تحديث القائمة. يرجى إعادة تحميل الصفحة لرؤية التغييرات."
+    },
+    "form": {
+      "addConditionForMember": "إضافة حالة مرضية لـ {{name}}",
+      "addMemberTitle": "إضافة فرد من العائلة",
+      "editConditionForMember": "تعديل حالة مرضية لـ {{name}}",
+      "editMemberTitle": "تعديل فرد العائلة"
+    },
+    "loadingFamilyHistory": "جارٍ تحميل التاريخ العائلي...",
+    "manageInvitations": "إدارة الدعوات",
+    "notifications": {
+      "cannotDelete": "لا يمكن الحذف",
+      "cannotDeleteShared": "لا يمكنك حذف سجلات التاريخ العائلي المشتركة",
+      "cannotEdit": "لا يمكن التعديل",
+      "cannotEditShared": "لا يمكنك تعديل سجلات التاريخ العائلي المشتركة"
+    },
+    "pageTitle": "التاريخ الطبي العائلي",
+    "sharedConditionCountAcrossMembers": "{{conditionCount}} حالة مرضية لدى {{memberCount}} من أفراد العائلة المشتركين",
+    "sharedMemberCount": "{{filteredCount}} من {{totalCount}} من أفراد العائلة تمت مشاركتهم معك",
+    "sharedMembersCannotBeSelected": "لا يمكن تحديد أفراد العائلة المشتركين لمشاركة إضافية.",
+    "sharedTableName": "التاريخ العائلي المشترك",
+    "sharingMode": "وضع المشاركة",
+    "sharingModeActive": "وضع المشاركة مفعّل",
+    "table": {
+      "diagnosisAge": "عمر التشخيص",
+      "familyMember": "فرد العائلة",
+      "noConditions": "لا توجد حالات مرضية",
+      "sharedBy": "شاركه",
+      "yearsOld": "{{age}} سنة"
+    },
+    "tabs": {
+      "myFamily": "عائلتي",
+      "sharedWithMe": "المشتركة معي"
+    },
+    "viewModal": {
+      "addCondition": "إضافة حالة مرضية",
+      "cannotAddConditionsShared": "لا يمكن إضافة حالات مرضية لفرد عائلة مشترك",
+      "cannotDeleteConditionsShared": "لا يمكن حذف حالات مرضية لفرد عائلة مشترك",
+      "cannotEditConditionsShared": "لا يمكن تعديل حالات مرضية لفرد عائلة مشترك",
+      "cannotEditShared": "لا يمكن تعديل فرد عائلة مشترك",
+      "deleteCondition": "حذف الحالة المرضية",
+      "editCondition": "تعديل الحالة المرضية",
+      "editFamilyMember": "تعديل فرد العائلة",
+      "editMember": "تعديل فرد العائلة",
+      "memberDetails": "تفاصيل الفرد",
+      "modalTitle": "التاريخ الطبي العائلي",
+      "sharedAt": "تاريخ المشاركة",
+      "sharingNote": "ملاحظة المشاركة"
+    }
+  },
+  "fields": {
+    "endDate": {
+      "description": "متى انتهى ذلك (إن وُجد)",
+      "label": "تاريخ الانتهاء",
+      "placeholder": "اختر تاريخ الانتهاء"
+    },
+    "notes": {
+      "description": "أي تفاصيل أو ملاحظات إضافية",
+      "placeholder": "معلومات إضافية..."
+    },
+    "startDate": {
+      "description": "متى بدأ ذلك",
+      "label": "تاريخ البدء",
+      "placeholder": "اختر تاريخ البدء"
+    },
+    "status": {
+      "description": "الحالة الحالية"
+    },
+    "tags": {
+      "description": "أضف وسوماً لتنظيم هذا السجل والبحث عنه لاحقاً",
+      "placeholder": "أضف وسوماً لتنظيم هذا السجل والعثور عليه"
+    }
+  },
+  "filters": {
+    "clear": "مسح",
+    "itemCount": "{{filtered}} من {{total}} عناصر",
+    "title": "التصفية والبحث",
+    "toggle": "إظهار/إخفاء عوامل التصفية",
+    "placeholders": {
+      "status": "الحالة",
+      "medicationType": "نوع الدواء",
+      "category": "الفئة",
+      "prescriber": "الواصف",
+      "pharmacy": "الصيدلية",
+      "dateRange": "الفترة الزمنية",
+      "orderedDate": "تاريخ الطلب",
+      "completedDate": "تاريخ الاكتمال",
+      "results": "النتائج",
+      "priority": "الأولوية",
+      "files": "الملفات",
+      "sortBy": "الترتيب حسب"
+    },
+    "sortAscending": "أ-ي",
+    "sortDescending": "ي-أ",
+    "defaults": {
+      "all": "الكل",
+      "status": {
+        "all": "كل الحالات",
+        "active": "نشط",
+        "inactive": "غير نشط"
+      },
+      "dateRange": {
+        "all": "كل الأوقات",
+        "today": "اليوم",
+        "week": "هذا الأسبوع",
+        "month": "هذا الشهر",
+        "year": "هذه السنة",
+        "pastYear": "آخر 12 شهراً",
+        "lastYear": "السنة الماضية"
+      },
+      "result": {
+        "all": "كل النتائج"
+      },
+      "type": {
+        "all": "كل الأنواع"
+      },
+      "files": {
+        "all": "كل السجلات"
+      },
+      "medicationType": {
+        "all": "كل الأنواع"
+      },
+      "orderedDate": {
+        "all": "كل تواريخ الطلب"
+      },
+      "completedDate": {
+        "all": "كل تواريخ الاكتمال"
+      }
+    }
+  },
+  "immunizations": {
+    "addImmunization": "إضافة تطعيم جديد",
+    "addNewImmunization": "إضافة تطعيم جديد",
+    "card": {
+      "practitionerId": "الرقم: {{id}}"
+    },
+    "clickToGetStarted": "انقر «إضافة تطعيم جديد» للبدء.",
+    "editImmunization": "تعديل التطعيم",
+    "form": {
+      "adminRoute": "طريقة الإعطاء",
+      "adminRouteDesc": "طريقة إعطاء اللقاح",
+      "adminRoutePlaceholder": "اختر طريقة الإعطاء",
+      "adminSiteDesc": "موضع إعطاء اللقاح",
+      "adminSitePlaceholder": "اختر موضع الإعطاء",
+      "clinicalNotesDesc": "معلومات إضافية عن هذا التطعيم",
+      "clinicalNotesPlaceholder": "أدخل الملاحظات السريرية أو التفاعلات أو تفاصيل إضافية",
+      "createImmunization": "إنشاء التطعيم",
+      "dateAdministeredDesc": "متى أُعطي اللقاح",
+      "doseNumberDesc": "رقم الجرعة في السلسلة",
+      "doseNumberPlaceholder": "أدخل رقم الجرعة",
+      "expirationDateDesc": "متى تنتهي صلاحية اللقاح",
+      "location": "الموقع/المنشأة",
+      "locationDesc": "مكان إعطاء اللقاح",
+      "locationPlaceholder": "مثال: صيدلية، مستشفى، عيادة",
+      "lotNumberDesc": "رقم تشغيلة اللقاح",
+      "lotNumberPlaceholder": "أدخل رقم التشغيلة",
+      "manufacturerDesc": "الشركة المصنعة للقاح",
+      "manufacturerPlaceholder": "أدخل الشركة المصنعة",
+      "ndcNumberDesc": "الرمز الوطني للدواء",
+      "ndcNumberPlaceholder": "مثال: 12345-6789-01",
+      "practitionerDesc": "مقدم الرعاية الذي أعطى اللقاح",
+      "practitionerPlaceholder": "اختر الطبيب المسؤول عن الإعطاء",
+      "routeID": "داخل الأدمة (ID)",
+      "routeIM": "عضلي (IM)",
+      "routeIV": "وريدي (IV)",
+      "routeSC": "تحت الجلد (SC)",
+      "savingImmunization": "جارٍ حفظ التطعيم...",
+      "siteLeftArm": "الذراع اليسرى",
+      "siteLeftDeltoid": "الكتف الأيسر (الدالية)",
+      "siteLeftThigh": "الفخذ الأيسر",
+      "siteRightArm": "الذراع اليمنى",
+      "siteRightDeltoid": "الكتف الأيمن (الدالية)",
+      "siteRightThigh": "الفخذ الأيمن",
+      "tagsDesc": "أضف وسوماً لتصنيف التطعيمات وتنظيمها",
+      "tradeName": "الاسم الرسمي/التجاري",
+      "tradeNameDesc": "الاسم الرسمي الكامل من وثائق اللقاح",
+      "tradeNamePlaceholder": "مثال: Flublok TRIV 2025-2026 PFS",
+      "updateImmunization": "تحديث التطعيم",
+      "vaccineNameDesc": "الاسم الشائع للقاح",
+      "vaccineNamePlaceholder": "مثال: الإنفلونزا، كوفيد-19، Tdap"
+    },
+    "history": {
+      "noPatient": "اختر مريضاً لعرض السجل."
+    },
+    "loadingImmunizations": "جارٍ تحميل التطعيمات...",
+    "noImmunizationsFound": "لم يُعثر على تطعيمات",
+    "table": {
+      "site": "الموضع"
+    },
+    "tabs": {
+      "history": "السجل",
+      "records": "السجلات"
+    },
+    "viewModal": {
+      "adminDetails": "تفاصيل الإعطاء",
+      "doseHash": "الجرعة رقم {{number}}",
+      "locationFacility": "الموقع/المنشأة",
+      "title": "تفاصيل التطعيم",
+      "tradeName": "الاسم التجاري",
+      "vaccineInfo": "معلومات اللقاح"
+    }
+  },
+  "inlineCreate": {
+    "add": {
+      "condition": "إضافة حالة مرضية",
+      "injury": "إضافة إصابة",
+      "medication": "إضافة دواء",
+      "treatment": "إضافة علاج",
+      "labResult": "إضافة نتيجة مختبر",
+      "equipment": "إضافة معدّة",
+      "procedure": "إضافة إجراء",
+      "symptom": "إضافة عرَض",
+      "visit": "إضافة زيارة"
+    },
+    "createError": "تعذّر الإنشاء. يرجى المحاولة مجدداً.",
+    "created": "تم الإنشاء.",
+    "createdLinked": "تم الإنشاء والربط.",
+    "createdPending": "تم الإنشاء. سيُربط عند الحفظ.",
+    "linkFailed": "تم الإنشاء لكن تعذّر الربط. يمكنك ربطه من القائمة.",
+    "loadError": "تعذّر فتح هذا النموذج. لم يتغير شيء في النافذة خلفه. يرجى المحاولة مجدداً.",
+    "uploadFailed": "تم الإنشاء لكن تعذّر رفع بعض الملفات. يمكنك إضافتها بالتعديل."
+  },
+  "insurance": {
+    "actions": {
+      "addNew": "+ إضافة تأمين جديد"
+    },
+    "card": {
+      "annualMax": "الحد السنوي",
+      "basic": "أساسي",
+      "bin": "BIN",
+      "deductible": "المبلغ المقتطع",
+      "effective": "ساري من",
+      "examCopay": "نسبة التحمل للفحص",
+      "expires": "ينتهي في",
+      "frameAllowance": "بدل الإطار",
+      "group": "المجموعة",
+      "holder": "حامل الوثيقة",
+      "member": "المؤمَّن عليه",
+      "memberId": "رقم العضوية",
+      "pcn": "PCN",
+      "pcpCopay": "نسبة التحمل للطبيب العام",
+      "plan": "الخطة",
+      "preventive": "وقائي",
+      "primary": "أساسي",
+      "specialistCopay": "نسبة التحمل للأخصائي"
+    },
+    "description": "أدِر معلومات التأمين وبطاقاتك الرقمية",
+    "empty": {
+      "addFirst": "أضف أول تأمين",
+      "noData": "ابدأ بإضافة أول تأمين.",
+      "title": "لم يُعثر على تأمين"
+    },
+    "form": {
+      "addTitle": "إضافة تأمين جديد",
+      "editTitle": "تعديل التأمين"
+    },
+    "loading": "جارٍ تحميل سجلات التأمين...",
+    "viewModal": {
+      "additionalDetails": "تفاصيل تغطية إضافية",
+      "attachedDocuments": "المستندات المرفقة",
+      "claimsAddress": "عنوان المطالبات",
+      "claimsPhone": "هاتف المطالبات",
+      "coinsurance": "نسبة المشاركة",
+      "copay": "نسبة التحمل",
+      "coverageDetails": "تفاصيل التغطية",
+      "coveragePeriod": "فترة التغطية",
+      "customerServicePhone": "هاتف خدمة العملاء",
+      "deductible": "المبلغ المقتطع",
+      "dentalCoverage": "تغطية الأسنان",
+      "effectiveDate": "تاريخ السريان",
+      "employerGroup": "جهة العمل/راعي المجموعة",
+      "memberInfo": "معلومات المؤمَّن عليه",
+      "memberName": "اسم المؤمَّن عليه",
+      "mentalHealthCoverage": "تغطية الصحة النفسية",
+      "outOfPocketMax": "الحد الأقصى للدفع الذاتي",
+      "pharmacyNetworkInfo": "معلومات شبكة الصيدليات",
+      "policyHolder": "حامل الوثيقة",
+      "prescriptionCoverage": "تغطية الأدوية",
+      "printCard": "طباعة البطاقة",
+      "sameAsMember": "نفس المؤمَّن عليه",
+      "tabs": {
+        "contact": "الاتصال",
+        "coverage": "التغطية"
+      },
+      "title": "تفاصيل التأمين",
+      "visionCoverage": "تغطية النظر"
+    }
+  },
+  "invitations": {
+    "from": "من"
+  },
+  "key": "{{var}} الافتراضي",
+  "labels": {
+    "addCustom": "+ إضافة «{{value}}»",
+    "conditionsAvailableToLink": "{{count}} حالات مرضية متاحة للربط",
+    "expectedFrequency": "التكرار المتوقع",
+    "labResultsAvailableToLink_one": "{{count}} نتائج مختبر متاحة للربط",
+    "labResultsAvailableToLink_other": "{{count}} نتائج مختبر متاحة للربط",
+    "labResultsAvailableToLink_zero": "{{count}} نتائج مختبر متاحة للربط",
+    "labResultsAvailableToLink_two": "{{count}} نتائج مختبر متاحة للربط",
+    "labResultsAvailableToLink_few": "{{count}} نتائج مختبر متاحة للربط",
+    "labResultsAvailableToLink_many": "{{count}} نتائج مختبر متاحة للربط",
+    "loading": "جارٍ التحميل...",
+    "opensInNewTab": "(يُفتح في تبويب جديد)",
+    "verifyingAuthentication": "جارٍ التحقق من المصادقة...",
+    "loadingOption": "جارٍ تحميل {{option}}...",
+    "medicationsAvailableToLink": "{{count}} أدوية متاحة للربط",
+    "new": "جديد",
+    "no": "لا",
+    "noConditionsLinkedToMedication": "لا توجد حالات مرضية مرتبطة بهذا الدواء",
+    "noDate": "بدون تاريخ",
+    "noEncountersLinked": "لا توجد زيارات مرتبطة بهذا العلاج",
+    "noEquipmentLinked": "لا توجد معدات مرتبطة بهذا العلاج",
+    "noLabResultsLinked": "لا توجد نتائج مختبر مرتبطة بهذه الزيارة",
+    "noMedicationsLinked": "لا توجد أدوية مرتبطة بهذه الحالة",
+    "none": "لا شيء",
+    "noRating": "بدون تقييم",
+    "notAvailable": "غير متاح",
+    "notCompleted": "غير مكتمل",
+    "ordered": "مطلوب",
+    "phoneNumber": "رقم الهاتف",
+    "pleaseTryAgain": "يرجى المحاولة مجدداً.",
+    "ratingStars": "{{count}}/5 نجوم",
+    "ratingStars_one": "{{count}}/5 نجوم",
+    "ratingStars_other": "{{count}}/5 نجوم",
+    "ratingStars_zero": "{{count}}/5 نجوم",
+    "ratingStars_two": "{{count}}/5 نجوم",
+    "ratingStars_few": "{{count}}/5 نجوم",
+    "ratingStars_many": "{{count}}/5 نجوم",
+    "viewDetails": "عرض التفاصيل",
+    "viewPharmacyDetails": "عرض تفاصيل الصيدلية",
+    "visitWebsite": "زيارة الموقع ↗",
+    "yes": "نعم"
+  },
+  "labResults": {
+    "emptyLabResultMessage": "أنشأت نتيجة مختبر لكنك لم تضف أي مكونات فحص. هل تريد حذف نتيجة المختبر هذه؟",
+    "emptyLabResultWarning": "تم إنشاء نتيجة المختبر لكنها فارغة",
+    "labResultCreated": "تم إنشاء نتيجة المختبر «{{testName}}». يمكنك الآن رفع ملف PDF وتحليله.",
+    "quickFormInstructions": "أدخل اسماً لنتيجة المختبر هذه، ثم يمكنك رفع ملف PDF وتحليله.",
+    "quickImportModalTitle": "استيراد سريع من PDF - الخطوة {{step}} من 2",
+    "quickImportSuccess": "تم استيراد نتيجة المختبر ومكونات الفحص بنجاح",
+    "testNameDescription": "هذا هو الحقل المطلوب الوحيد، ويمكنك إضافة المزيد من التفاصيل لاحقاً",
+    "testNamePlaceholder": "تحاليل الغدد الصماء وغيرها",
+    "unsavedDataInstructions": "انقر «إضافة المكونات» في تبويب المعاينة لحفظ البيانات المحللة قبل الإغلاق.",
+    "unsavedDataMessage_one": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataMessage_other": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataMessage_zero": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataMessage_two": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataMessage_few": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataMessage_many": "لديك {{count}} من مكونات الفحص المحللة لم تُضف بعد. إذا أغلقت الآن فستفقد هذه البيانات.",
+    "unsavedDataWarning": "بيانات محللة غير محفوظة"
+  },
+  "medications": {
+    "addNew": "إضافة دواء جديد",
+    "allTypes": "كل الأنواع",
+    "clickToStart": "انقر «إضافة دواء جديد» للبدء.",
+    "fields": {
+      "noIndication": "لم يُحدَّد دواعي الاستعمال",
+      "prescriber": "الواصف"
+    },
+    "loading": "جارٍ تحميل الأدوية...",
+    "modal": {
+      "labels": {
+        "alternativeName": "الاسم البديل",
+        "form": "الشكل الدوائي",
+        "purposeIndication": "الغرض/دواعي الاستعمال"
+      },
+      "noSideEffects": "لم يُبلَّغ عن آثار جانبية",
+      "sections": {
+        "dosageInfo": "معلومات الجرعة",
+        "prescriberPharmacy": "الواصف والصيدلية",
+        "usedInTreatments": "مستخدم في العلاجات"
+      },
+      "tabs": {
+        "dosageRefills": "الجرعة وإعادة الصرف"
+      }
+    },
+    "noMedications": "لم يُعثر على أدوية أو مكملات",
+    "quickFilter": "تصفية سريعة",
+    "treatments": {
+      "empty": "هذا الدواء غير مستخدم في أي علاج.",
+      "loadError": "تعذّر تحميل العلاجات",
+      "loading": "جارٍ تحميل العلاجات...",
+      "overrideFrequency": "التكرار"
+    },
+    "types": {
+      "herbal": "عشبي/طبيعي",
+      "otc": "بدون وصفة طبية",
+      "prescription": "بوصفة طبية",
+      "supplement": "مكمل/فيتامين"
+    }
+  },
+  "messages": {
+    "checkBackSoon": "عد قريباً للاطلاع على التحديثات!",
+    "clearAll": "مسح الكل",
+    "confirmDeleteEntity": "هل أنت متأكد من حذف {{entity}} هذا؟",
+    "entityCreated": "تم إنشاء {{entity}} بنجاح!",
+    "entityUpdated": "تم تحديث {{entity}} بنجاح!",
+    "entityDeleted": "تم حذف {{entity}} بنجاح!",
+    "confirmRemoveEquipmentRelationship": "هل أنت متأكد من إزالة ربط هذه المعدّة؟",
+    "confirmRemoveLabResultLink": "إزالة ربط نتيجة المختبر هذه؟",
+    "confirmRemoveLabResultRelationship": "إزالة ربط نتيجة المختبر هذه؟",
+    "confirmRemoveMedicationRelationship": "هل أنت متأكد من إزالة ارتباط هذا الدواء؟",
+    "displayError": "تعذّر عرض هذا العنصر. جرّب تحديث الصفحة.",
+    "doNotClose": "يرجى عدم إغلاق هذه النافذة أو مغادرة الصفحة",
+    "failedToLinkLabResult": "تعذّر ربط نتيجة المختبر",
+    "failedToUnlinkLabResult": "تعذّر فك ربط نتيجة المختبر",
+    "processing": "جارٍ المعالجة...",
+    "selectLabResult": "يرجى اختيار نتيجة مختبر",
+    "underDevelopment": "هذا القسم قيد التطوير حالياً.",
+    "updateSuccess": "تم التحديث بنجاح"
+  },
+  "modals": {
+    "chooseLabResultToLink": "اختر نتيجة مختبر لربطها",
+    "describeConditionRelevanceMedication": "صف علاقة هذه الحالة بالدواء",
+    "describeMedicationRelevance": "صف علاقة هذا الدواء بالحالة",
+    "linkConditionsToMedication": "ربط حالات مرضية بالدواء",
+    "linkLabResultToVisit": "ربط نتيجة مختبر بالزيارة",
+    "linkMedicationsToCondition": "ربط أدوية بالحالة المرضية",
+    "noRelevanceNoteProvided": "لا توجد ملاحظة عن العلاقة",
+    "relevanceNote": "ملاحظة العلاقة",
+    "relevanceNoteOptional": "ملاحظة العلاقة (اختيارية)",
+    "selectConditions": "اختر الحالات المرضية",
+    "selectLabResult": "اختر نتيجة مختبر"
+  },
+  "noResults": "لم يُعثر على أطباء",
+  "pagination": {
+    "itemsPerPage": "عناصر في الصفحة",
+    "next": "التالي",
+    "pageOf": "صفحة {{page}} من {{total}}",
+    "previous": "السابق",
+    "showingRange": "عرض {{start}} إلى {{end}} من {{total}} نتائج"
+  },
+  "patientInfo": {
+    "createProfile": "إنشاء الملف",
+    "createPrompt": "يرجى إنشاء ملفك الطبي للبدء.",
+    "createTitle": "إنشاء ملف المريض",
+    "editProfile": "تعديل الملف",
+    "editTitle": "تعديل معلومات المريض",
+    "fields": {
+      "birthDate": "تاريخ الميلاد",
+      "patientId": "رقم المريض",
+      "physician": "الطبيب الأساسي"
+    },
+    "loading": "جارٍ تحميل معلومات المريض...",
+    "noProfile": "لم يُعثر على ملف مريض",
+    "notAssigned": "غير محدد",
+    "notProvided": "غير مُدخل",
+    "personalInfo": "المعلومات الشخصية",
+    "welcome": {
+      "message": "تم إنشاء حسابك بنجاح. يرجى إكمال ملفك الطبي أدناه لبدء إدارة سجلاتك الطبية.",
+      "title": "مرحباً بك في MediKeep!"
+    }
+  },
+  "patients": {
+    "form": {
+      "address": {
+        "label": "العنوان",
+        "placeholder": "أدخل العنوان"
+      },
+      "birthDate": {
+        "label": "تاريخ الميلاد"
+      },
+      "bloodType": {
+        "placeholder": "اختر فصيلة الدم"
+      },
+      "buttons": {
+        "createPatient": "إنشاء المريض",
+        "saveChanges": "حفظ التغييرات",
+        "updatePatient": "تحديث المريض"
+      },
+      "createTitle": "إضافة مريض جديد",
+      "editTitle": "تعديل المريض",
+      "firstName": {
+        "placeholder": "أدخل الاسم الأول"
+      },
+      "gender": {
+        "options": {
+          "preferNotToSay": "أفضّل عدم الإفصاح"
+        }
+      },
+      "height": {
+        "placeholder": {
+          "imperial": "مثال: 70",
+          "metric": "مثال: 175"
+        }
+      },
+      "lastName": {
+        "placeholder": "أدخل اسم العائلة"
+      },
+      "messages": {
+        "createSuccess": "تم إنشاء {{firstName}} {{lastName}} بنجاح",
+        "updateSuccess": "تم تحديث {{firstName}} {{lastName}} بنجاح"
+      },
+      "physician": {
+        "label": "طبيب الرعاية الأولية",
+        "placeholder": "اختر الطبيب (اختياري)"
+      },
+      "relationship": {
+        "description": "ما صلة هذا الشخص بك؟",
+        "label": "صلة القرابة بك",
+        "options": {
+          "brother": "أخ",
+          "child": "ابن/ابنة",
+          "daughter": "ابنة",
+          "father": "أب",
+          "friend": "صديق",
+          "grandchild": "حفيد/حفيدة",
+          "grandparent": "جد/جدة",
+          "mother": "أم",
+          "otherFamily": "قريب آخر",
+          "parent": "أحد الوالدين",
+          "partner": "شريك الحياة",
+          "select": "اختر صلة القرابة (اختياري)",
+          "sibling": "أخ/أخت",
+          "sister": "أخت",
+          "son": "ابن",
+          "spouse": "زوج/زوجة"
+        },
+        "placeholder": "اختر صلة القرابة (اختياري)"
+      },
+      "saveFirstMessage": "احفظ معلومات المريض أولاً، ثم يمكنك إضافة صورة",
+      "selfRecord": {
+        "description": "حدّد هذا إذا كنت تنشئ سجلاً لنفسك",
+        "label": "هذا سجلي الطبي الشخصي"
+      },
+      "weight": {
+        "placeholder": {
+          "imperial": "مثال: 150",
+          "metric": "مثال: 70"
+        }
+      }
+    },
+    "photoFormat": "JPEG أو PNG أو GIF أو BMP - الحد الأقصى 15 ميغابايت",
+    "removePhoto": "إزالة الصورة"
+  },
+  "patientSelector": {
+    "buttons": {
+      "addNew": "إضافة مريض جديد",
+      "deletePatient": "حذف المريض",
+      "editPatient": "تعديل المريض",
+      "removeAccess": "إزالة الوصول",
+      "sharePatient": "مشاركة المريض"
+    },
+    "errors": {
+      "loadFailed": "تعذّر تحميل المرضى",
+      "noPatients": "لم يُعثر على مرضى"
+    },
+    "labels": {
+      "born": "تاريخ الميلاد",
+      "currentlyViewing": "تعرض حالياً:",
+      "patientActions": "إجراءات المريض",
+      "switching": "جارٍ تبديل المريض...",
+      "switchTo": "التبديل إلى مريض آخر:"
+    },
+    "messages": {
+      "noAccess": "ليس لديك وصول إلى أي مريض بعد. أنشئ مريضاً جديداً للبدء."
+    },
+    "modals": {
+      "createTitle": "إنشاء مريض جديد",
+      "editTitle": "تعديل المريض"
+    },
+    "placeholders": {
+      "loading": "جارٍ التحميل...",
+      "select": "اختر مريضاً للتبديل إليه..."
+    },
+    "stats": {
+      "owned": "مملوك",
+      "total": "الإجمالي"
+    },
+    "title": "اختيار المريض",
+    "tooltips": {
+      "addNew": "إضافة مريض جديد",
+      "expand": "توسيع اختيار المريض",
+      "minimize": "تصغير إلى سطر واحد",
+      "refresh": "تحديث المرضى",
+      "switchPatient": "تبديل المريض"
+    }
+  },
+  "pharmacies": {
+    "actions": {
+      "addNew": "إضافة صيدلية جديدة"
+    },
+    "card": {
+      "storeNumber": "رقم الفرع"
+    },
+    "empty": {
+      "noData": "انقر «إضافة صيدلية جديدة» للبدء.",
+      "title": "لم يُعثر على صيدليات"
+    },
+    "errors": {
+      "loadFailed": "تعذّر تحميل الصيدليات. يرجى المحاولة مجدداً."
+    },
+    "form": {
+      "addTitle": "إضافة صيدلية جديدة",
+      "editTitle": "تعديل الصيدلية"
+    },
+    "loading": "جارٍ تحميل الصيدليات...",
+    "viewModal": {
+      "contact": "معلومات الاتصال",
+      "location": "الموقع",
+      "storeNumber": "رقم الفرع",
+      "title": "تفاصيل الصيدلية"
+    }
+  },
+  "practitioners": {
+    "actions": {
+      "addNew": "إضافة طبيب جديد"
+    },
+    "card": {
+      "subtitle": "مقدم رعاية صحية"
+    },
+    "createInline": {
+      "buttonTooltip": "طبيب جديد",
+      "createError": "تعذّر إنشاء الطبيب. يرجى المحاولة مجدداً.",
+      "nameRequired": "الاسم مطلوب",
+      "specialtyRequired": "التخصص الطبي مطلوب",
+      "successMessage": "تم إنشاء الطبيب واختياره"
+    },
+    "createPracticeError": "تعذّر إنشاء العيادة. يرجى المحاولة مجدداً.",
+    "editPracticeError": "تعذّر تحميل العيادة للتعديل",
+    "empty": {
+      "noData": "انقر «إضافة طبيب جديد» للبدء.",
+      "title": "لم يُعثر على مقدمي رعاية صحية"
+    },
+    "errors": {
+      "generic": "حدث خطأ. يرجى المحاولة مجدداً.",
+      "loadFailed": "تعذّر تحميل الأطباء. يرجى المحاولة مجدداً."
+    },
+    "form": {
+      "addTitle": "إضافة طبيب جديد",
+      "editTitle": "تعديل الطبيب"
+    },
+    "groupByPractice": "التجميع حسب العيادة",
+    "loading": "جارٍ تحميل الأطباء...",
+    "practices": {
+      "addNew": "إضافة عيادة",
+      "cannotDelete": "لا يمكن الحذف - مرتبطة بأطباء",
+      "createSuccess": "تم إنشاء العيادة بنجاح",
+      "createTitle": "إضافة عيادة",
+      "deleteConfirm": "هل أنت متأكد من حذف «{{name}}»؟ لا يمكن التراجع عن هذا الإجراء.",
+      "deleteError": "تعذّر حذف العيادة",
+      "deleteSuccess": "تم حذف العيادة بنجاح",
+      "emptyNoData": "انقر «إضافة عيادة» لإنشاء واحدة، أو تُنشأ تلقائياً عند إضافة الأطباء.",
+      "emptyTitle": "لم يُعثر على عيادات",
+      "searchPlaceholder": "البحث في العيادات...",
+      "totalCount": "إجمالي العيادات {{count}}",
+      "totalCount_one": "إجمالي العيادات {{count}}",
+      "totalCount_other": "إجمالي العيادات {{count}}",
+      "totalCount_zero": "إجمالي العيادات {{count}}",
+      "totalCount_two": "إجمالي العيادات {{count}}",
+      "totalCount_few": "إجمالي العيادات {{count}}",
+      "totalCount_many": "إجمالي العيادات {{count}}",
+      "unusedCount": "{{count}} غير مستخدمة",
+      "unusedCount_one": "{{count}} غير مستخدمة",
+      "unusedCount_other": "{{count}} غير مستخدمة",
+      "unusedCount_zero": "{{count}} غير مستخدمة",
+      "unusedCount_two": "{{count}} غير مستخدمة",
+      "unusedCount_few": "{{count}} غير مستخدمة",
+      "unusedCount_many": "{{count}} غير مستخدمة"
+    },
+    "tabs": {
+      "practices": "العيادات"
+    },
+    "ungroupedTitle": "أطباء مستقلون",
+    "viewModal": {
+      "editButton": "تعديل الطبيب",
+      "editPractice": "تعديل العيادة",
+      "practiceDetails": "تفاصيل العيادة",
+      "practiceFax": "الفاكس",
+      "practiceLoadError": "تعذّر تحميل تفاصيل العيادة",
+      "practiceLocations": "المواقع",
+      "practicePortal": "بوابة المرضى",
+      "practiceUpdateError": "تعذّر تحديث العيادة",
+      "practiceUpdateSuccess": "تم تحديث العيادة بنجاح",
+      "practitionerContact": "معلومات الاتصال بالطبيب",
+      "savePractice": "حفظ العيادة",
+      "title": "تفاصيل الطبيب"
+    }
+  },
+  "procedures": {
+    "addFirstProcedure": "أضف أول إجراء",
+    "addNewProcedure": "إضافة إجراء جديد",
+    "addProcedure": "+ إضافة إجراء",
+    "editProcedure": "تعديل الإجراء",
+    "form": {
+      "anesthesiaNotesDesc": "معلومات إضافية عن التخدير",
+      "anesthesiaNotesPlaceholder": "أدخل تفاصيل التخدير وملاحظاته",
+      "anesthesiaTypeDesc": "نوع التخدير المستخدم",
+      "anesthesiaTypePlaceholder": "مثال: عام، موضعي، ناحي",
+      "clinicalNotesDesc": "معلومات إضافية عن هذا الإجراء",
+      "clinicalNotesPlaceholder": "أدخل الملاحظات السريرية أو المشاهدات أو تفاصيل إضافية",
+      "complicationsDesc": "أي مشكلات أو مضاعفات حدثت",
+      "complicationsPlaceholder": "وثّق أي مضاعفات",
+      "createProcedure": "إنشاء الإجراء",
+      "descriptionDesc": "وصف موجز للإجراء",
+      "descriptionPlaceholder": "صف الإجراء",
+      "durationDesc": "المدة التي استغرقها الإجراء",
+      "durationPlaceholder": "أدخل المدة",
+      "facilityDesc": "المنشأة الطبية",
+      "facilityPlaceholder": "مثال: اسم المستشفى",
+      "outcomeAbnormal": "غير طبيعي",
+      "outcomeDesc": "نتيجة الإجراء",
+      "outcomeInconclusive": "غير حاسم",
+      "outcomePlaceholder": "اختر النتيجة",
+      "outcomeSuccessful": "ناجح",
+      "practitionerDesc": "مقدم الرعاية الذي أجرى الإجراء",
+      "procedureCodeDesc": "رمز الفوترة الطبية",
+      "procedureCodePlaceholder": "مثال: رمز CPT",
+      "procedureDate": "تاريخ الإجراء",
+      "procedureDateDesc": "متى أُجري الإجراء",
+      "procedureNameDesc": "اسم الإجراء",
+      "procedureNamePlaceholder": "أدخل اسم الإجراء",
+      "procedureTypeDesc": "نوع الإجراء أو فئته",
+      "procedureTypePlaceholder": "مثال: جراحي، تشخيصي",
+      "savingProcedure": "جارٍ حفظ الإجراء...",
+      "settingDesc": "مكان إجراء العملية",
+      "settingPlaceholder": "مثال: تنويم، عيادات خارجية",
+      "statusDesc": "الحالة الحالية للإجراء",
+      "statusInProgress": "قيد التنفيذ",
+      "statusPostponed": "مؤجل",
+      "statusScheduled": "مجدول",
+      "tagsDesc": "أضف وسوماً لتصنيف الإجراءات وتنظيمها",
+      "updateProcedure": "تحديث الإجراء"
+    },
+    "loadingProcedures": "جارٍ تحميل الإجراءات...",
+    "noProceduresFound": "لم يُعثر على إجراءات",
+    "processing": "جارٍ المعالجة...",
+    "startAdding": "ابدأ بإضافة أول إجراء.",
+    "table": {
+      "code": "الرمز"
+    },
+    "viewModal": {
+      "anesthesiaInfo": "معلومات التخدير",
+      "noAnesthesiaNotes": "لا توجد ملاحظات تخدير",
+      "noClinicalNotes": "لا توجد ملاحظات سريرية",
+      "noComplications": "لم يُبلَّغ عن مضاعفات",
+      "noDescription": "لا يوجد وصف",
+      "title": "تفاصيل الإجراء"
+    }
+  },
+  "linkPanels": {
+    "addRelated": "أضف {{items}} مرتبطة بـ{{record}}.",
+    "items": {
+      "medications": "أدوية",
+      "labResults": "نتائج مختبر",
+      "visits": "زيارات",
+      "procedures": "إجراءات",
+      "treatments": "علاجات",
+      "injuries": "إصابات",
+      "symptoms": "أعراض",
+      "conditions": "حالات مرضية",
+      "equipment": "معدات طبية"
+    },
+    "records": {
+      "visit": "هذه الزيارة",
+      "labResult": "نتيجة المختبر هذه",
+      "medication": "هذا الدواء",
+      "procedure": "هذا الإجراء",
+      "condition": "هذه الحالة",
+      "treatment": "هذا العلاج",
+      "injury": "هذه الإصابة",
+      "symptom": "هذا العرَض"
+    }
+  },
+  "recordRelationships": {
+    "linkFailed": "تم إنشاء السجل لكن تعذّر حفظ بعض روابط الزيارات. يمكنك إضافتها بتعديل السجل.",
+    "labResultLinkFailed": "تم إنشاء السجل لكن تعذّر حفظ بعض روابط نتائج المختبر. يمكنك إضافتها بتعديل السجل."
+  },
+  "search": {
+    "activeFilterCount": "{{count}} عوامل تصفية نشطة",
+    "activeFilterCount_one": "عامل تصفية نشط واحد ({{count}})",
+    "activeFilterCount_other": "{{count}} عوامل تصفية نشطة",
+    "activeFilterCount_zero": "{{count}} عوامل تصفية نشطة",
+    "activeFilterCount_two": "{{count}} عوامل تصفية نشطة",
+    "activeFilterCount_few": "{{count}} عوامل تصفية نشطة",
+    "activeFilterCount_many": "{{count}} عوامل تصفية نشطة",
+    "activeFilters": "عوامل التصفية النشطة",
+    "addMoreTags": "إضافة وسوم أخرى",
+    "advancedFilters": "تصفية متقدمة",
+    "allTags": "كل الوسوم",
+    "allTime": "كل الأوقات",
+    "anyTag": "أي وسم",
+    "collapseFilters": "طي عوامل التصفية",
+    "columnType": "نوع السجل",
+    "dateLabels": {
+      "diagnosed": "تاريخ التشخيص",
+      "donated": "تاريخ التبرع",
+      "given": "تاريخ الإعطاء",
+      "identified": "تاريخ الاكتشاف",
+      "injured": "تاريخ الإصابة",
+      "performed": "تاريخ الإجراء",
+      "prescribed": "تاريخ الوصف",
+      "recorded": "تاريخ التسجيل",
+      "started": "تاريخ البدء",
+      "tested": "تاريخ الفحص",
+      "visited": "تاريخ الزيارة"
+    },
+    "datePresets": "اختيارات سريعة",
+    "dateRange": "الفترة الزمنية",
+    "dateRangePlaceholder": "اختر الفترة الزمنية...",
+    "expandFilters": "توسيع عوامل التصفية",
+    "fallbacks": {
+      "allergy": "حساسية",
+      "donation": "تبرع",
+      "encounter": "زيارة",
+      "equipment": "معدّة",
+      "immunization": "تطعيم",
+      "injury": "إصابة",
+      "medication": "دواء",
+      "procedure": "إجراء",
+      "record": "سجل",
+      "symptom": "عرَض"
+    },
+    "filterByTag": "تصفية حسب الوسم: {{tag}}",
+    "filtered": "(مُصفّاة)",
+    "filters": "عوامل التصفية",
+    "forQuery": "لـ «{{query}}»",
+    "last30Days": "آخر 30 يوماً",
+    "last6Months": "آخر 6 أشهر",
+    "last7Days": "آخر 7 أيام",
+    "lastYear": "السنة الماضية",
+    "loadingTags": "جارٍ تحميل الوسوم...",
+    "matchAll": "مطابقة الكل",
+    "matchAllDesc": "عرض العناصر التي تحمل كل الوسوم المحددة",
+    "matchAny": "مطابقة أي من الوسوم المحددة",
+    "matchAnyDesc": "عرض العناصر التي تحمل وسماً محدداً واحداً على الأقل",
+    "noPatientMessage": "يرجى اختيار مريض من لوحة التحكم للبحث في السجلات الطبية.",
+    "noPatientTitle": "لم يتم اختيار مريض",
+    "noResults": "لم يُعثر على نتائج",
+    "noResultsFiltered": "جرّب تعديل عوامل التصفية أو الوسوم أو كلمات البحث",
+    "noResultsGeneral": "جرّب كلمات بحث مختلفة أو تحقق من الإملاء",
+    "openFullRecord": "فتح السجل كاملاً",
+    "page": "صفحة",
+    "perPage": "عناصر في الصفحة",
+    "placeholder": "البحث في السجلات الطبية...",
+    "popularTags": "الوسوم الشائعة",
+    "previewRecord": "معاينة السجل",
+    "recordTypes": "أنواع السجلات",
+    "removeTypeFilter": "إزالة تصفية {{type}}",
+    "resultCount": "{{count}} نتائج",
+    "resultCount_one": "نتيجة واحدة ({{count}})",
+    "resultCount_other": "{{count}} نتائج",
+    "resultCount_zero": "{{count}} نتائج",
+    "resultCount_two": "نتيجتان ({{count}})",
+    "resultCount_few": "{{count}} نتائج",
+    "resultCount_many": "{{count}} نتائج",
+    "resultsFound": "تم العثور على {{count}} نتائج",
+    "resultsFound_one": "تم العثور على نتيجة واحدة ({{count}})",
+    "resultsFound_other": "تم العثور على {{count}} نتائج",
+    "resultsFound_zero": "تم العثور على {{count}} نتائج",
+    "resultsFound_two": "تم العثور على {{count}} نتائج",
+    "resultsFound_few": "تم العثور على {{count}} نتائج",
+    "resultsFound_many": "تم العثور على {{count}} نتائج",
+    "searchFailed": "فشل البحث. يرجى المحاولة مجدداً.",
+    "searching": "جارٍ البحث...",
+    "seeAll": "عرض الكل",
+    "selectTags": "اختر الوسوم...",
+    "sortBy": "الترتيب حسب",
+    "sortDateNewest": "التاريخ (الأحدث أولاً)",
+    "sortDateOldest": "التاريخ (الأقدم أولاً)",
+    "sortRelevance": "الصلة",
+    "subtitle": "البحث في جميع السجلات الطبية",
+    "subtitles": {
+      "result": "النتيجة: {{value}}"
+    },
+    "tagResultCount_other": "{{count}} نتائج بالوسوم",
+    "tagResultCount_zero": "{{count}} نتائج بالوسوم",
+    "tagResultCount_two": "{{count}} نتائج بالوسوم",
+    "tagResultCount_few": "{{count}} نتائج بالوسوم",
+    "tagResultCount_many": "{{count}} نتائج بالوسوم",
+    "tagSearchFailed": "فشل البحث بالوسوم. يرجى المحاولة مجدداً.",
+    "textResultCount_other": "{{count}} نتائج نصية",
+    "textResultCount_zero": "{{count}} نتائج نصية",
+    "textResultCount_two": "{{count}} نتائج نصية",
+    "textResultCount_few": "{{count}} نتائج نصية",
+    "textResultCount_many": "{{count}} نتائج نصية",
+    "title": "نتائج البحث",
+    "types": {
+      "encounters": "الزيارات",
+      "vitals": "العلامات الحيوية"
+    },
+    "viewCards": "عرض البطاقات",
+    "viewTable": "عرض الجدول"
+  },
+  "searchPlaceholders": {
+    "allergies": "ابحث في الحساسية والتفاعلات والوسوم...",
+    "conditions": "ابحث في الحالات والملاحظات والوسوم...",
+    "emergencyContacts": "ابحث في جهات الاتصال وصلة القرابة والهاتف والبريد...",
+    "equipment": "ابحث في المعدات...",
+    "familyHistory": "ابحث في أفراد العائلة والحالات والملاحظات...",
+    "generic": "بحث...",
+    "immunizations": "ابحث في التطعيمات واللقاحات والوسوم...",
+    "injuries": "ابحث في الإصابات وأجزاء الجسم والملاحظات والوسوم...",
+    "insurance": "ابحث في شركات التأمين وأسماء المؤمَّن عليهم...",
+    "labResults": "ابحث في نتائج المختبر ورموز الفحوصات والمنشآت والأطباء والوسوم...",
+    "medications": "ابحث في الأدوية ودواعي الاستعمال والجرعات والوسوم...",
+    "pharmacies": "ابحث في الصيدليات...",
+    "practitioners": "ابحث في الأطباء...",
+    "procedures": "ابحث في الإجراءات والملاحظات والوسوم...",
+    "symptoms": "ابحث في الأعراض والأوصاف والوسوم...",
+    "treatments": "ابحث في العلاجات والملاحظات والوسوم...",
+    "visits": "ابحث في الزيارات والأسباب والملاحظات والوسوم...",
+    "vitals": "ابحث في ملاحظات العلامات الحيوية..."
+  },
+  "severity": {
+    "critical": "حرجة - مهددة للحياة",
+    "lifeThreatening": "مهددة للحياة - خطر الحساسية المفرطة",
+    "mild": "خفيفة - انزعاج بسيط",
+    "mildImpact": "خفيفة - تأثير بسيط",
+    "moderate": "متوسطة - أعراض ملحوظة",
+    "moderateImpact": "متوسطة - تأثير ملحوظ",
+    "none": "لا شيء - بدون انزعاج",
+    "severe": "شديدة - تفاعل كبير",
+    "severeImpact": "شديدة - تأثير كبير"
+  },
+  "status": {
+    "completed": "مكتمل",
+    "expired": "منتهي",
+    "onHold": "معلّق",
+    "planned": "مخطط",
+    "stopped": "متوقف"
+  },
+  "statusDescriptions": {
+    "activeAllergic": "نشطة - حساسية حالية",
+    "activeCondition": "نشطة - حالة مستمرة",
+    "activeExperiencing": "نشط - يعاني منه حالياً",
+    "chronicCondition": "مزمنة - حالة طويلة الأمد",
+    "inactiveAllergic": "غير نشطة - لم تعد هناك حساسية",
+    "recurring": "متكرر - يأتي ويذهب",
+    "resolvedAllergy": "زالت - تجاوز الحساسية",
+    "resolvedCondition": "شُفيت - لم تعد موجودة",
+    "resolvedExperiencing": "زال - لم يعد يعاني منه"
+  },
+  "symptoms": {
+    "addSymptom": "إضافة عرَض",
+    "addSymptomTitle": "إضافة عرَض جديد",
+    "calendar": {
+      "episodesOn": "نوبات الأعراض في {{date}}",
+      "noEpisodes": "لا توجد نوبات أعراض مسجلة هذا الشهر",
+      "noOccurrences": "لا توجد نوبات في هذا التاريخ",
+      "occurrenceId": "رقم النوبة",
+      "pain": "الألم",
+      "title": "تقويم الأعراض",
+      "viewSymptom": "عرض العرَض",
+      "weekDays": {
+        "fri": "جمعة",
+        "mon": "اثنين",
+        "sat": "سبت",
+        "sun": "أحد",
+        "thu": "خميس",
+        "tue": "ثلاثاء",
+        "wed": "أربعاء"
+      }
+    },
+    "chronic": "مزمن",
+    "commonTriggers": "المحفزات الشائعة",
+    "confirmDeleteSymptom": "هل أنت متأكد من حذف هذا العرَض وجميع نوباته؟",
+    "editEpisodeTitle": "تعديل النوبة",
+    "editSymptomTitle": "تعديل العرَض",
+    "episode": "نوبة",
+    "episodes": "نوبات",
+    "first": "الأولى",
+    "last": "الأخيرة",
+    "loading": "جارٍ تحميل الأعراض...",
+    "logEpisode": "تسجيل نوبة",
+    "logEpisodeTitle": "تسجيل نوبة",
+    "noPatientSelected": "لم يتم اختيار مريض",
+    "noRecords": "لا توجد أعراض مسجلة بعد",
+    "noRecordsPrompt": "انقر «إضافة عرَض» لبدء متابعة عرَض جديد",
+    "selectPatientPrompt": "يرجى اختيار مريض أو إنشاؤه لمتابعة الأعراض.",
+    "tabs": {
+      "calendar": "التقويم",
+      "list": "القائمة"
+    },
+    "timeline": {
+      "filters": {
+        "allDates": "كل التواريخ",
+        "last3Months": "آخر 3 أشهر",
+        "lastMonth": "الشهر الماضي",
+        "lastWeek": "الأسبوع الماضي",
+        "lastYear": "السنة الماضية"
+      },
+      "noEpisodes": "لا توجد نوبات أعراض مسجلة في هذه الفترة",
+      "recorded": "مسجلة",
+      "title": "الخط الزمني للأعراض"
+    },
+    "title": "الأعراض",
+    "viewModal": {
+      "acute": "حاد",
+      "confirmDeleteEpisode": "هل أنت متأكد من حذف هذه النوبة؟",
+      "editSymptom": "تعديل العرَض",
+      "episodeHistory": "سجل النوبات",
+      "generalNotes": "ملاحظات عامة",
+      "impact": "التأثير",
+      "logFirstEpisode": "تسجيل أول نوبة",
+      "logNewEpisode": "تسجيل نوبة جديدة",
+      "noEpisodesLogged": "لا توجد نوبات مسجلة",
+      "noEpisodesYet": "لا توجد نوبات مسجلة بعد",
+      "noNotesProvided": "لا توجد ملاحظات",
+      "relief": "ما يخفف",
+      "title": "{{name}} - التفاصيل",
+      "totalEpisodes": "إجمالي النوبات",
+      "triggers": "المحفزات"
+    }
+  },
+  "tagManagement": {
+    "allTags": "كل الوسوم",
+    "createModal": {
+      "placeholder": "أدخل اسم الوسم...",
+      "submit": "إنشاء الوسم",
+      "title": "إنشاء وسم جديد"
+    },
+    "createTag": "إنشاء وسم",
+    "deleteModal": {
+      "description": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_one": "سيؤدي هذا إلى إزالة الوسم من سجل واحد ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_other": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_zero": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_two": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_few": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "description_many": "سيؤدي هذا إلى إزالة الوسم من جميع السجلات ({{count}}). لا يمكن التراجع عن هذا الإجراء.",
+      "message": "هل أنت متأكد من حذف الوسم «{{tag}}»؟"
+    },
+    "editModal": {
+      "colorLabel": "لون الوسم",
+      "description": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "description_one": "سيؤدي هذا إلى إعادة تسمية الوسم في سجل واحد ({{count}}).",
+      "description_other": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "description_zero": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "description_two": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "description_few": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "description_many": "سيؤدي هذا إلى إعادة تسمية الوسم في جميع السجلات ({{count}}).",
+      "placeholder": "أدخل الاسم الجديد للوسم...",
+      "submit": "حفظ",
+      "title": "تعديل الوسم"
+    },
+    "errors": {
+      "createFailed": "تعذّر إنشاء الوسم",
+      "deleteFailed": "تعذّر حذف الوسم",
+      "editFailed": "تعذّر تحديث الوسم",
+      "invalidCharacters": "يمكن أن تحتوي الوسوم على أحرف وأرقام و . - : فقط",
+      "loadFailed": "تعذّر تحميل الوسوم",
+      "replaceFailed": "تعذّر استبدال الوسم"
+    },
+    "icon": "🏷️",
+    "loading": "جارٍ تحميل الوسوم...",
+    "menu": {
+      "replace": "استبدال بـ..."
+    },
+    "noTags": "لم يُعثر على وسوم",
+    "noTagsDescription": "ابدأ باستخدام الوسوم في سجلاتك الطبية لتظهر هنا.",
+    "noTagsSearch": "لا توجد وسوم تطابق بحثك.",
+    "pressEnterToAdd": "اكتب الوسم واضغط Enter لإنشاء وسم جديد",
+    "replaceModal": {
+      "description": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "description_one": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في سجل واحد ({{count}}).",
+      "description_other": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "description_zero": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "description_two": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "description_few": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "description_many": "سيؤدي هذا إلى استبدال «{{oldTag}}» بـ«{{newTag}}» في جميع السجلات ({{count}}).",
+      "label": "استبدال بـ",
+      "placeholder": "أدخل اسم الوسم البديل...",
+      "submit": "استبدال الوسم",
+      "title": "استبدال الوسم"
+    },
+    "searchPlaceholder": "البحث في الوسوم...",
+    "success": {
+      "created": "تم إنشاء الوسم «{{tag}}» بنجاح",
+      "deleted": "تم حذف الوسم «{{tag}}» بنجاح",
+      "renamed": "تمت إعادة تسمية «{{oldTag}}» إلى «{{newTag}}» بنجاح",
+      "replaced": "تم استبدال «{{oldTag}}» بـ«{{newTag}}» بنجاح",
+      "updated": "تم تحديث الوسم «{{tag}}» بنجاح"
+    },
+    "table": {
+      "usageCount": "عدد الاستخدامات",
+      "usedIn": "مستخدم في"
+    },
+    "title": "إدارة الوسوم"
+  },
+  "time": {
+    "day": "يوم",
+    "days": "أيام",
+    "ended": "انتهى",
+    "month": "شهر",
+    "months": "أشهر",
+    "ongoing": "مستمر",
+    "year": "سنة",
+    "years": "سنوات"
+  },
+  "trash": {
+    "fileCount_one": "ملف واحد ({{count}})"
+  },
+  "treatments": {
+    "addFirstTreatment": "أضف أول علاج",
+    "addTreatment": "+ إضافة علاج",
+    "card": {
+      "conditionId": "الحالة رقم {{id}}"
+    },
+    "clickToExpand": "انقر للتوسيع وإضافة التفاصيل (اختياري)",
+    "conditionsLoadingError": "خطأ في تحميل الحالات المرضية",
+    "createNew": "إنشاء جديد",
+    "form": {
+      "createTreatment": "إنشاء العلاج",
+      "creatingWithLinks": "جارٍ إنشاء العلاج وربط العناصر...",
+      "descriptionDesc": "وصف موجز للعلاج",
+      "descriptionPlaceholder": "صف العلاج",
+      "dosageAmount": "الجرعة/الكمية",
+      "dosageDesc": "الكمية أو الجرعة لكل مرة",
+      "dosagePlaceholder": "مثال: 10 ملغ، جلسة واحدة",
+      "endDateDesc": "متى ينتهي العلاج (إن وُجد)",
+      "enterTreatmentName": "أدخل اسم العلاج",
+      "frequencyDesc": "عدد مرات إعطاء العلاج",
+      "frequencyPlaceholder": "مثال: يومياً، مرتين أسبوعياً",
+      "linkingPartialFailure": "تعذّر ربط بعض العناصر",
+      "linkingPartialFailureMessage": "تم إنشاء العلاج لكن تعذّر ربط بعض العناصر. يمكنك ربطها يدوياً بتعديل العلاج.",
+      "notesDesc": "معلومات إضافية عن هذا العلاج",
+      "notesPlaceholder": "أدخل ملاحظات العلاج أو المشاهدات أو تفاصيل إضافية",
+      "practitionerDesc": "مقدم الرعاية الذي يعطي العلاج",
+      "relatedConditionDesc": "اربط هذا العلاج بحالة مرضية",
+      "savingTreatment": "جارٍ حفظ العلاج...",
+      "selectCondition": "اختر الحالة المرضية",
+      "startDateDesc": "متى يبدأ العلاج",
+      "statusDesc": "الحالة الحالية للعلاج",
+      "statusOnHold": "معلّق",
+      "statusPlanned": "مخطط",
+      "tabs": {
+        "scheduleDosage": "الجدول والجرعة"
+      },
+      "tagsDesc": "أضف وسوماً لتصنيف العلاجات وتنظيمها",
+      "treatmentNameDesc": "اسم العلاج",
+      "treatmentNotes": "ملاحظات العلاج",
+      "treatmentTypeDesc": "نوع العلاج أو فئته",
+      "treatmentTypePlaceholder": "مثال: علاج طبيعي، جراحة",
+      "updateTreatment": "تحديث العلاج"
+    },
+    "linkExisting": "ربط موجود",
+    "links": {
+      "addEquipmentFailed": "تعذّر ربط المعدّة",
+      "chooseEquipment": "اختر المعدات لربطها",
+      "chooseLabResults": "اختر نتائج المختبر لربطها",
+      "chooseMedications": "اختر الأدوية لربطها",
+      "chooseVisits": "اختر الزيارات لربطها",
+      "createAndLinkEquipment": "إنشاء معدّة وربطها",
+      "deleteEquipmentFailed": "تعذّرت إزالة ربط المعدّة",
+      "durationExample": "مثال: أسبوعان، حتى زوال الأعراض",
+      "durationOptional": "المدة (اختياري)",
+      "durationPlaceholder": "المدة (مثال: أسبوعان)",
+      "equipmentFallback": "رقم المعدّة: {{id}}",
+      "equipmentModalTitle": "ربط معدات بالعلاج",
+      "equipmentNotePlaceholder": "صف علاقة هذه المعدّة بالعلاج",
+      "expectedFrequencyDescription": "عدد مرات إجراء هذا الفحص",
+      "expectedFrequencyExample": "مثال: شهرياً، أسبوعياً، عند الحاجة",
+      "expectedFrequencyOptional": "التكرار المتوقع (اختياري)",
+      "expectedFrequencyPlaceholder": "التكرار المتوقع (مثال: شهرياً)",
+      "labResultFallback": "رقم نتيجة المختبر: {{id}}",
+      "labResultNotePlaceholder": "صف علاقة نتيجة المختبر هذه بالعلاج",
+      "labResultsEmpty": "اربط نتائج المختبر لمتابعة الفحوصات المرجعية وفحوصات المراقبة والنتائج.",
+      "labResultsModalTitle": "ربط نتائج مختبر بالعلاج",
+      "linkSelectedCount": "ربط المحدد ({{count}})",
+      "linkSettings": "إعدادات الربط",
+      "loadEquipmentFailed": "تعذّر تحميل روابط المعدات",
+      "medicationFallback": "رقم الدواء: {{id}}",
+      "medicationNotePlaceholder": "صف علاقة هذا الدواء بالعلاج",
+      "medicationsEmpty": "اربط الأدوية لمتابعة ما وُصف لخطة العلاج هذه.",
+      "medicationsModalTitle": "ربط أدوية بالعلاج",
+      "model": "الطراز",
+      "overridePharmacy": "تغيير الصيدلية",
+      "overridePrescriber": "تغيير الواصف",
+      "pharmacy": "صيدلية العلاج",
+      "pharmacyFallback": "الصيدلية رقم {{id}}",
+      "prescriber": "واصف العلاج",
+      "purposeDescription": "سبب إدراج هذا الفحص في خطة العلاج",
+      "purposeOptional": "الغرض (اختياري)",
+      "result": "النتيجة",
+      "selectEquipment": "اختر المعدات",
+      "selectLabResults": "اختر نتائج المختبر",
+      "selectMedications": "اختر الأدوية",
+      "selectPurpose": "اختر الغرض",
+      "selectVisitType": "اختر نوع الزيارة",
+      "selectVisits": "اختر الزيارات",
+      "specificDosageDescription": "تغيير الجرعة الافتراضية للدواء في هذا العلاج",
+      "specificDosageExample": "مثال: 400 ملغ 3 مرات يومياً مع الطعام",
+      "specificDosageOptional": "جرعة محددة (اختياري)",
+      "specificDosagePlaceholder": "جرعة محددة (مثال: 400 ملغ 3 مرات يومياً)",
+      "specificFrequencyPlaceholder": "التكرار (مثال: كل 8 ساعات)",
+      "specificSettingsDescription": "إعدادات المعدّة الخاصة بالعلاج",
+      "specificSettingsExample": "مثال: الضغط: 10 سم ماء، التدفق: 2 لتر/دقيقة",
+      "specificSettingsOptional": "إعدادات محددة (اختياري)",
+      "specificSettingsPlaceholder": "إعدادات محددة (مثال: الضغط: 10 سم ماء)",
+      "timingExample": "مثال: يؤخذ قبل جلسة العلاج الطبيعي بـ 30 دقيقة",
+      "timingOptional": "تعليمات التوقيت (اختياري)",
+      "timingPlaceholder": "تعليمات التوقيت",
+      "updateEquipmentFailed": "تعذّر تحديث ربط المعدّة",
+      "usageFrequencyDescription": "عدد مرات استخدام هذه المعدّة في هذا العلاج",
+      "usageFrequencyExample": "مثال: كل ليلة، عند الحاجة، 3 مرات يومياً",
+      "usageFrequencyOptional": "تكرار الاستخدام (اختياري)",
+      "usageFrequencyPlaceholder": "تكرار الاستخدام (مثال: كل ليلة، عند الحاجة)",
+      "visitFallback": "زيارة",
+      "visitLabel": "تسمية الزيارة",
+      "visitLabelDescription": "صنّف هذه الزيارة في خطة العلاج",
+      "visitLabelOptional": "تسمية الزيارة (اختياري)",
+      "visitLabels": {
+        "final": "الزيارة الأخيرة",
+        "followUp": "متابعة",
+        "initial": "الزيارة الأولى",
+        "review": "مراجعة"
+      },
+      "visitNotePlaceholder": "صف علاقة هذه الزيارة بالعلاج",
+      "visitSequenceDescription": "ترتيب هذه الزيارة في خطة العلاج",
+      "visitSequenceExample": "مثال: 1، 2، 3...",
+      "visitSequenceOptional": "ترتيب الزيارة (اختياري)",
+      "visitSequencePlaceholder": "ترتيب الزيارة (1، 2، 3...)",
+      "visitsEmpty": "اربط الزيارات لمتابعة المواعيد المرتبطة بخطة العلاج هذه.",
+      "visitsModalTitle": "ربط زيارات بالعلاج"
+    },
+    "loadingTreatments": "جارٍ تحميل العلاجات...",
+    "medications": {
+      "default": "(من الدواء)",
+      "empty": "لا توجد أدوية مرتبطة بخطة العلاج هذه.",
+      "loadError": "تعذّر تحميل الأدوية",
+      "loading": "جارٍ تحميل الأدوية...",
+      "prescriber": "الواصف",
+      "timing": "التوقيت"
+    },
+    "mode": {
+      "advancedDescription": "خطة تتمحور حول الأدوية مع إعدادات خاصة لكل دواء",
+      "confirmSimpleDropsMedications": "الوضع البسيط لا يربط الأدوية. هل تريد التبديل إلى البسيط وإزالة الأدوية المحددة؟",
+      "label": "وضع العلاج",
+      "simple": "بسيط",
+      "simpleBlockedByMedications": "لا يمكن تحويل خطة علاج محفوظة إلى الوضع البسيط ما دامت مرتبطة بأدوية. افصل الأدوية من تبويب الأدوية أولاً.",
+      "simpleDescription": "متابعة أساسية مع الجدول والجرعة"
+    },
+    "noEquipmentLinkedDescription": "ابحث عن المعدات الطبية المستخدمة في هذا العلاج واربطها.",
+    "noTreatmentsFound": "لم يُعثر على علاجات",
+    "startAdding": "ابدأ بإضافة أول علاج.",
+    "timingLabel": "التوقيت:",
+    "viewModal": {
+      "amountDosage": "الكمية/الجرعة",
+      "conditionId": "الحالة رقم {{id}}",
+      "conditionStatus": "حالة المرض",
+      "dosageFrequency": "الجرعة والتكرار",
+      "noConditionLinked": "لا توجد حالة مرتبطة",
+      "practitionerId": "الطبيب رقم {{id}}",
+      "schedule": "الجدول",
+      "tabs": {
+        "equipment": "المعدات",
+        "labs": "الفحوصات",
+        "schedule": "الجدول والجرعة"
+      },
+      "title": "تفاصيل العلاج",
+      "treatmentNotes": "ملاحظات العلاج"
+    }
+  },
+  "validation": {
+    "fieldRequired": "{{field}} مطلوب",
+    "noPatientSelected": "لم يتم اختيار مريض. يرجى اختيار مريض أولاً."
+  },
+  "viewToggle": {
+    "cards": "بطاقات",
+    "components": "نتائج الفحوصات",
+    "label": "طريقة العرض",
+    "labwork": "الفحوصات",
+    "table": "جدول"
+  },
+  "visits": {
+    "addNewVisit": "إضافة زيارة جديدة",
+    "addVisit": "إضافة زيارة جديدة",
+    "card": {
+      "generalVisit": "زيارة عامة"
+    },
+    "clickToGetStarted": "انقر «إضافة زيارة جديدة» للبدء.",
+    "editVisit": "تعديل الزيارة",
+    "form": {
+      "addVisit": "إضافة زيارة",
+      "savingVisit": "جارٍ حفظ الزيارة...",
+      "tabs": {
+        "clinical": "سريري",
+        "visitInfo": "معلومات الزيارة"
+      },
+      "updateVisit": "تحديث الزيارة"
+    },
+    "loadingVisits": "جارٍ تحميل الزيارات...",
+    "notifications": {
+      "relationshipLinkFailed": "تم إنشاء الزيارة لكن تعذّر حفظ بعض الارتباطات. يمكنك إضافتها بتعديل الزيارة.",
+      "relationshipLinkWarning": "مشكلة في ربط الارتباطات"
+    },
+    "noVisitsFound": "لم يُعثر على زيارات طبية",
+    "table": {
+      "visitDate": "تاريخ الزيارة",
+      "visitType": "نوع الزيارة"
+    },
+    "title": "الزيارات الطبية",
+    "viewModal": {
+      "chiefComplaint": "الشكوى الرئيسية",
+      "clinicalInformation": "المعلومات السريرية",
+      "followUpInstructions": "تعليمات المتابعة",
+      "generalVisit": "زيارة عامة",
+      "location": "الموقع",
+      "priority": "الأولوية",
+      "tabs": {
+        "clinical": "سريري",
+        "visitInfo": "معلومات الزيارة"
+      },
+      "title": "زيارة - {{date}}",
+      "treatmentPlan": "خطة العلاج",
+      "visitInformation": "معلومات الزيارة"
+    },
+    "relationships": {
+      "availableToLink": "{{count}} متاحة للربط",
+      "confirmRemove": "إزالة هذا الربط؟",
+      "editLink": "تعديل ملاحظة الربط",
+      "linkSelected": "ربط المحدد",
+      "modalTitle": "ربط {{section}}",
+      "none": "لا توجد روابط بعد.",
+      "purpose": "الغرض",
+      "removeLink": "إزالة الربط",
+      "selectPlaceholder": "اختر السجلات لربطها"
+    }
+  },
+  "vitals": {
+    "form": {
+      "dateTimePlaceholder": "اختر التاريخ والوقت",
+      "devicePlaceholder": "مثال: جهاز ضغط رقمي، طراز مقياس الحرارة...",
+      "heightNotSet": "لم يُحدَّد الطول في ملف المريض، لذا لا يمكن حساب مؤشر كتلة الجسم",
+      "locationPlaceholder": "أين أُخذت هذه القراءات؟",
+      "lockedByImport": "تُدار من متوسط استيراد الجهاز",
+      "missingPatientInfo": "معلومات المريض ناقصة",
+      "notesPlaceholder": "ملاحظات إضافية حول قياس العلامات الحيوية...",
+      "pasteDateTimeDescription": "اكتب أو الصق التاريخ والوقت، أو انقر على التقويم للاختيار",
+      "patientHeight": "طول المريض: {{height}} بوصة (من الملف الشخصي)",
+      "validation": {
+        "a1cMax": "لا يمكن أن يتجاوز السكر التراكمي 20%",
+        "a1cMin": "يجب ألا يقل السكر التراكمي عن 0%",
+        "bloodGlucoseMax": "لا يمكن أن يتجاوز سكر الدم 800 ملغ/دل",
+        "bloodGlucoseMin": "يجب ألا يقل سكر الدم عن 20 ملغ/دل",
+        "dateInFuture": "لا يمكن أن يكون التاريخ في المستقبل",
+        "dateRequired": "تاريخ ووقت القياس مطلوبان",
+        "deviceMaxLength": "لا يمكن أن يتجاوز اسم الجهاز 100 حرف",
+        "diastolicMax": "لا يمكن أن يتجاوز الضغط الانبساطي 200 ملم زئبق",
+        "diastolicMin": "يجب ألا يقل الضغط الانبساطي عن 30 ملم زئبق",
+        "heartRateMax": "لا يمكن أن يتجاوز معدل النبض 250 نبضة/دقيقة",
+        "heartRateMin": "يجب ألا يقل معدل النبض عن 30 نبضة/دقيقة",
+        "notesMaxLength": "لا يمكن أن تتجاوز الملاحظات 5000 حرف",
+        "oxygenMax": "لا يمكن أن يتجاوز تشبّع الأكسجين 100%",
+        "oxygenMin": "يجب ألا يقل تشبّع الأكسجين عن 50%",
+        "painScaleMax": "لا يمكن أن يتجاوز مقياس الألم 10",
+        "painScaleMin": "يجب ألا يقل مقياس الألم عن 0",
+        "respiratoryRateMax": "لا يمكن أن يتجاوز معدل التنفس 100/دقيقة",
+        "respiratoryRateMin": "يجب ألا يقل معدل التنفس عن 5/دقيقة",
+        "systolicMax": "لا يمكن أن يتجاوز الضغط الانقباضي 300 ملم زئبق",
+        "systolicMin": "يجب ألا يقل الضغط الانقباضي عن 50 ملم زئبق",
+        "temperatureMax": "لا يمكن أن تتجاوز الحرارة {{max}}{{unit}}",
+        "temperatureMin": "يجب ألا تقل الحرارة عن {{min}}{{unit}}",
+        "timeInFuture": "لا يمكن أن يكون الوقت المحدد في المستقبل",
+        "weightMax": "لا يمكن أن يتجاوز الوزن {{max}} {{unit}}",
+        "weightMin": "يجب ألا يقل الوزن عن {{min}} {{unit}}"
+      }
+    }
+  },
+  "warning": "تحذير"
+}

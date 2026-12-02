@@ -2,7 +2,7 @@
 .notification-container {
   position: fixed;
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
   z-index: var(--z-toast, 1080);
   max-width: 400px;
   width: 100%;
@@ -24,22 +24,22 @@
 }
 
 .notification.success {
-  border-left: 4px solid var(--color-success, #1a7a30);
+  border-inline-start: 4px solid var(--color-success, #1a7a30);
   background-color: var(--success-light, #d4edda);
 }
 
 .notification.error {
-  border-left: 4px solid var(--color-danger, #dc3545);
+  border-inline-start: 4px solid var(--color-danger, #dc3545);
   background-color: var(--color-danger-light, #f8d7da);
 }
 
 .notification.warning {
-  border-left: 4px solid var(--color-warning, #ffc107);
+  border-inline-start: 4px solid var(--color-warning, #ffc107);
   background-color: var(--color-warning-light, #fff3cd);
 }
 
 .notification.info {
-  border-left: 4px solid var(--color-info, #0369a1);
+  border-inline-start: 4px solid var(--color-info, #0369a1);
   background-color: var(--color-info-light, #d1ecf1);
 }
 
@@ -72,7 +72,7 @@
 .notification-close {
   position: absolute;
   top: var(--spacing-sm, 0.5rem);
-  right: var(--spacing-sm, 0.5rem);
+  inset-inline-end: var(--spacing-sm, 0.5rem);
   background: none;
   border: none;
   font-size: 1.25rem;
@@ -90,7 +90,7 @@
 .notification-progress {
   position: absolute;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 3px;
   background-color: var(--primary-color, #667eea);
   transition: width linear;

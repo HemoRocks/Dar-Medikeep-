@@ -24,8 +24,10 @@ const PageHeader = ({
   showTitle = true,
 }) => {
   const navigate = useNavigate();
-  const { t } = useTranslation('navigation');
-  const backLabel = backButtonText ?? `← ${t('menu.backToDashboard')}`;
+  const { t, i18n } = useTranslation('navigation');
+  // The back arrow points toward the start of the line: left, or right in RTL
+  const backArrow = i18n?.dir?.() === 'rtl' ? '→' : '←';
+  const backLabel = backButtonText ?? `${backArrow} ${t('menu.backToDashboard')}`;
   const { user } = useAuth();
   const { isMobile } = useViewport();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);

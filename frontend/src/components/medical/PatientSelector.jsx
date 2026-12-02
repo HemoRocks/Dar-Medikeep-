@@ -670,7 +670,7 @@ const PatientSelector = ({
     if (patient.is_self_record && isPatientOwned(patient)) {
       return (
         <Badge size="xs" color="blue" variant="light">
-          <IconUserCheck size="0.7rem" style={{ marginRight: 4 }} />
+          <IconUserCheck size="0.7rem" style={{ marginInlineEnd: 4 }} />
           {t('shared:fields.self', 'Self')}
         </Badge>
       );
@@ -680,7 +680,7 @@ const PatientSelector = ({
     if (!isPatientOwned(patient)) {
       return (
         <Badge size="xs" color="green" variant="light">
-          <IconShare size="0.7rem" style={{ marginRight: 4 }} />
+          <IconShare size="0.7rem" style={{ marginInlineEnd: 4 }} />
           {t('shared:categories.shared', 'Shared')}
         </Badge>
       );
@@ -709,7 +709,7 @@ const PatientSelector = ({
             {patient.relationship_to_self && (
               <Text
                 span
-                ml="xs"
+                ms="xs"
                 fw={400}
                 style={{ color: getRelationshipTextColor() }}
               >
@@ -876,7 +876,7 @@ const PatientSelector = ({
               {activePatient.relationship_to_self && (
                 <Text
                   span
-                  ml="xs"
+                  ms="xs"
                   style={{ color: getRelationshipTextColor() }}
                 >
                   ({formatRelationshipLabel(activePatient.relationship_to_self)}
@@ -971,7 +971,7 @@ const PatientSelector = ({
                         {patient.relationship_to_self && (
                           <Text
                             span
-                            ml="xs"
+                            ms="xs"
                             fw={400}
                             style={{ color: getRelationshipTextColor() }}
                           >
@@ -1012,7 +1012,7 @@ const PatientSelector = ({
         {/* Header */}
         <Group justify="space-between" align="center">
           <Title order={4} c="blue">
-            <IconUsers size="1.2rem" style={{ marginRight: 8 }} />
+            <IconUsers size="1.2rem" style={{ marginInlineEnd: 8 }} />
             {t('patientSelector.title', 'Patient Selector')}
           </Title>
 
@@ -1098,7 +1098,7 @@ const PatientSelector = ({
                   {activePatient.relationship_to_self && (
                     <Text
                       span
-                      ml="xs"
+                      ms="xs"
                       fw={400}
                       size="md"
                       style={{ color: getRelationshipTextColor() }}

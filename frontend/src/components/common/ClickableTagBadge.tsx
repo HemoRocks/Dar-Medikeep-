@@ -85,7 +85,7 @@ export function ClickableTagBadge({
         color: resolvedColor,
         border: `1px solid ${highlighted ? resolvedColor : `${resolvedColor}40`}`,
         fontWeight: highlighted ? 700 : undefined,
-        ...(compact ? { paddingLeft: 6, paddingRight: 6 } : {}),
+        ...(compact ? { paddingInlineStart: 6, paddingInlineEnd: 6 } : {}),
       }}
     >
       {tag}

@@ -133,7 +133,7 @@ const FieldRenderer = ({
               size="small"
               onClick={() => onPasswordReset(recordId)}
               style={{
-                marginLeft: '1rem',
+                marginInlineStart: '1rem',
               }}
             >
               {t('shared:labels.resetPassword', 'Reset Password')}

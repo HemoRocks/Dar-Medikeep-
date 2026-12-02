@@ -764,7 +764,7 @@ const Dashboard = () => {
             <Flex
               justify="space-between"
               align="center"
-              pr={{ base: 32, sm: 'xl' }}
+              pe={{ base: 32, sm: 'xl' }}
               direction={{ base: 'column', sm: 'row' }}
               gap={{ base: 8, sm: 'xs' }}
               wrap="wrap"

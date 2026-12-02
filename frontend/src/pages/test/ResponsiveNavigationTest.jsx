@@ -55,7 +55,7 @@ const ResponsiveNavigationTest = () => {
       {/* Main Content */}
       <div
         style={{
-          marginLeft:
+          marginInlineStart:
             responsive.isAbove('md') || responsive.matches('lg')
               ? '280px'
               : '0',

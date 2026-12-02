@@ -68,7 +68,7 @@
 
 .requirement:before {
   content: '✗';
-  margin-right: 0.5rem;
+  margin-inline-end: 0.5rem;
   font-weight: bold;
 }
 
@@ -124,7 +124,7 @@
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
   text-transform: uppercase;
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
 }
 
 .selectedPatientCard {

@@ -1,0 +1,124 @@
+{
+  "activity": {
+    "actions": {
+      "added": "تمت الإضافة",
+      "deleted": "تم الحذف",
+      "modified": "تم التعديل",
+      "removed": "تمت الإزالة",
+      "scheduled": "تمت الجدولة",
+      "updated": "تم التحديث",
+      "viewed": "تم العرض"
+    }
+  },
+  "dashboard": {
+    "activity": {
+      "lastUpdated": "آخر تحديث",
+      "noActivity": "لا يوجد نشاط حديث",
+      "noActivityDescription": "ستظهر هنا أنشطة سجلاتك الطبية"
+    },
+    "hello": "مرحباً",
+    "loading": "جارٍ تحميل لوحتك الطبية...",
+    "modules": {
+      "exportRecords": "تصدير السجلات",
+      "visitHistory": "سجل الزيارات"
+    },
+    "search": {
+      "advancedSearch": "بحث متقدم",
+      "placeholder": "ابحث في السجلات الطبية..."
+    },
+    "sections": {
+      "additionalResources": "موارد إضافية",
+      "coreMedical": "المعلومات الطبية الأساسية",
+      "healthMonitoring": "متابعة الصحة",
+      "prevention": "الوقاية والتاريخ الطبي",
+      "recentActivity": "النشاط الأخير",
+      "treatments": "العلاجات والإجراءات"
+    },
+    "stats": {
+      "activeMedications": "الأدوية الحالية"
+    },
+    "subtitle": "أدِر معلوماتك الصحية بأمان",
+    "title": "لوحة MediKeep"
+  },
+  "invitations": {
+    "acceptButton": "قبول الدعوة",
+    "confirmDescription": "بقبولك ستتمكن من الاطلاع على المعلومات الطبية المشتركة.",
+    "confirmQuestion": "هل أنت متأكد أنك تريد قبول هذه الدعوة؟",
+    "confirmTitle": "تأكيد قبول الدعوة",
+    "from": "من",
+    "lastUpdated": "آخر تحديث",
+    "manageAll": "إدارة جميع الدعوات",
+    "noPending": "لا توجد دعوات معلّقة",
+    "noPendingDescription": "ستظهر هنا دعوات المشاركة الجديدة",
+    "sharePatient": "مشاركة المريض",
+    "title": "الدعوات",
+    "types": {
+      "patientRecord": "سجل مريض"
+    }
+  },
+  "menu": {
+    "account": "الحساب",
+    "backToDashboard": "العودة إلى اللوحة",
+    "darkMode": "الوضع الداكن",
+    "help": "المساعدة",
+    "lightMode": "الوضع الفاتح",
+    "logout": "تسجيل الخروج",
+    "patients": "المرضى",
+    "profile": "الملف الشخصي",
+    "reports": "التقارير",
+    "userActions": "إجراءات المستخدم"
+  },
+  "pages": {
+    "help": "المساعدة والدعم",
+    "medicalHistory": "التاريخ الطبي",
+    "patientDetails": "تفاصيل المريض",
+    "patientList": "قائمة المرضى",
+    "preferences": "التفضيلات",
+    "reports": "التقارير",
+    "userProfile": "ملف المستخدم"
+  },
+  "sections": {
+    "personalInfo": "المعلومات الشخصية",
+    "preferences": "التفضيلات"
+  },
+  "sidebarNav": {
+    "items": {
+      "adminDashboard": "لوحة الإدارة",
+      "allergies": "الحساسية",
+      "backupManagement": "إدارة النسخ الاحتياطية",
+      "bloodDonations": "التبرع بالدم",
+      "conditions": "الحالات المرضية",
+      "customReports": "تقارير مخصصة",
+      "dataModels": "نماذج البيانات",
+      "emergencyContacts": "جهات اتصال الطوارئ",
+      "exportRecords": "تصدير السجلات",
+      "familyHistory": "التاريخ العائلي",
+      "imagingStudies": "دراسات الأشعة",
+      "immunizations": "التطعيمات",
+      "injuries": "الإصابات",
+      "insurance": "التأمين",
+      "labResults": "نتائج المختبر",
+      "language": "اللغة",
+      "medicalEquipment": "المعدات الطبية",
+      "medications": "الأدوية",
+      "patientInfo": "معلومات المريض",
+      "pharmacies": "الصيدليات",
+      "practitioners": "الأطباء",
+      "procedures": "الإجراءات الطبية",
+      "settings": "الإعدادات",
+      "symptoms": "الأعراض",
+      "systemHealth": "حالة النظام",
+      "tagManagement": "إدارة الوسوم",
+      "theme": "المظهر",
+      "treatments": "العلاجات",
+      "visitHistory": "سجل الزيارات",
+      "vitalSigns": "العلامات الحيوية"
+    },
+    "sections": {
+      "administration": "الإدارة",
+      "careAndTreatment": "الرعاية والعلاج",
+      "misc": "أخرى",
+      "tools": "الأدوات"
+    }
+  }
+}

@@ -15,7 +15,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Spacer, TableStyle
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.core.logging.config import get_logger
@@ -47,6 +47,9 @@ from app.services.blood_donation_units import (
 )
 from app.services.export_attachments import ATTACHMENT_SOURCES, collect_attachments
 from app.services.patient_management import get_active_patient_for_user
+from app.services.report_rtl import RTLParagraph as Paragraph
+from app.services.report_rtl import RTLTable as Table
+from app.services.report_rtl import rtl_context
 from app.services.report_translations import get_translator
 from app.utils.notes_markdown import (
     MARKDOWN_FIELDS_BY_SECTION,
@@ -1776,6 +1779,16 @@ class ExportService:
             writer.writerow(clean_record)
 
     async def convert_to_pdf(
+        self,
+        export_data: Dict[str, Any],
+        include_files: bool = False,  # pylint: disable=unused-argument
+    ) -> bytes:
+        """Convert export data to PDF; right-to-left languages are mirrored."""
+        language = export_data.get("export_metadata", {}).get("language", "en")
+        with rtl_context(language):
+            return await self._convert_to_pdf(export_data, include_files)
+
+    async def _convert_to_pdf(
         self,
         export_data: Dict[str, Any],
         include_files: bool = False,  # pylint: disable=unused-argument

@@ -3,7 +3,7 @@
 .desktop-sidebar {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 100;
   overflow: hidden;
   box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
@@ -21,7 +21,7 @@
 .desktop-sidebar .nav-item {
   text-decoration: none;
   width: 100%;
-  text-align: left;
+  text-align: start;
   border: none;
   background: none;
   cursor: pointer;
@@ -45,7 +45,7 @@
 /* High contrast mode support */
 @media (prefers-contrast: high) {
   .desktop-sidebar {
-    border-right: 2px solid var(--mantine-color-gray-9);
+    border-inline-end: 2px solid var(--mantine-color-gray-9);
   }
 
   .desktop-sidebar .nav-item.active {

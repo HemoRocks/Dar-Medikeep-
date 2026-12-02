@@ -34,7 +34,7 @@ function ReleaseItem({
   return (
     <Accordion.Item value={release.tag_name}>
       <Accordion.Control>
-        <Group justify="space-between" wrap="nowrap" pr="xs">
+        <Group justify="space-between" wrap="nowrap" pe="xs">
           <Group gap="xs">
             <Text fw={500}>{release.name || release.tag_name}</Text>
             {isCurrentRelease(release.tag_name, currentVersion) && (

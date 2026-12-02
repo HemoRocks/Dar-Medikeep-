@@ -128,7 +128,7 @@ const ForceChangePassword = () => {
             alt={APP_NAME}
             width={40}
             height={40}
-            style={{ verticalAlign: 'middle', marginRight: '8px' }}
+            style={{ verticalAlign: 'middle', marginInlineEnd: '8px' }}
           />
           {APP_NAME /* FAMILY: configurable app name */}
         </h1>

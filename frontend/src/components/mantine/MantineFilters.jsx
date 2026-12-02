@@ -557,7 +557,7 @@ const MantineFilters = ({
                       style={{
                         alignSelf: 'center',
                         whiteSpace: 'nowrap',
-                        marginRight: '8px',
+                        marginInlineEnd: '8px',
                       }}
                     >
                       {t('search.sortBy')}

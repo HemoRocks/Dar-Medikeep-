@@ -23,6 +23,7 @@ from matplotlib.figure import Figure
 from matplotlib.font_manager import FontProperties
 
 from app.core.logging.config import get_logger
+from app.services.report_rtl import visual
 
 # pylint: enable=wrong-import-position
 
@@ -82,7 +83,8 @@ class TrendChartGenerator:
     def _label(self, key: str, default: str, field: bool = False) -> str:
         if self._translator is None:
             return default
-        return self._translator.field(key) if field else self._translator.text(key)
+        label = self._translator.field(key) if field else self._translator.text(key)
+        return visual(label)
 
     def _font_at(self, size: float) -> FontProperties:
         font = self._font.copy()
@@ -98,14 +100,17 @@ class TrendChartGenerator:
             return f"Requested range: {from_str}  \u2013  {to_str}"
         from_str = t.format_date(date_from) if date_from else t.text("earliest")
         to_str = t.format_date(date_to) if date_to else t.text("range_end")
-        return t.text("requested_range", **{"from": from_str, "to": to_str})
+        return visual(t.text("requested_range", **{"from": from_str, "to": to_str}))
 
     def _tick_formats(self):
         """(full, short) tick formatters; None means English month names."""
         t = self._translator
         if t is None:
             return None
-        return t.format_date, t.format_short_date
+        return (
+            lambda value: visual(t.format_date(value)),
+            lambda value: visual(t.format_short_date(value)),
+        )
 
     def _apply_date_axis(self, ax, date_from, date_to) -> None:
         _format_date_axis(
@@ -187,10 +192,10 @@ class TrendChartGenerator:
 
             # Labels
             ylabel = _axis_label(display_name, unit)
-            ax.set_ylabel(ylabel, fontsize=9, color=COLOR_TEXT, **self._text_kwargs())
+            ax.set_ylabel(visual(ylabel), fontsize=9, color=COLOR_TEXT, **self._text_kwargs())
             chart_title = vital_data.get("chart_title", f"{display_name} Trend")
             ax.set_title(
-                chart_title,
+                visual(chart_title),
                 fontsize=11,
                 color=COLOR_TEXT,
                 fontweight="bold",
@@ -274,11 +279,11 @@ class TrendChartGenerator:
 
             bp_display = bp_data.get("display_name", "Blood Pressure")
             ax.set_ylabel(
-                f"{bp_display} (mmHg)", fontsize=9, color=COLOR_TEXT, **self._text_kwargs()
+                visual(f"{bp_display} (mmHg)"), fontsize=9, color=COLOR_TEXT, **self._text_kwargs()
             )
             bp_title = bp_data.get("chart_title", f"{bp_display} Trend")
             ax.set_title(
-                bp_title,
+                visual(bp_title),
                 fontsize=11,
                 color=COLOR_TEXT,
                 fontweight="bold",
@@ -384,10 +389,10 @@ class TrendChartGenerator:
             _add_trend_line(ax, dates, values)
 
             ylabel = _axis_label(display_name, unit)
-            ax.set_ylabel(ylabel, fontsize=9, color=COLOR_TEXT, **self._text_kwargs())
+            ax.set_ylabel(visual(ylabel), fontsize=9, color=COLOR_TEXT, **self._text_kwargs())
             lab_title = lab_data.get("chart_title", f"{display_name} Trend")
             ax.set_title(
-                lab_title,
+                visual(lab_title),
                 fontsize=11,
                 color=COLOR_TEXT,
                 fontweight="bold",

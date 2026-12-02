@@ -51,7 +51,7 @@
 
 .notes-view ul,
 .notes-view ol {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
 }
 
 .notes-view li > ul,
@@ -61,7 +61,7 @@
 
 .notes-view li:has(> input[type='checkbox']) {
   list-style: none;
-  margin-left: -1.25em;
+  margin-inline-start: -1.25em;
 }
 
 .notes-view input[type='checkbox'] {
@@ -70,8 +70,8 @@
 }
 
 .notes-view blockquote {
-  padding-left: 0.75em;
-  border-left: 3px solid var(--mantine-color-default-border);
+  padding-inline-start: 0.75em;
+  border-inline-start: 3px solid var(--mantine-color-default-border);
   color: var(--mantine-color-dimmed);
   font-style: italic;
 }

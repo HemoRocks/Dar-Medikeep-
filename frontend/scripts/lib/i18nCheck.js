@@ -26,6 +26,7 @@ const PLURAL_CATEGORIES = {
   ru: ['one', 'few', 'many', 'other'],
   th: ['other'],
   zh: ['other'],
+  ar: ['zero', 'one', 'two', 'few', 'many', 'other'],
 };
 
 // Only `one` and `other` are required. `few`/`many` are accepted but not
@@ -86,7 +87,8 @@ function hasMalformedPlaceholder(value) {
 }
 
 // English grammar slots that other languages cannot always fill.
-const DROPPABLE_PLACEHOLDERS = new Set(['{{verb}}']);
+// {{files}} carries an English 'file'/'files' word (TrashManagement pluralFiles).
+const DROPPABLE_PLACEHOLDERS = new Set(['{{verb}}', '{{files}}']);
 // Singular forms may say "one file" instead of "{{count}} file".
 const SINGULAR_SUFFIXES = ['zero', 'one', 'two'];
 

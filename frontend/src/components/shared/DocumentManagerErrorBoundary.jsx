@@ -71,7 +71,7 @@ class DocumentManagerErrorBoundary extends React.Component {
               size="xs"
               c="dimmed"
               component="ul"
-              style={{ margin: 0, paddingLeft: '1rem' }}
+              style={{ margin: 0, paddingInlineStart: '1rem' }}
             >
               <li>{i18n.t('documents:errorBoundary.networkIssues')}</li>
               <li>{i18n.t('documents:errorBoundary.invalidData')}</li>

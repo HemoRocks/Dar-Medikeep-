@@ -2,7 +2,7 @@
 
 /* Primary contact highlighting using Mantine colors */
 .primary-contact {
-  border-left: 4px solid var(--mantine-color-orange-6) !important;
+  border-inline-start: 4px solid var(--mantine-color-orange-6) !important;
   background-color: var(--mantine-color-orange-0);
 }
 
@@ -14,7 +14,7 @@
   font-weight: 600;
   padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
   border-radius: var(--mantine-radius-xl);
-  margin-left: var(--mantine-spacing-xs);
+  margin-inline-start: var(--mantine-spacing-xs);
   display: inline-block;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -22,7 +22,7 @@
 
 /* Contact icon spacing using Mantine spacing */
 .contact-icon {
-  margin-right: var(--mantine-spacing-xs);
+  margin-inline-end: var(--mantine-spacing-xs);
   font-size: 1.1em;
 }
 
@@ -114,5 +114,5 @@
 }
 
 .emergency-contacts-table .primary-contact-row td {
-  border-left: 4px solid var(--mantine-color-orange-6);
+  border-inline-start: 4px solid var(--mantine-color-orange-6);
 }
