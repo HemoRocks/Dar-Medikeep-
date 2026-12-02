@@ -87,7 +87,8 @@ function hasMalformedPlaceholder(value) {
 }
 
 // English grammar slots that other languages cannot always fill.
-const DROPPABLE_PLACEHOLDERS = new Set(['{{verb}}']);
+// {{files}} carries an English 'file'/'files' word (TrashManagement pluralFiles).
+const DROPPABLE_PLACEHOLDERS = new Set(['{{verb}}', '{{files}}']);
 // Singular forms may say "one file" instead of "{{count}} file".
 const SINGULAR_SUFFIXES = ['zero', 'one', 'two'];
 
