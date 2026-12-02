@@ -51,6 +51,7 @@ export const medicationFormFields = [
     options: Object.keys(MEDICATION_TYPES).map(key => ({
       value: MEDICATION_TYPES[key],
       label: MEDICATION_TYPE_LABELS[MEDICATION_TYPES[key]],
+      labelKey: `common:medications.types.${MEDICATION_TYPES[key]}`,
     })),
   },
   {

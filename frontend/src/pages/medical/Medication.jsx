@@ -688,7 +688,11 @@ const Medication = () => {
           formError={formError}
           isOpen={showAddForm}
           onClose={handleCloseForm}
-          title={editingMedication ? 'Edit Medication' : 'Add New Medication'}
+          title={
+            editingMedication
+              ? t('medical:medications.form.updateMedication')
+              : t('medications.addNew')
+          }
           formData={formData}
           onInputChange={handleInputChange}
           onSubmit={handleSubmit}

@@ -6,7 +6,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Drawer,
   Stack,
   Group,
   Text,
@@ -23,6 +22,7 @@ import {
   Tooltip,
   Select,
 } from '@mantine/core';
+import { LogicalDrawer } from '../../shared/LogicalDrawer';
 import {
   IconTrendingUp,
   IconTrendingDown,
@@ -548,7 +548,7 @@ const TestComponentTrendsPanel: React.FC<TestComponentTrendsPanelProps> = ({
 
   return (
     <>
-    <Drawer
+    <LogicalDrawer
       opened={opened}
       onClose={onClose}
       position="right"
@@ -872,7 +872,7 @@ const TestComponentTrendsPanel: React.FC<TestComponentTrendsPanelProps> = ({
           </Stack>
         )}
       </Stack>
-    </Drawer>
+    </LogicalDrawer>
 
     <TestComponentEditModal
       component={editingComponent}

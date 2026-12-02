@@ -6,7 +6,6 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
-  Drawer,
   Stack,
   Group,
   Text,
@@ -23,6 +22,7 @@ import {
   Tooltip,
   Select,
 } from '@mantine/core';
+import { LogicalDrawer } from '../../shared/LogicalDrawer';
 import {
   IconChartLine,
   IconTable,
@@ -612,7 +612,7 @@ const VitalTrendsPanel: React.FC<VitalTrendsPanelProps> = ({
   const vitalConfig = vitalType ? VITAL_TYPE_CONFIGS[vitalType] : null;
 
   return (
-    <Drawer
+    <LogicalDrawer
       opened={opened}
       onClose={onClose}
       position="right"
@@ -956,7 +956,7 @@ const VitalTrendsPanel: React.FC<VitalTrendsPanelProps> = ({
           </Stack>
         )}
       </Stack>
-    </Drawer>
+    </LogicalDrawer>
   );
 };
 
