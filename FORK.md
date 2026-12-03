@@ -132,3 +132,26 @@ SECRET_KEY=a-long-random-string
 ```
 
 Pin a specific build with `MEDIKEEP_TAG=sha-abc1234` in `.env` to roll back.
+
+## UAE defaults
+
+- New users start with metric units (kg, cm, °C) and DD/MM/YYYY dates
+  (`app/family/regional_defaults.py`; override with `FAMILY_UNIT_SYSTEM` and
+  `FAMILY_DATE_FORMAT`). The migration `..._family_uae_units_and_dates.py`
+  moved existing users over once. Settings still let anyone change it.
+- Money shows in AED (`VITE_CURRENCY` in `frontend/.env.production`).
+- Lab result units are kept exactly as typed from the lab's report.
+
+## Locked clinic PDFs
+
+`app/family/pdf_unlock.py` runs on every file upload. A locked PDF is opened
+with the patient's birth date as DDMMYYYY; if that fails the app asks for the
+password (`frontend/src/family/pdfPassword.js`) and sends the file again. The
+unlocked copy is stored; the password is never stored or logged.
+
+## Phone home screen
+
+`frontend/src/family/InstallPrompt.jsx` offers to save Dar to the home screen
+on the dashboard (phones only, hidden for 30 days after "Not now"). A real
+install button needs HTTPS; over plain http it explains the browser menu steps.
+

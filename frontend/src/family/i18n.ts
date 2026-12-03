@@ -26,6 +26,14 @@ const en = {
     androidBefore: 'Tap the browser menu',
     androidAfter: 'then "Add to Home screen".',
   },
+  pdfPassword: {
+    title: 'This PDF is locked',
+    body: '{{name}} needs a password. Clinics usually use the birth date, but this one is different.',
+    label: 'Password',
+    wrong: 'That password did not open it. Try again.',
+    open: 'Open and save',
+    cancel: 'Cancel',
+  },
   calendar: {
     title: 'Calendar',
     everyone: 'Everyone',
@@ -64,6 +72,14 @@ const ar: typeof en = {
     iosAfter: 'في الأسفل، ثم "إضافة إلى الشاشة الرئيسية".',
     androidBefore: 'اضغط على قائمة المتصفح',
     androidAfter: 'ثم "إضافة إلى الشاشة الرئيسية".',
+  },
+  pdfPassword: {
+    title: 'هذا الملف مقفل',
+    body: 'يحتاج {{name}} إلى كلمة مرور. تستخدم العيادات عادةً تاريخ الميلاد، لكن هذا الملف مختلف.',
+    label: 'كلمة المرور',
+    wrong: 'كلمة المرور هذه لم تفتح الملف. حاول مرة أخرى.',
+    open: 'فتح وحفظ',
+    cancel: 'إلغاء',
   },
   calendar: {
     title: 'التقويم',

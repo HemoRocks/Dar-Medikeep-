@@ -275,6 +275,7 @@ async def upload_entity_file(
     description: Optional[str] = Form(None),
     category: Optional[str] = Form(None),
     storage_backend: Optional[str] = Form(None),
+    pdf_password: Optional[str] = Form(None),  # FAMILY: locked clinic PDFs
     current_user_id: int = Depends(deps.get_current_user_id),
     current_user: User = Depends(deps.get_current_user),
 ) -> EntityFileResponse:
@@ -330,6 +331,18 @@ async def upload_entity_file(
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST, detail="No file provided"
             )
+
+        # FAMILY: open PDFs locked with the patient's birth date (or a typed
+        # password) and store the unlocked copy
+        from app.family.pdf_unlock import unlock_uploaded_pdf
+        from app.models.patient import Patient
+
+        owner = db.query(Patient).filter(Patient.id == entity_patient_id).first()
+        file = await unlock_uploaded_pdf(
+            file,
+            birth_date=owner.birth_date if owner else None,
+            typed_password=pdf_password,
+        )
 
         # Upload the file using the service
         result = await file_service.upload_file(

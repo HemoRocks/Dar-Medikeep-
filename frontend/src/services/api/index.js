@@ -4,6 +4,7 @@ import { extractErrorMessage } from '../../utils/errorUtils';
 import { getApiUrl, isDevelopment } from '../../config/env';
 import { handleUnauthorized } from '../../utils/loginRedirect';
 import { parseContentDispositionFilename } from '../../utils/contentDisposition';
+import { askPdfPasswordFor } from '../../family/pdfPassword'; // FAMILY
 
 // Map entity types to their API endpoint paths
 const ENTITY_TO_API_PATH = {
@@ -503,12 +504,14 @@ class ApiService {
     description = '',
     category = '',
     storageBackend = undefined,
-    signal
+    signal,
+    pdfPassword = undefined // FAMILY: locked clinic PDFs
   ) {
     const endpoint = this.getFileEndpoint(entityType, entityId);
 
     const formData = new FormData();
     formData.append('file', file);
+    if (pdfPassword) formData.append('pdf_password', pdfPassword); // FAMILY
     if (description && description.trim()) {
       formData.append('description', description.trim());
     }
@@ -547,7 +550,22 @@ class ApiService {
 
         return response;
       })
-      .catch(error => {
+      .catch(async error => {
+        // FAMILY: the PDF is locked and the birth date did not open it, so
+        // ask for the password and send it again
+        const password = await askPdfPasswordFor(error, file?.name);
+        if (password) {
+          return this.uploadEntityFile(
+            entityType,
+            entityId,
+            file,
+            description,
+            category,
+            storageBackend,
+            signal,
+            password
+          );
+        }
         logger.error(
           'api_upload_entity_file_error',
           'Failed to upload entity file',

@@ -830,9 +830,9 @@ img[src$='medikeep.svg'] {
   white-space: nowrap;
   line-height: 1;
   min-height: 48px;
-  padding: 0 20px;
+  padding: 0 20px !important;
   border-radius: 999px;
-  font: 600 16px var(--dar-font-ui);
+  font: 600 16px var(--dar-font-ui) !important;
   cursor: pointer;
 }
 
@@ -859,4 +859,102 @@ img[src$='medikeep.svg'] {
   background: transparent;
   color: var(--dar-ink-2);
   cursor: pointer;
+}
+
+/* ---------- Locked PDF password dialog (pdfPassword.js) ---------- */
+.dar-pdf-password {
+  margin: auto;
+  width: min(440px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--dar-line);
+  border-radius: 24px;
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  box-shadow: var(--dar-shadow-float);
+  font-family: var(--dar-font-ui);
+}
+
+.dar-pdf-password::backdrop {
+  background: rgba(18, 21, 24, 0.4);
+}
+
+.dar-pdf-password h2 {
+  margin: 0 0 8px;
+  font-size: 28px !important;
+  line-height: 1.2;
+  color: var(--dar-ink);
+}
+
+.dar-pdf-password p {
+  margin: 0 0 16px;
+  color: var(--dar-ink-2);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.dar-pdf-password label {
+  display: block;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.dar-pdf-password input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  min-height: var(--dar-tap);
+  padding: 0 16px;
+  border: 1.5px solid var(--dar-border-input);
+  border-radius: var(--dar-radius-input);
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  font-size: 18px;
+}
+
+.dar-pdf-password input:focus {
+  outline: none;
+  border-color: var(--dar-accent);
+  box-shadow: 0 0 0 3px rgba(var(--dar-accent-rgb), 0.16);
+}
+
+.dar-pdf-password .dar-pdf-password-error {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--dar-alert-bg);
+  color: var(--dar-alert-fg);
+  font-weight: 600;
+}
+
+.dar-pdf-password-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dar-pdf-password-actions button {
+  width: auto;
+  height: auto;
+  line-height: 1;
+  min-height: 48px;
+  padding: 0 22px !important;
+  border-radius: 999px;
+  font: 600 16px var(--dar-font-ui) !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dar-pdf-password-open {
+  border: none;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent);
+}
+
+.dar-pdf-password-cancel {
+  border: none;
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
 }
