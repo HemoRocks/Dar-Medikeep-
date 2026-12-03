@@ -19,7 +19,7 @@ export function register(config) {
       return;
     }
 
-    window.addEventListener('load', () => {
+    const start = () => {
       const swUrl = `/service-worker.js`;
 
       if (isLocalhost) {
@@ -31,7 +31,16 @@ export function register(config) {
         // Is not localhost. Just register service worker
         registerValidSW(swUrl, config);
       }
-    });
+    };
+
+    // FAMILY: this module is imported lazily after the app renders, by which
+    // time the page's load event has usually fired already, so the worker
+    // was never registered (and phones would not offer to install the app).
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start);
+    }
   }
 }
 
