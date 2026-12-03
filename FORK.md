@@ -61,6 +61,14 @@ changes. It is merged into `family` too, so we can use it before upstream does.
   opens upstream's navigation drawer.
 - The page footer (copyright, GitHub and Sponsor links) is not shown:
   `App.jsx` no longer renders upstream's `Footer`.
+- Phone layout (`dar.css`, "Phones: fit the screen"): 17px text in every
+  field (iPhones zoom in on anything smaller), 52px fields, forms as
+  full-width sheets, long page titles shrink, wide tables scroll in place,
+  settings rows stack, list filters stack (`MantineFilters.jsx` got a
+  `dar-filters` class). `components/admin/AdminLayout.css` had bare
+  `button`, `table`, `h1` and `*` rules that leaked into the whole app after
+  the admin pages loaded (tiny buttons on phones); they are scoped to
+  `.admin-layout`, marked FAMILY. Worth offering upstream.
 - Upstream files touched, each with a `FAMILY` marker: `App.jsx` (theme import),
   `index.jsx` (brand + CSS import), `App.jsx` (bottom tab bar), `Login.jsx`, `ForceChangePassword.tsx`,
   `Dashboard.jsx`, `Footer.tsx` (app name), plus `index.html` and

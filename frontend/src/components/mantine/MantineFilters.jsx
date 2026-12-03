@@ -160,7 +160,7 @@ const MantineFilters = ({
       shadow="sm"
       p={{ base: 'sm', sm: 'md' }}
       mb="lg"
-      className="no-print"
+      className="no-print dar-filters" // FAMILY: dar-filters (phone layout in family/dar.css)
       style={{ width: '100%', boxSizing: 'border-box' }}
     >
       <Stack gap="md">

@@ -290,6 +290,12 @@
     "releaseNotes": {
       "noChanges": "لا توجد تغييرات مدرجة لهذا الإصدار",
       "whatsNewSubtitle": "إليك ما تغيّر منذ آخر تحديث"
+    },
+    "tabs": {
+      "general": "عام",
+      "documents": "المستندات",
+      "notifications": "الإشعارات",
+      "about": "حول التطبيق"
     }
   },
   "sponsor": {

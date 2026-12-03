@@ -969,3 +969,235 @@ img[src$='medikeep.svg'] {
   color: var(--dar-accent);
   box-shadow: inset 0 0 0 1.5px var(--dar-accent);
 }
+
+/* ---------- Phones: fit the screen, comfortable fields ---------- */
+@media (max-width: 768px) {
+  /* Long page titles shrink instead of pushing the menu button off screen
+     (that made whole pages wider than the phone). */
+  .page-header .header-center {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden;
+  }
+
+  .page-header .page-title {
+    font-size: 1.6rem !important;
+    min-width: 0 !important;
+  }
+
+  .page-header .header-right {
+    flex: 0 0 auto !important;
+  }
+
+  /* Nothing may make the page scroll sideways. */
+  #root {
+    overflow-x: clip;
+  }
+
+  /* Wide tables scroll inside their own box. */
+  .mantine-Table-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Every text field: 17px text (16px or less makes iPhones zoom in and
+     stay zoomed) and a 52px tap height. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+  textarea,
+  select,
+  .mantine-Input-input,
+  .mantine-InputBase-input,
+  .mantine-Textarea-input,
+  .mantine-MultiSelect-input,
+  .mantine-TagsInput-input,
+  .mantine-PillsInput-input,
+  .mantine-DatePickerInput-input,
+  .mantine-DateTimePicker-input,
+  .mantine-TimeInput-input {
+    font-size: 17px !important;
+  }
+
+  .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input):not(.mantine-MultiSelect-input):not(.mantine-TagsInput-input) {
+    --input-height: 52px;
+    min-height: 52px;
+  }
+
+  .mantine-Textarea-input {
+    min-height: 96px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .mantine-PillsInput-input,
+  .mantine-MultiSelect-input,
+  .mantine-TagsInput-input {
+    min-height: 52px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .mantine-InputWrapper-label {
+    font-size: 16px;
+  }
+
+  .mantine-InputWrapper-description {
+    font-size: 14px;
+  }
+
+  .mantine-InputWrapper-error {
+    font-size: 14px;
+  }
+
+  /* Dropdown choices big enough to tap. */
+  .mantine-Combobox-option,
+  .mantine-Select-option,
+  .mantine-MultiSelect-option,
+  .mantine-Autocomplete-option {
+    font-size: 17px !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Forms open as a sheet the full width of the phone, above the tab bar. */
+  .mantine-Modal-inner {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .mantine-Modal-content {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 16px) !important;
+    margin: 0 !important;
+  }
+
+  .mantine-Modal-body {
+    padding-inline: 16px !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mantine-Modal-header {
+    padding-inline: 16px !important;
+  }
+
+  .mantine-Modal-title {
+    font-size: 1.35rem !important;
+  }
+
+  /* Tabs inside forms: one row that scrolls, readable labels. */
+  .mantine-Modal-content .mantine-Tabs-list {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mantine-Modal-content .mantine-Tabs-tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    font-size: 15px !important;
+    white-space: nowrap;
+  }
+
+  /* Save / Cancel: full width, side by side. */
+  .mantine-Modal-body .mantine-Group-root:last-child:has(> .mantine-Button-root[type='submit']) {
+    flex-wrap: nowrap;
+  }
+
+  .mantine-Modal-body .mantine-Group-root:last-child:has(> .mantine-Button-root[type='submit']) > .mantine-Button-root {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  /* The typing field inside tag and multi-choice boxes is part of the box. */
+  .mantine-PillsInput-input input,
+  .mantine-TagsInput-inputField,
+  .mantine-MultiSelect-inputField,
+  .mantine-PillsInputField-field {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Checkboxes, radios and switches with a usable target. */
+  .mantine-Checkbox-input,
+  .mantine-Radio-radio {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mantine-Checkbox-label,
+  .mantine-Radio-label,
+  .mantine-Switch-label {
+    font-size: 16px;
+  }
+
+  /* Settings rows stack: the text above, the control under it. */
+  .settings-option {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+
+  .settings-option-info {
+    margin-inline-end: 0 !important;
+  }
+
+  .settings-option-control {
+    flex-shrink: 1 !important;
+    min-width: 0;
+  }
+
+  .settings-radio-option {
+    padding: 10px 8px;
+    min-height: 44px;
+  }
+
+  .settings-radio-option input[type='radio'] {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+  }
+
+  .settings-radio-label {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Phones: list filters (MantineFilters.jsx, .dar-filters) ---------- */
+@media (max-width: 768px) {
+  /* Search gets its own full-width row under "Filters & Search". */
+  .dar-filters > .mantine-Stack-root > div:first-child > div:last-child {
+    flex: 1 1 100% !important;
+  }
+
+  .dar-filters > .mantine-Stack-root > div:first-child > div:last-child > .mantine-TextInput-root {
+    flex: 1 1 auto;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Opened filters: one control per row. */
+  .dar-filters .mantine-Collapse-root .mantine-Group-root {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .dar-filters .mantine-Collapse-root .mantine-Group-root > * {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  .dar-filters .mantine-Collapse-root .mantine-Group-root .mantine-Group-root {
+    flex-direction: row;
+    align-items: center !important;
+  }
+}

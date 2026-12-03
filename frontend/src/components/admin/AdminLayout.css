@@ -77,6 +77,9 @@
 }
 
 /* Portrait monitor support - narrow width but desktop functionality needed */
+/* FAMILY: bare selectors below are scoped to .admin-layout; unscoped they
+   leaked into the whole app once the admin pages had loaded (tiny buttons
+   and headings on phones). */
 @media (max-width: 1200px) and (min-height: 1200px) {
   /* Portrait monitor detected - prioritize vertical space, minimize horizontal waste */
   .admin-content {
@@ -96,16 +99,16 @@
   }
 
   /* Smaller buttons but keep functionality */
-  button,
-  .btn,
-  .action-btn {
+  .admin-layout button,
+  .admin-layout .btn,
+  .admin-layout .action-btn {
     padding: 6px 10px !important;
     font-size: 0.85rem !important;
     min-width: 80px !important;
   }
 
   /* Table optimization for portrait */
-  table {
+  .admin-layout table {
     font-size: 0.8rem !important;
   }
 
@@ -118,7 +121,7 @@
 /* Global narrow screen overflow protection - More aggressive for portrait monitors */
 @media (max-width: 1100px) {
   /* Force all admin containers to fit narrow screens */
-  * {
+  .admin-layout * {
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
@@ -137,24 +140,24 @@
   /* Removed forced single column - let the grid-specific rules handle sizing */
 
   /* Compact tables */
-  table {
+  .admin-layout table {
     width: 100% !important;
     table-layout: auto !important;
     font-size: 0.8rem !important;
   }
 
   /* Force text to wrap properly */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  span,
-  div,
-  td,
-  th {
+  .admin-layout h1,
+  .admin-layout h2,
+  .admin-layout h3,
+  .admin-layout h4,
+  .admin-layout h5,
+  .admin-layout h6,
+  .admin-layout p,
+  .admin-layout span,
+  .admin-layout div,
+  .admin-layout td,
+  .admin-layout th {
     word-wrap: break-word !important;
     overflow-wrap: break-word !important;
     hyphens: auto !important;
@@ -202,20 +205,20 @@
   }
 
   /* Force smaller fonts */
-  h1 {
+  .admin-layout h1 {
     font-size: 1.3rem !important;
   }
-  h2 {
+  .admin-layout h2 {
     font-size: 1.1rem !important;
   }
-  h3 {
+  .admin-layout h3 {
     font-size: 1rem !important;
   }
 
   /* Very compact buttons */
-  button,
-  .btn,
-  .action-btn {
+  .admin-layout button,
+  .admin-layout .btn,
+  .admin-layout .action-btn {
     min-width: 65px !important;
     padding: 5px 7px !important;
     font-size: 0.75rem !important;
@@ -230,9 +233,9 @@
   }
 
   /* Minimal button sizes */
-  button,
-  .btn,
-  .action-btn {
+  .admin-layout button,
+  .admin-layout .btn,
+  .admin-layout .action-btn {
     min-width: 60px !important;
     padding: 4px 6px !important;
     font-size: 0.7rem !important;
@@ -255,13 +258,13 @@
   }
 
   /* Ultra small fonts */
-  h1 {
+  .admin-layout h1 {
     font-size: 1.1rem !important;
   }
-  h2 {
+  .admin-layout h2 {
     font-size: 1rem !important;
   }
-  h3 {
+  .admin-layout h3 {
     font-size: 0.9rem !important;
   }
 }
