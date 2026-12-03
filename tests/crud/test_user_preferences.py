@@ -31,7 +31,7 @@ class TestUserPreferencesCRUD:
 
         assert prefs is not None
         assert prefs.user_id == test_user.id
-        assert prefs.unit_system == "imperial"  # Default
+        assert prefs.unit_system == "metric"  # FAMILY: UAE default (upstream: imperial)
 
     def test_get_or_create_returns_existing(self, db_session: Session, test_user):
         """Test get_or_create returns existing preferences."""
@@ -131,7 +131,7 @@ class TestUserPreferencesCRUD:
         prefs1 = user_prefs_crud.get_by_user_id(db_session, user_id=user1.id)
         prefs2 = user_prefs_crud.get_by_user_id(db_session, user_id=user2.id)
 
-        assert prefs1.unit_system == "imperial"
+        assert prefs1.unit_system == "metric"  # FAMILY: new rows start metric
         assert prefs2.unit_system == "metric"
         assert prefs1.user_id != prefs2.user_id
 

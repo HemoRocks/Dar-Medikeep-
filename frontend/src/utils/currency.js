@@ -13,7 +13,8 @@
  * instead of always looking like US-formatted USD.
  */
 
-const DEFAULT_CURRENCY_CODE = 'USD';
+// FAMILY: currency comes from VITE_CURRENCY (AED for the UAE build)
+const DEFAULT_CURRENCY_CODE = import.meta.env.VITE_CURRENCY || 'USD';
 const DEFAULT_LOCALE = 'en';
 
 /**
@@ -35,6 +36,7 @@ export const formatCurrencyDisplay = (
       style: 'currency',
       currency: currencyCode,
       minimumFractionDigits: 0,
+      numberingSystem: 'latn', // FAMILY: Western digits in Arabic too
     }).format(value);
   } catch {
     // Unknown/invalid locale or currency code - fall back to the plain
@@ -67,6 +69,7 @@ export const getCurrencyInputDecoration = (
       style: 'currency',
       currency: currencyCode,
       minimumFractionDigits: 0,
+      numberingSystem: 'latn', // FAMILY: Western digits in Arabic too
     }).formatToParts(0);
 
     const currencyIndex = parts.findIndex(part => part.type === 'currency');

@@ -14,6 +14,7 @@ from app.core.logging.middleware import RequestLoggingMiddleware
 from app.core.logging.request_id_middleware import RequestIDMiddleware
 from app.core.logging.uvicorn_logging import configure_uvicorn_logging
 from app.core.startup import startup_event
+from app.family import regional_defaults as _family_defaults  # noqa: F401  FAMILY: UAE units and dates
 
 # Initialize logging configuration
 logging_config = LoggingConfig()
