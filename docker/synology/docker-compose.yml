@@ -32,6 +32,9 @@ services:
 
   app:
     image: ghcr.io/hemorocks/medikeep-family:latest
+    # Download the newest build every time the project is built or started;
+    # without this, Container Manager keeps using the copy it already has.
+    pull_policy: always
     container_name: familyhealth-app
     ports:
       - "8005:8000" # open http://<NAS address>:8005

@@ -103,8 +103,19 @@ OpenVPN, and forward only the VPN port on the router.
 ## Updating
 
 When a new version is built, open **Container Manager > Project >
-familyhealth**. Choose **Action > Stop**, then **Action > Build** (this pulls
-the latest image), and start the project again. Data stays in the folders.
+familyhealth** and choose **Action > Stop**, then **Action > Build**. The
+compose file has `pull_policy: always`, so Build downloads the newest image
+first. Data stays in the folders.
+
+If the app still looks the same afterwards (or your project was created
+before `pull_policy: always` was added), force a fresh download:
+
+1. **Project > familyhealth > Action > Stop.**
+2. **Image**, select `ghcr.io/hemorocks/medikeep-family`, click **Delete**.
+   Only the downloaded program is removed; your records are in the folders.
+3. **Project > familyhealth > Action > Build.** With the image gone it has to
+   download the new one.
+4. Reload the page in the browser.
 
 To go back to an earlier build, change `:latest` in the compose file to a
 `:sha-xxxxxxx` tag from
