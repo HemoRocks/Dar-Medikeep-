@@ -59,6 +59,8 @@ changes. It is merged into `family` too, so we can use it before upstream does.
   image files are untouched.
 - Phones get a bottom tab bar (`frontend/src/family/BottomTabBar.jsx`); "More"
   opens upstream's navigation drawer.
+- The page footer (copyright, GitHub and Sponsor links) is not shown:
+  `App.jsx` no longer renders upstream's `Footer`.
 - Upstream files touched, each with a `FAMILY` marker: `App.jsx` (theme import),
   `index.jsx` (brand + CSS import), `App.jsx` (bottom tab bar), `Login.jsx`, `ForceChangePassword.tsx`,
   `Dashboard.jsx`, `Footer.tsx` (app name), plus `index.html` and

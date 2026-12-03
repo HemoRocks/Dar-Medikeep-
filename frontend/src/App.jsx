@@ -114,7 +114,7 @@ import ResponsiveNavigationTest from './pages/test/ResponsiveNavigationTest';
 
 // Components
 import { ErrorBoundary } from './components';
-import Footer from './components/shared/Footer';
+// FAMILY: no footer (copyright, GitHub and Sponsor links), see FORK.md
 
 import logger from './services/logger';
 import { timezoneService } from './services/timezoneService';
@@ -766,8 +766,7 @@ function App() {
                         </Routes>
                       </div>
 
-                      {/* Footer */}
-                      <Footer />
+                      {/* FAMILY: footer removed */}
                     </div>
 
                     {/* Toast Notifications */}
