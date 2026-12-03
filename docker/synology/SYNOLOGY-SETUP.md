@@ -97,6 +97,30 @@ Use a VPN so the app is never exposed to the internet.
 3. From anywhere, open `http://<NAS Tailscale name or 100.x address>:8005`.
    The NAS's Tailscale address is shown in the Tailscale app.
 
+### Secure address (https) so phones can install the app
+
+Phones only offer **Install app** on an https address. Tailscale gives the NAS
+one for free, with a real certificate:
+
+1. On https://login.tailscale.com/admin/dns turn on **MagicDNS**, then under
+   **HTTPS Certificates** click **Enable HTTPS**.
+2. Turn on SSH on the NAS (**Control Panel > Terminal & SNMP**) and connect
+   from the PC: `ssh <your-user>@192.168.1.168`.
+3. Run:
+
+   ```
+   sudo /var/packages/Tailscale/target/bin/tailscale serve --bg 8005
+   ```
+
+   It prints the new address, like `https://<nas-name>.<tailnet>.ts.net`.
+   This setting survives restarts. You can turn SSH off again.
+4. On each phone, install the Tailscale app, sign in with the same account
+   and keep it connected. Open the https address in Chrome (Android) or
+   Safari (iPhone); the app now offers to install.
+
+The old `http://192.168.1.168:8005` address keeps working at home. To undo:
+`sudo /var/packages/Tailscale/target/bin/tailscale serve --https=443 off`.
+
 **Or Synology VPN Server:** install **VPN Server**, enable WireGuard or
 OpenVPN, and forward only the VPN port on the router.
 
