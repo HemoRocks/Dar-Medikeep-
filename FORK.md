@@ -150,7 +150,10 @@ Pin a specific build with `MEDIKEEP_TAG=sha-abc1234` in `.env` to roll back.
 `app/family/pdf_unlock.py` runs on every file upload. A locked PDF is opened
 with the patient's birth date as DDMMYYYY; if that fails the app asks for the
 password (`frontend/src/family/pdfPassword.js`) and sends the file again. The
-unlocked copy is stored; the password is never stored or logged.
+unlocked copy is stored; the password is never stored or logged. The lab
+report reader (Quick PDF Import, `/lab-results/{id}/ocr-parse`) does the same
+before reading the text. The image also has Arabic OCR (`OCR_LANGUAGES=eng+ara`
+in `docker/Dockerfile`) for bilingual scanned reports.
 
 ## Phone home screen
 

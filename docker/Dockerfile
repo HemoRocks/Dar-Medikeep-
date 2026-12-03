@@ -47,7 +47,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONHASHSEED=random \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    LOG_ROTATION_METHOD=logrotate
+    LOG_ROTATION_METHOD=logrotate \
+    OCR_LANGUAGES=eng+ara
+# FAMILY: Arabic OCR (tesseract-ocr-ara) for bilingual UAE lab reports
 
 # Install system dependencies in a single layer
 # PGDG repo: Debian's own postgresql-client is 15, which cannot dump newer servers
@@ -62,6 +64,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr-eng \
     tesseract-ocr-deu \
     tesseract-ocr-ell \
+    tesseract-ocr-ara \
     fonts-noto-cjk \
     fonts-noto-core \
     fonts-dejavu-core \

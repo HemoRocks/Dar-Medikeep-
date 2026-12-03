@@ -63,6 +63,7 @@ import { MAX_REF_RANGE_TEXT_LENGTH } from '../../../utils/labTestComponentUtils'
 import { useDateFormat } from '../../../hooks/useDateFormat';
 import { parseDateInput, formatDateInputChange } from '../../../utils/dateUtils';
 import SameAsOrderedLink from './SameAsOrderedLink';
+import { askPdfPasswordFor } from '../../../family/pdfPassword'; // FAMILY
 
 // Matches EXTRACTION_FAILED_CODE in app/services/pdf_text_extraction_service.py
 const PDF_EXTRACTION_FAILED_CODE = 'pdf_extraction_failed';
@@ -1141,19 +1142,27 @@ const TestComponentBulkEntry: React.FC<TestComponentBulkEntryProps> = ({
 
       try {
         // Upload to OCR endpoint
-        const formData = new FormData();
-        formData.append('file', file);
+        // FAMILY: locked clinic PDFs - the server tries the birth date; if
+        // that fails, ask for the password and send the file again
+        const postPdf = (pdfPassword?: string): Promise<any> => {
+          const formData = new FormData();
+          formData.append('file', file);
+          if (pdfPassword) formData.append('pdf_password', pdfPassword);
+          return apiService
+            .post(`/lab-results/${labResultId}/ocr-parse`, formData, {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            })
+            .catch(async (err: any) => {
+              const typed = await askPdfPasswordFor(err, file.name);
+              if (typed) return postPdf(typed);
+              throw err;
+            });
+        };
 
         setProcessingMessage(t('labresults:bulkEntry.extractingText'));
         setProcessingProgress(30);
 
-        const response = await apiService.post(
-          `/lab-results/${labResultId}/ocr-parse`,
-          formData,
-          {
-            headers: { 'Content-Type': 'multipart/form-data' },
-          }
-        );
+        const response = await postPdf();
 
         setProcessingProgress(80);
         setProcessingMessage(t('labresults:bulkEntry.textExtracted'));
@@ -1195,8 +1204,9 @@ const TestComponentBulkEntry: React.FC<TestComponentBulkEntryProps> = ({
       } catch (error: any) {
         // Upload validation 400s carry a specific reason; extraction failures do not
         const isValidationError =
-          error.status === 400 &&
-          error.errorCode !== PDF_EXTRACTION_FAILED_CODE &&
+          ((error.status === 400 &&
+            error.errorCode !== PDF_EXTRACTION_FAILED_CODE) ||
+            String(error.errorCode || '').startsWith('PDF_PASSWORD')) && // FAMILY
           !!error.message;
         const failureMessage = isValidationError
           ? error.message

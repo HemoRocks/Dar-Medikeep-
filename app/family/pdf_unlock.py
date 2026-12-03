@@ -76,6 +76,37 @@ def unlock_pdf_bytes(data: bytes, passwords: Iterable[str]) -> Optional[bytes]:
     return None
 
 
+def _password_error(typed_password: Optional[str]) -> MedicalRecordsAPIException:
+    logger.info(
+        "Locked PDF needs a password",
+        extra={"family_pdf_password_typed": bool(typed_password)},
+    )
+    return MedicalRecordsAPIException(
+        error_code=PASSWORD_WRONG if typed_password else PASSWORD_REQUIRED,
+        http_status_code=422,
+        message=(
+            "That password did not open the PDF."
+            if typed_password
+            else "This PDF is locked with a password."
+        ),
+    )
+
+
+def unlock_pdf_for_patient(
+    db, data: bytes, patient_id: int, typed_password: Optional[str] = None
+) -> bytes:
+    """Unlocked PDF bytes for a patient's file (used by the lab report reader)."""
+    from app.models.patient import Patient
+
+    patient = db.query(Patient).filter(Patient.id == patient_id).first()
+    passwords = [typed_password] if typed_password else []
+    passwords += birth_date_passwords(patient.birth_date if patient else None)
+    unlocked = unlock_pdf_bytes(data, passwords)
+    if unlocked is None:
+        raise _password_error(typed_password)
+    return unlocked
+
+
 async def unlock_uploaded_pdf(
     file: UploadFile,
     *,
@@ -93,19 +124,7 @@ async def unlock_uploaded_pdf(
     unlocked = unlock_pdf_bytes(data, passwords)
 
     if unlocked is None:
-        logger.info(
-            "Locked PDF upload needs a password",
-            extra={"family_pdf_password_typed": bool(typed_password)},
-        )
-        raise MedicalRecordsAPIException(
-            error_code=PASSWORD_WRONG if typed_password else PASSWORD_REQUIRED,
-            http_status_code=422,
-            message=(
-                "That password did not open the PDF."
-                if typed_password
-                else "This PDF is locked with a password."
-            ),
-        )
+        raise _password_error(typed_password)
 
     if unlocked is data:
         return file

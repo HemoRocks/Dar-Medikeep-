@@ -1919,6 +1919,7 @@ async def parse_lab_pdf_with_ocr(
     request: Request,
     lab_result_id: int,
     file: UploadFile = File(...),
+    pdf_password: Optional[str] = Form(None),  # FAMILY: locked clinic PDFs
     db: Session = Depends(get_db),
     current_user: User = Depends(deps.get_current_user),
 ) -> PDFExtractionResponse:
@@ -2004,6 +2005,14 @@ async def parse_lab_pdf_with_ocr(
                 message="Invalid PDF file format. File appears to be corrupted or not a valid PDF.",
                 request=request,
             )
+
+        # FAMILY: open PDFs locked with the patient's birth date, or with a
+        # password the person typed; otherwise ask for one (PDF_PASSWORD_*)
+        from app.family.pdf_unlock import unlock_pdf_for_patient
+
+        file_bytes = unlock_pdf_for_patient(
+            db, file_bytes, db_lab_result.patient_id, pdf_password
+        )
 
         # 4. Extract text using hybrid service
         # Hash filename to avoid logging PHI (filenames may contain patient names)
