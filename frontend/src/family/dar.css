@@ -772,3 +772,91 @@ img[src$='medikeep.svg'] {
     bottom: calc(var(--dar-tabbar-height) + 12px) !important;
   }
 }
+
+/* ---------- "Keep Dar on your home screen" (InstallPrompt.jsx) ---------- */
+.dar-install {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 195;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--dar-surface);
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-radius-card);
+  box-shadow: var(--dar-shadow-float);
+  color: var(--dar-ink);
+}
+
+.dar-install img {
+  flex: none;
+  border-radius: 12px;
+}
+
+.dar-install-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dar-install-title {
+  margin: 0;
+  font: 600 18px/1.35 var(--dar-font-ui);
+}
+
+.dar-install-how {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--dar-ink-2);
+}
+
+.dar-install-how svg {
+  vertical-align: -4px;
+  color: var(--dar-accent);
+}
+
+.dar-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dar-install-primary,
+.dar-install-later {
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  line-height: 1;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 600 16px var(--dar-font-ui);
+  cursor: pointer;
+}
+
+.dar-install-primary {
+  border: none;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent);
+}
+
+.dar-install-later {
+  border: none;
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+}
+
+.dar-install-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -6px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dar-ink-2);
+  cursor: pointer;
+}
