@@ -12,7 +12,7 @@ import './i18n';
 
 // FAMILY: family edition branding and theme
 import { installFamilyBrand } from './family/brand';
-import './family/liquid-glass.css';
+import './family/dar';
 installFamilyBrand();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

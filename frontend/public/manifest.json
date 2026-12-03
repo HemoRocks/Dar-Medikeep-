@@ -1,43 +1,59 @@
 {
-  "short_name": "Family Health",
-  "name": "Family Health",
+  "short_name": "Dar",
+  "name": "Dar",
   "description": "Our family's health records",
   "icons": [
     {
-      "src": "icon-256.png",
-      "sizes": "256x256",
+      "src": "dar/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "logo512.png",
+      "src": "dar/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "dar/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "dar/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "dar/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#0a6cff",
-  "background_color": "#eef3fb",
+  "theme_color": "#2B3A67",
+  "background_color": "#F4F1EC",
   "orientation": "portrait-primary",
-  "categories": ["medical", "health", "productivity"],
+  "categories": [
+    "medical",
+    "health",
+    "productivity"
+  ],
   "lang": "en-US",
   "prefer_related_applications": false,
   "screenshots": [
     {
-      "src": "icon-256.png",
-      "sizes": "256x256",
+      "src": "dar/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Family Health Dashboard"
+      "label": "Dar"
     }
   ]
 }

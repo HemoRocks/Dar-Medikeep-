@@ -11,6 +11,7 @@ import { buildLoginPath } from '../../utils/loginRedirect';
 import styles from '../../styles/pages/Login.module.css';
 import '../../components/auth/ChangePasswordModal.css';
 import { APP_NAME } from '../../family/brand'; // FAMILY
+import AppName from '../../family/AppName'; // FAMILY
 
 /**
  * Forced password change page.
@@ -130,7 +131,7 @@ const ForceChangePassword = () => {
             height={40}
             style={{ verticalAlign: 'middle', marginInlineEnd: '8px' }}
           />
-          {APP_NAME /* FAMILY: configurable app name */}
+          <AppName /> {/* FAMILY: configurable app name */}
         </h1>
         <h2>{t('settings:security.password.forceChange.title')}</h2>
         <p

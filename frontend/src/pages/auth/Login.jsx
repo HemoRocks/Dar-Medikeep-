@@ -14,7 +14,7 @@ import { IconUser, IconLock, IconEye, IconEyeOff } from '@tabler/icons-react';
 import TwoFactorChallenge from '../../components/auth/TwoFactorChallenge';
 import { LOW_BACKUP_CODES } from '../../constants/twoFactor';
 import styles from '../../styles/pages/Login.module.css';
-import { APP_NAME } from '../../family/brand'; // FAMILY
+import AppName from '../../family/AppName'; // FAMILY
 
 /**
  * Copy for each `reason` the redirect helper can attach.
@@ -406,7 +406,7 @@ const Login = () => {
               height={40}
               style={{ verticalAlign: 'middle', marginInlineEnd: '8px' }}
             />
-            {APP_NAME /* FAMILY: configurable app name */}
+            <AppName /> {/* FAMILY: configurable app name */}
           </h1>
         </div>
 

@@ -43,16 +43,24 @@ changes. It is merged into `family` too, so we can use it before upstream does.
 4. When an upstream file must change, keep the edit small and mark it with a
    `FAMILY:` comment so conflicts are easy to spot.
 
-## Family Health branding and theme
+## Dar branding and theme
 
 - The app name comes from `VITE_NAME` in `frontend/.env.production`. Translation
   strings that say "MediKeep" are rewritten at runtime by
   `frontend/src/family/brand.ts`, so no locale files are edited.
-- The One UI style "liquid glass" look lives in `frontend/src/family/theme.js`
-  (extends upstream's Mantine theme) and `frontend/src/family/liquid-glass.css`
-  (CSS layered on top of upstream styles).
+- The "Dar" look (spec v3: warm paper, indigo accent, serif display type,
+  light and dark) lives in `frontend/src/family/theme.js` (extends upstream's
+  Mantine theme) and `frontend/src/family/dar.css` (CSS layered on top of
+  upstream styles, `--dar-*` tokens, dark overrides on `[data-theme='dark']`).
+  Fonts are self-hosted through `@fontsource` packages, imported in
+  `frontend/src/family/dar.js`. Upstream's light/dark toggle is reused.
+- Logo files are in `frontend/public/dar/` (doorway mark, dark mark, app icon,
+  favicon, PNG sizes). Upstream's heart logo is swapped in CSS, so upstream's
+  image files are untouched.
+- Phones get a bottom tab bar (`frontend/src/family/BottomTabBar.jsx`); "More"
+  opens upstream's navigation drawer.
 - Upstream files touched, each with a `FAMILY` marker: `App.jsx` (theme import),
-  `index.jsx` (brand + CSS import), `Login.jsx`, `ForceChangePassword.tsx`,
+  `index.jsx` (brand + CSS import), `App.jsx` (bottom tab bar), `Login.jsx`, `ForceChangePassword.tsx`,
   `Dashboard.jsx`, `Footer.tsx` (app name), plus `index.html` and
   `public/manifest.json` (name and colours for the phone home screen).
 

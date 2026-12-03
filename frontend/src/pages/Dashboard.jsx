@@ -68,7 +68,7 @@ import {
   isActivityClickable,
   getActivityTooltip,
 } from '../utils/activityNavigation';
-import { APP_NAME } from '../family/brand'; // FAMILY
+import AppName from '../family/AppName'; // FAMILY
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -712,7 +712,7 @@ const Dashboard = () => {
   return (
     <Container size={1400} py="md" px={{ base: 12, sm: 16, md: 'md' }}>
       <PageHeader
-        title={APP_NAME} /* FAMILY */
+        title={<AppName />} /* FAMILY */
         icon={
           <img
             src="/medikeep-icon.svg"

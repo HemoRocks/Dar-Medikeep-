@@ -44,6 +44,7 @@ import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
 import FamilyCalendar from './family/calendar/FamilyCalendar'; // FAMILY
+import BottomTabBar from './family/BottomTabBar'; // FAMILY
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -439,6 +440,7 @@ function App() {
                   >
                     <NavigationTracker />
                     <WhatsNewTrigger />
+                    <BottomTabBar /> {/* FAMILY */}
                     {/* <ActivityTracker /> */}
                     <div className="App">
                       <div style={{ flex: 1 }}>

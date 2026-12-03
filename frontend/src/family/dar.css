@@ -1,0 +1,774 @@
+/*
+ * FAMILY: "Dar" skin (design spec v3).
+ *
+ * Layered on top of upstream styles (imported after them in index.jsx), so
+ * upstream CSS stays untouched. Colours come from the --dar-* tokens below;
+ * dark mode overrides them on [data-theme='dark'] (set by upstream's
+ * ThemeContext) and on Mantine's own color-scheme attribute.
+ */
+
+/* ---------- Tokens ---------- */
+:root {
+  --dar-bg: #f4f1ec;
+  --dar-surface: #fbfaf7;
+  --dar-ink: #1e2321;
+  --dar-ink-2: #5c625e;
+  --dar-line: #e2ddd4;
+  --dar-accent: #2b3a67;
+  --dar-accent-rgb: 43, 58, 103;
+  --dar-accent-soft: #e3e7f2;
+  --dar-on-accent: #ffffff;
+  --dar-border-input: #b9b3a7;
+  --dar-chip: #e7e2d8;
+  --dar-glass: rgba(255, 255, 255, 0.7);
+  --dar-warm: #c27c0e;
+
+  /* One tint per family member; text on them is always --dar-ink */
+  --dar-member-1: #ebdcbe;
+  --dar-member-2: #cfdbec;
+  --dar-member-3: #d3e3d6;
+  --dar-member-4: #e0d6ea;
+
+  --dar-ok-bg: #dce8dd;
+  --dar-ok-fg: #2f5a3a;
+  --dar-due-bg: #f5e3c3;
+  --dar-due-fg: #7a4b0a;
+  --dar-later-bg: #ece8e0;
+  --dar-later-fg: #5c625e;
+  --dar-alert-bg: #f2d9d4;
+  --dar-alert-fg: #8a2f22;
+
+  --dar-shadow: 0 1px 2px rgba(30, 35, 33, 0.04), 0 18px 36px -24px rgba(30, 35, 33, 0.18);
+  --dar-shadow-float: 0 1px 2px rgba(30, 35, 33, 0.06), 0 24px 48px -20px rgba(30, 35, 33, 0.28);
+  --dar-radius-card: 22px;
+  --dar-radius-input: 16px;
+  --dar-radius-sheet: 32px;
+  --dar-tap: 56px;
+  --dar-tabbar-height: 68px;
+
+  --dar-font-ui: Figtree, 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dar-font-display: Newsreader, 'Noto Naskh Arabic', Georgia, 'Times New Roman', serif;
+
+  --dar-mark: url('/dar/mark.svg');
+
+  /* Upstream variables, retuned */
+  --color-primary: var(--dar-accent);
+  --color-primary-rgb: var(--dar-accent-rgb);
+  --color-primary-dark: #222e52;
+  --color-primary-light: #a9b9f5;
+  --color-primary-text: var(--dar-accent);
+  --color-success: var(--dar-ok-fg);
+  --color-success-light: var(--dar-ok-bg);
+  --color-warning-light: var(--dar-due-bg);
+  --color-warning-dark: var(--dar-due-fg);
+  --color-danger-light: var(--dar-alert-bg);
+  --color-danger-dark: var(--dar-alert-fg);
+  --color-bg-primary: var(--dar-surface);
+  --color-bg-secondary: var(--dar-bg);
+  --color-bg-tertiary: var(--dar-chip);
+  --color-text-primary: var(--dar-ink);
+  --color-text-secondary: var(--dar-ink);
+  --color-text-muted: var(--dar-ink-2);
+  --color-border-light: var(--dar-line);
+  --color-border-medium: var(--dar-border-input);
+  --surface-color: var(--dar-surface);
+  --font-family-sans: var(--dar-font-ui);
+  --card-border-radius: var(--dar-radius-card);
+  --card-shadow: var(--dar-shadow);
+  --card-border: 1px solid var(--dar-line);
+  --border-radius-lg: 16px;
+  --border-radius-xl: 22px;
+  --border-radius-2xl: 24px;
+  --form-input-border: 1.5px solid var(--dar-border-input);
+  --form-input-border-radius: var(--dar-radius-input);
+  --form-input-focus-border: var(--dar-accent);
+  --form-input-focus-shadow: 0 0 0 3px rgba(var(--dar-accent-rgb), 0.18);
+}
+
+[data-theme='dark'],
+[data-mantine-color-scheme='dark'] {
+  --dar-bg: #121518;
+  --dar-surface: #1b1f23;
+  --dar-ink: #eeeae2;
+  --dar-ink-2: #a8ada6;
+  --dar-line: #2d3338;
+  --dar-accent: #a9b9f5;
+  --dar-accent-rgb: 169, 185, 245;
+  --dar-accent-soft: #232b45;
+  --dar-on-accent: #14181f;
+  --dar-border-input: #5b625f;
+  --dar-chip: #272c30;
+  --dar-glass: rgba(255, 255, 255, 0.12);
+  --dar-warm: #f2b84b;
+
+  --dar-member-1: #4b4229;
+  --dar-member-2: #2a3a52;
+  --dar-member-3: #2b4132;
+  --dar-member-4: #3a3250;
+
+  --dar-ok-bg: #213a29;
+  --dar-ok-fg: #a9ddb6;
+  --dar-due-bg: #4a3b1d;
+  --dar-due-fg: #f2cf8e;
+  --dar-later-bg: #2a2f33;
+  --dar-later-fg: #a8ada6;
+  --dar-alert-bg: #4a2724;
+  --dar-alert-fg: #f4b9af;
+
+  --dar-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 36px -24px rgba(0, 0, 0, 0.6);
+  --dar-shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+
+  --dar-mark: url('/dar/mark-dark.svg');
+
+  --color-primary-dark: #8497d6;
+  --color-primary-light: #c9d3f7;
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+  --color-gray-100: #272c30;
+  --color-gray-200: #2d3338;
+  --color-gray-300: #1b1f23;
+}
+
+/* ---------- Page ---------- */
+html,
+body {
+  background: var(--dar-bg) !important;
+}
+
+body {
+  color: var(--dar-ink);
+  font-family: var(--dar-font-ui) !important;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[dir='rtl'] body {
+  line-height: 1.8;
+  letter-spacing: 0 !important;
+}
+
+[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+
+::selection {
+  background: rgba(var(--dar-accent-rgb), 0.2);
+}
+
+/* Display type: names, titles, big numbers */
+h1,
+h2,
+.page-title,
+.mantine-Title-root[data-order='1'],
+.mantine-Title-root[data-order='2'],
+.mantine-Title-root[data-order='3'] {
+  font-family: var(--dar-font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
+
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] .page-title,
+[dir='rtl'] .mantine-Title-root {
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+
+.mantine-Title-root[data-order='4'],
+.mantine-Title-root[data-order='5'],
+.mantine-Title-root[data-order='6'],
+h3,
+h4 {
+  font-family: var(--dar-font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Keep times, doses and numbers left to right inside Arabic text */
+.dar-ltr,
+[dir='rtl'] input[type='time'],
+[dir='rtl'] input[type='number'] {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+a {
+  color: var(--dar-accent);
+}
+
+/* ---------- Surfaces ---------- */
+/* Papers given an explicit colour by upstream (bg prop) keep it */
+.mantine-Card-root:not([style*='background']),
+.mantine-Paper-root:not([style*='background']),
+.dashboard-card,
+.medical-card,
+.stat-card {
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  box-shadow: var(--dar-shadow) !important;
+}
+
+.mantine-Card-root,
+.mantine-Paper-root {
+  border-radius: var(--dar-radius-card);
+}
+
+/* Panels inside panels: flat, no second shadow */
+.mantine-Card-root .mantine-Card-root,
+.mantine-Card-root .mantine-Paper-root,
+.mantine-Paper-root .mantine-Paper-root,
+.mantine-Paper-root .mantine-Card-root {
+  background: var(--dar-bg) !important;
+  box-shadow: none !important;
+  border-radius: 16px;
+}
+
+/* Hero panels painted with the primary colour become a calm indigo block */
+.mantine-Paper-root[style*='primary-color-filled'] {
+  background: var(--dar-accent) !important;
+  color: var(--dar-on-accent) !important;
+  border: none !important;
+  box-shadow: var(--dar-shadow) !important;
+}
+
+.mantine-Paper-root[style*='primary-color-filled'] * {
+  color: inherit;
+}
+
+/* Floating layers: menus, selects, popovers, modals, drawers */
+.mantine-Popover-dropdown,
+.mantine-Menu-dropdown,
+.mantine-Combobox-dropdown,
+.mantine-Select-dropdown,
+.mantine-MultiSelect-dropdown,
+.mantine-Modal-content,
+.mantine-Drawer-content,
+.mantine-Notification-root {
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  box-shadow: var(--dar-shadow-float) !important;
+}
+
+.mantine-Modal-content,
+.mantine-Drawer-content {
+  border-radius: 24px !important;
+}
+
+.mantine-Modal-header,
+.mantine-Drawer-header {
+  background: transparent !important;
+}
+
+.mantine-Modal-title,
+.mantine-Drawer-title {
+  font-family: var(--dar-font-display);
+  font-size: 26px !important;
+  font-weight: 400 !important;
+}
+
+[dir='rtl'] .mantine-Modal-title,
+[dir='rtl'] .mantine-Drawer-title {
+  font-weight: 500 !important;
+}
+
+.mantine-Modal-overlay,
+.mantine-Drawer-overlay {
+  background: rgba(18, 21, 24, 0.4) !important;
+}
+
+.mantine-Menu-item[data-hovered],
+.mantine-Combobox-option[data-combobox-selected],
+.mantine-Combobox-option:hover {
+  background: var(--dar-accent-soft) !important;
+}
+
+.mantine-Divider-root {
+  --divider-color: var(--dar-line) !important;
+}
+
+/* Rows */
+.mantine-Table-table,
+.mantine-Table-thead,
+.mantine-Table-tr {
+  background: transparent;
+  --table-border-color: var(--dar-line);
+}
+
+.mantine-Table-th {
+  color: var(--dar-ink-2);
+  font-weight: 600;
+}
+
+/* Alerts: quiet blocks, no heavy outline */
+.mantine-Alert-root {
+  border: none !important;
+  border-radius: 16px;
+}
+
+.mantine-Alert-root[data-variant='light'][style*='red'],
+.mantine-Alert-root[data-variant='light'][style*='error'] {
+  background: var(--dar-alert-bg) !important;
+  --alert-color: var(--dar-alert-fg);
+}
+
+/* ---------- Header and navigation ---------- */
+.page-header {
+  background: var(--dar-bg) !important;
+  border-bottom: 1px solid var(--dar-line) !important;
+  box-shadow: none !important;
+}
+
+.page-header.dashboard-header {
+  background: transparent !important;
+  border: none !important;
+  padding: 10px 14px 10px 20px !important;
+}
+
+.page-title,
+.dashboard-header .page-title {
+  color: var(--dar-ink) !important;
+}
+
+.dashboard-header .title-icon {
+  background: transparent !important;
+}
+
+.header-mobile-nav-toggle,
+.page-header .back-button {
+  border-radius: 999px !important;
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  color: var(--dar-ink) !important;
+}
+
+.header-mobile-nav-toggle .hamburger-line {
+  background: var(--dar-ink) !important;
+}
+
+.main-navigation {
+  background: var(--dar-surface) !important;
+  border-bottom: 1px solid var(--dar-line) !important;
+  box-shadow: none !important;
+}
+
+.main-navigation .nav-items a {
+  color: var(--dar-ink-2) !important;
+  border-radius: 999px;
+  border-bottom: none !important;
+  margin: 6px 2px;
+  padding: 0.55rem 1rem !important;
+  font-weight: 500;
+}
+
+.main-navigation .nav-items a:hover {
+  background: var(--dar-chip) !important;
+  color: var(--dar-ink) !important;
+}
+
+.main-navigation .nav-items a.active {
+  background: var(--dar-accent-soft) !important;
+  color: var(--dar-accent) !important;
+  font-weight: 600;
+}
+
+/* Phone navigation drawer */
+.mobile-navigation {
+  background: var(--dar-bg) !important;
+  border-inline-start: 1px solid var(--dar-line);
+  border-start-start-radius: var(--dar-radius-sheet);
+  border-end-start-radius: var(--dar-radius-sheet);
+  box-shadow: var(--dar-shadow-float) !important;
+}
+
+.mobile-navigation-overlay {
+  background: rgba(18, 21, 24, 0.4) !important;
+}
+
+.mobile-nav-header {
+  border-bottom: none !important;
+}
+
+.mobile-section-title {
+  color: var(--dar-ink-2) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  padding-inline-start: 12px !important;
+}
+
+.mobile-nav-section {
+  margin: 4px 12px 12px !important;
+  padding: 6px !important;
+  border-radius: var(--dar-radius-card);
+  background: var(--dar-surface);
+  border: 1px solid var(--dar-line);
+}
+
+.mobile-navigation .mobile-nav-item {
+  text-align: start !important;
+  min-height: var(--dar-tap) !important;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  color: var(--dar-ink) !important;
+  font-size: 18px !important;
+}
+
+.mobile-navigation .mobile-nav-item:hover {
+  background: var(--dar-chip) !important;
+}
+
+.mobile-navigation .mobile-nav-item.active {
+  background: var(--dar-accent-soft) !important;
+  color: var(--dar-accent) !important;
+  font-weight: 600;
+}
+
+/* ---------- Controls ---------- */
+.mantine-Input-input,
+.mantine-InputBase-input,
+.mantine-TextInput-input,
+.mantine-PasswordInput-input,
+.mantine-Select-input,
+.mantine-Textarea-input {
+  background: var(--dar-surface);
+  border-radius: var(--dar-radius-input);
+  border-width: 1.5px;
+  border-color: var(--input-bd);
+}
+
+.mantine-Input-input:focus,
+.mantine-Input-input:focus-within {
+  border-color: var(--dar-accent);
+  box-shadow: 0 0 0 3px rgba(var(--dar-accent-rgb), 0.16);
+}
+
+.mantine-InputWrapper-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.mantine-Button-root {
+  font-weight: 600;
+  transition:
+    transform 0.12s ease,
+    background-color 0.2s ease;
+}
+
+.mantine-Button-root:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.mantine-Button-root[data-variant='filled'] {
+  box-shadow: none;
+}
+
+/* Secondary: transparent with an inset accent ring */
+.mantine-Button-root[data-variant='outline'] {
+  border: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+  color: var(--dar-accent);
+}
+
+.mantine-SegmentedControl-root {
+  background: var(--dar-chip) !important;
+}
+
+.mantine-SegmentedControl-indicator {
+  background: var(--dar-surface) !important;
+  box-shadow: var(--dar-shadow) !important;
+}
+
+.mantine-Badge-root {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.mantine-Tabs-tab[data-active] {
+  color: var(--dar-accent);
+}
+
+/* ---------- Logo: upstream's heart becomes the doorway ---------- */
+img[src$='medikeep-icon.svg'],
+img[src$='medikeep.svg'] {
+  content: var(--dar-mark);
+}
+
+/* ---------- Light / dark toggle: line icons instead of emoji ---------- */
+.theme-toggle-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  color: var(--dar-ink);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--dar-chip) !important;
+  border-color: var(--dar-border-input) !important;
+  transform: none;
+}
+
+.theme-toggle-btn .theme-icon {
+  font-size: 0;
+  animation: none;
+}
+
+.theme-toggle-btn .theme-icon::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--dar-toggle-icon) center / contain no-repeat;
+  mask: var(--dar-toggle-icon) center / contain no-repeat;
+}
+
+:root {
+  /* Moon: shown in light mode, switches to dark */
+  --dar-toggle-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] {
+  /* Sun: shown in dark mode, switches to light */
+  --dar-toggle-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  background: transparent !important;
+  border-top: none !important;
+  color: var(--dar-ink-2);
+}
+
+/* ---------- Sign-in and account pages ---------- */
+[class*='loginContainer'] {
+  --login-bg-gradient: var(--dar-bg) !important;
+  --login-btn-gradient: var(--dar-accent) !important;
+  --login-shadow: var(--dar-shadow-float) !important;
+  background: var(--dar-bg) !important;
+}
+
+[class*='loginContainer']::before,
+[class*='loginContainer']::after {
+  display: none !important;
+}
+
+[class*='loginForm'] {
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  border-radius: 24px !important;
+  color: var(--dar-ink);
+}
+
+[class*='loginContainer'] [class*='loginHeader'] h1 {
+  color: var(--dar-accent) !important;
+  font-family: var(--dar-font-display) !important;
+  font-size: 44px !important;
+  font-weight: 400 !important;
+}
+
+[dir='rtl'] [class*='loginContainer'] [class*='loginHeader'] h1 {
+  font-weight: 600 !important;
+}
+
+[class*='loginContainer'] [class*='loginHeader'] p,
+[class*='loginContainer'] label {
+  color: var(--dar-ink-2) !important;
+}
+
+[class*='loginContainer'] [class*='inputWrapper'] input,
+[class*='loginContainer'] input[type='text'],
+[class*='loginContainer'] input[type='password'] {
+  min-height: var(--dar-tap);
+  border-radius: var(--dar-radius-input) !important;
+  border: 1.5px solid var(--dar-border-input) !important;
+  background: var(--dar-surface) !important;
+  color: var(--dar-ink) !important;
+  font-size: 18px !important;
+}
+
+[class*='loginContainer'] button[class*='submitBtn'],
+[class*='loginContainer'] button[class*='createUserBtn'],
+[class*='loginContainer'] button[class*='ssoBtn'] {
+  min-height: var(--dar-tap);
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+[class*='loginContainer'] button[class*='submitBtn'] {
+  background: var(--dar-accent) !important;
+  color: var(--dar-on-accent) !important;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 0.75rem 1rem !important;
+    min-height: 64px !important;
+  }
+
+  .page-header .header-left:empty {
+    display: none !important;
+  }
+
+  .page-header .header-center {
+    justify-content: flex-start !important;
+  }
+
+  .page-header .header-right {
+    flex: 0 0 auto !important;
+  }
+
+  .page-header .header-left:not(:empty) {
+    flex: 0 0 auto !important;
+    margin-inline-end: 10px;
+  }
+
+  /* Back button becomes a round chevron; its label stays for screen readers */
+  .page-header .back-button {
+    font-size: 0 !important;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page-header .back-button::before {
+    content: '\2039';
+    font-size: 30px;
+    line-height: 1;
+    margin-top: -3px;
+  }
+
+  [dir='rtl'] .page-header .back-button::before {
+    content: '\203A';
+  }
+
+  .page-header .page-title {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .page-title,
+  .dashboard-header .page-title {
+    font-size: 2rem !important;
+  }
+
+  /* 56px tap targets */
+  .mantine-Button-root[data-size='md'],
+  .mantine-Button-root[data-size='lg'],
+  .mantine-Button-root:not([data-size]) {
+    --button-height: var(--dar-tap);
+    min-height: var(--dar-tap);
+    font-size: 17px;
+  }
+
+  .mantine-Button-root {
+    min-height: 44px;
+  }
+
+  .mantine-TextInput-input,
+  .mantine-PasswordInput-input,
+  .mantine-Select-input,
+  .mantine-NumberInput-input,
+  .mantine-DateInput-input,
+  .mantine-Autocomplete-input {
+    --input-height: 52px;
+    min-height: 52px;
+    font-size: 17px;
+  }
+
+  /* Bottom sheets on phones */
+  .mantine-Modal-content {
+    border-radius: var(--dar-radius-sheet) var(--dar-radius-sheet) 0 0 !important;
+  }
+
+  /* Leave room for the bottom tab bar */
+  body.dar-has-tabbar {
+    padding-bottom: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Button-root {
+    transition: none;
+  }
+}
+
+/* ---------- Phone bottom tab bar (BottomTabBar.jsx) ---------- */
+.dar-tabbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .dar-tabbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 190;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    height: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px));
+    padding: 6px 6px env(safe-area-inset-bottom, 0px);
+    background: var(--dar-surface);
+    border-top: 1px solid var(--dar-line);
+  }
+
+  .dar-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: none;
+    color: var(--dar-ink-2);
+    font: 500 14px/1.2 var(--dar-font-ui);
+    cursor: pointer;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dar-tab span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dar-tab[data-active] {
+    color: var(--dar-accent);
+    font-weight: 700;
+  }
+
+  .dar-tab[data-active] svg {
+    background: var(--dar-accent-soft);
+    border-radius: 999px;
+    padding: 2px 14px;
+    width: 54px;
+    height: 30px;
+    box-sizing: border-box;
+  }
+
+  .dar-tab:focus-visible {
+    outline: 2px solid var(--dar-accent);
+    outline-offset: -4px;
+  }
+
+  /* Notifications and floating buttons sit above the bar */
+  .mantine-Notifications-root[data-position^='bottom'] {
+    bottom: calc(var(--dar-tabbar-height) + 12px) !important;
+  }
+}

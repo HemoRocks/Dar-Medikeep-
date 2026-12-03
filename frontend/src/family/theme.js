@@ -1,10 +1,13 @@
 /**
- * FAMILY: Family Health theme.
+ * FAMILY: "Dar" theme (design spec v3).
+ *
+ * Calm and quiet: warm paper background, deep indigo accent, serif display
+ * type, large tap targets. Light and dark are both first-class; the dark
+ * palette is charcoal, not black, with a lighter accent.
  *
  * Extends upstream's Mantine theme instead of replacing it, so upstream theme
- * changes keep flowing in. Look and feel: One UI inspired "liquid glass":
- * Samsung-style blue, large rounded corners, pill buttons, frosted surfaces.
- * The glass effects themselves live in ./liquid-glass.css.
+ * changes keep flowing in. Colour tokens live in ./dar.css as --dar-* custom
+ * properties; this file maps them onto Mantine.
  */
 import { createTheme, mergeThemeOverrides } from '@mantine/core';
 import {
@@ -12,50 +15,89 @@ import {
   cssVariablesResolver as upstreamResolver,
 } from '../theme';
 
-// One UI blue, centred on #0a6cff (index 6 is Mantine's filled shade).
-const oneUiBlue = [
-  '#eaf2ff',
-  '#d4e4ff',
-  '#a8c8ff',
-  '#78a9ff',
-  '#4d8dff',
-  '#2b7bff',
-  '#0a6cff',
-  '#005ee0',
-  '#0052c4',
-  '#00429e',
+// Indigo accent. Light mode fills with index 7 (#2B3A67), dark with index 3
+// (#A9B9F5, the dark-mode accent). Index 1 is --accent-soft.
+const darIndigo = [
+  '#eef1f9',
+  '#e3e7f2',
+  '#c9d3f7',
+  '#a9b9f5',
+  '#8497d6',
+  '#6175b5',
+  '#44568c',
+  '#2b3a67',
+  '#222e52',
+  '#19223d',
 ];
 
-const FONT_FAMILY =
-  'Inter, "SamsungOne", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+// Mantine paints dark-mode surfaces from this scale: 0 text, 2 dimmed,
+// 4 input border, 5 lines, 6 surface, 7 page background.
+const darCharcoal = [
+  '#eeeae2',
+  '#d3d0c9',
+  '#a8ada6',
+  '#7d827e',
+  '#5b625f',
+  '#2d3338',
+  '#1b1f23',
+  '#121518',
+  '#0e1013',
+  '#0a0c0e',
+];
+
+export const UI_FONT =
+  'Figtree, "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+export const DISPLAY_FONT =
+  'Newsreader, "Noto Naskh Arabic", Georgia, "Times New Roman", serif';
 
 const familyOverrides = createTheme({
-  colors: { primary: oneUiBlue },
-  primaryShade: { light: 6, dark: 5 },
-  defaultRadius: 'lg',
+  colors: { primary: darIndigo, dark: darCharcoal },
+  primaryShade: { light: 7, dark: 3 },
+  // Text on filled buttons and badges: white on indigo, ink on lavender
+  autoContrast: true,
+  luminanceThreshold: 0.45,
+  white: '#FBFAF7',
+  black: '#1E2321',
+  defaultRadius: 'md',
   radius: {
     xs: '8px',
     sm: '12px',
     md: '16px',
     lg: '22px',
-    xl: '28px',
+    xl: '24px',
   },
-  fontFamily: FONT_FAMILY,
+  fontFamily: UI_FONT,
+  fontSizes: {
+    xs: '15px',
+    sm: '16px',
+    md: '18px',
+    lg: '20px',
+    xl: '22px',
+  },
+  lineHeights: { xs: '1.5', sm: '1.55', md: '1.6', lg: '1.6', xl: '1.6' },
   headings: {
-    fontFamily: FONT_FAMILY,
-    fontWeight: '700',
+    fontFamily: DISPLAY_FONT,
+    fontWeight: '400',
+    sizes: {
+      h1: { fontSize: '40px', lineHeight: '1.1' },
+      h2: { fontSize: '32px', lineHeight: '1.15' },
+      h3: { fontSize: '26px', lineHeight: '1.2' },
+      h4: { fontSize: '22px', lineHeight: '1.3' },
+      h5: { fontSize: '19px', lineHeight: '1.4' },
+      h6: { fontSize: '17px', lineHeight: '1.4' },
+    },
   },
   components: {
-    Button: { defaultProps: { radius: 'xl' } },
+    Button: { defaultProps: { radius: 'xl', size: 'md' } },
     ActionIcon: { defaultProps: { radius: 'xl' } },
     Badge: { defaultProps: { radius: 'xl' } },
     SegmentedControl: { defaultProps: { radius: 'xl' } },
-    Card: { defaultProps: { radius: 'xl' } },
-    Paper: { defaultProps: { radius: 'xl' } },
-    Modal: { defaultProps: { radius: 'xl' } },
-    Menu: { defaultProps: { radius: 'lg' } },
-    Popover: { defaultProps: { radius: 'lg' } },
-    Tooltip: { defaultProps: { radius: 'md' } },
+    Card: { defaultProps: { radius: 'lg' } },
+    Paper: { defaultProps: { radius: 'lg' } },
+    Modal: { defaultProps: { radius: 'lg' } },
+    Menu: { defaultProps: { radius: 'md' } },
+    Popover: { defaultProps: { radius: 'md' } },
+    Tooltip: { defaultProps: { radius: 'sm' } },
   },
 });
 
@@ -63,34 +105,31 @@ export const theme = mergeThemeOverrides(upstreamTheme, familyOverrides);
 
 export const cssVariablesResolver = t => {
   const base = upstreamResolver(t);
+  const shared = {
+    '--mantine-color-text': 'var(--dar-ink)',
+    '--mantine-color-dimmed': 'var(--dar-ink-2)',
+    '--mantine-color-placeholder': 'var(--dar-ink-2)',
+    '--input-color': 'var(--dar-ink)',
+    '--input-placeholder-color': 'var(--dar-ink-2)',
+    '--input-section-color': 'var(--dar-ink-2)',
+    '--input-bd': 'var(--dar-border-input)',
+    '--input-bd-focus': 'var(--dar-accent)',
+    '--mantine-color-body': 'var(--dar-bg)',
+    '--mantine-color-default': 'var(--dar-surface)',
+    '--mantine-color-default-hover': 'var(--dar-chip)',
+    '--mantine-color-default-color': 'var(--dar-ink)',
+    '--mantine-color-default-border': 'var(--dar-line)',
+    '--mantine-color-default-border-hover': 'var(--dar-border-input)',
+    '--mantine-color-anchor': 'var(--dar-accent)',
+  };
   return {
     variables: {
       ...base.variables,
-      '--card-shadow': 'var(--fh-glass-shadow)',
+      '--card-shadow': 'var(--dar-shadow)',
+      '--button-font-weight': '600',
+      '--mantine-font-family-headings': DISPLAY_FONT,
     },
-    light: {
-      ...base.light,
-      '--mantine-color-text': '#0f1729',
-      '--mantine-color-dimmed': '#4a5568',
-      '--input-color': '#0f1729',
-      '--input-section-color': '#0f1729',
-      '--input-bd': 'rgba(15, 23, 41, 0.18)',
-      '--mantine-color-body': '#f3f6fc',
-      '--mantine-color-default': 'var(--fh-glass-bg)',
-      '--mantine-color-default-border': 'var(--fh-glass-border)',
-      '--mantine-color-default-border-hover': 'rgba(15, 23, 41, 0.28)',
-    },
-    dark: {
-      ...base.dark,
-      '--mantine-color-text': '#eef2fb',
-      '--mantine-color-dimmed': '#a4afc4',
-      '--input-color': '#eef2fb',
-      '--input-section-color': '#eef2fb',
-      '--input-bd': 'rgba(255, 255, 255, 0.16)',
-      '--mantine-color-body': '#121829',
-      '--mantine-color-default': 'var(--fh-glass-bg)',
-      '--mantine-color-default-border': 'var(--fh-glass-border)',
-      '--mantine-color-default-border-hover': 'rgba(255, 255, 255, 0.3)',
-    },
+    light: { ...base.light, ...shared },
+    dark: { ...base.dark, ...shared },
   };
 };

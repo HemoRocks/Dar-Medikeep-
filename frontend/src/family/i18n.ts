@@ -5,7 +5,14 @@
 import i18n from 'i18next';
 
 const en = {
-  nav: { calendar: 'Calendar' },
+  nav: {
+    calendar: 'Calendar',
+    home: 'Home',
+    medicines: 'Medicines',
+    doctors: 'Doctors',
+    more: 'More',
+    tabBar: 'Main sections',
+  },
   calendar: {
     title: 'Calendar',
     everyone: 'Everyone',
@@ -24,7 +31,14 @@ const en = {
 };
 
 const ar: typeof en = {
-  nav: { calendar: 'التقويم' },
+  nav: {
+    calendar: 'التقويم',
+    home: 'الرئيسية',
+    medicines: 'الأدوية',
+    doctors: 'الأطباء',
+    more: 'المزيد',
+    tabBar: 'الأقسام الرئيسية',
+  },
   calendar: {
     title: 'التقويم',
     everyone: 'الجميع',
