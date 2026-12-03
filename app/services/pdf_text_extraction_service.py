@@ -368,7 +368,9 @@ class PDFTextExtractionService:
                 # provider, so the expensive layout pass is skipped otherwise.
                 parsed_result = self._try_lab_specific_parsing(
                     native_result["text"],
-                    layout_text_provider=lambda: self._extract_layout_text(pdf_bytes),
+                    layout_text_provider=lambda **kw: self._extract_layout_text(
+                        pdf_bytes, **kw
+                    ),  # FAMILY: **kw
                 )
 
                 if parsed_result:
@@ -531,7 +533,9 @@ class PDFTextExtractionService:
 
         return {"text": text, "page_count": page_count, "char_count": len(text)}
 
-    def _extract_layout_text(self, pdf_bytes: bytes) -> Optional[str]:
+    def _extract_layout_text(
+        self, pdf_bytes: bytes, x_tolerance: float = 3  # FAMILY: x_tolerance
+    ) -> Optional[str]:
         """Extract a layout-preserved rendering (pdfplumber ``layout=True``).
 
         This retains horizontal positions as whitespace so column-aware parsers
@@ -550,7 +554,8 @@ class PDFTextExtractionService:
         with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
             for page_number, page in enumerate(pdf.pages, start=1):
                 try:
-                    layout_parts.append(page.extract_text(layout=True) or "")
+                    layout_parts.append(page.extract_text(layout=True, x_tolerance=x_tolerance)
+                        or "")
                 except Exception as e:
                     logger.warning(
                         "Layout extraction failed for a page; falling back to "

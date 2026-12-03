@@ -155,6 +155,18 @@ report reader (Quick PDF Import, `/lab-results/{id}/ocr-parse`) does the same
 before reading the text. The image also has Arabic OCR (`OCR_LANGUAGES=eng+ara`
 in `docker/Dockerfile`) for bilingual scanned reports.
 
+## UAE hospital lab reports
+
+`app/family/uae_lab_parser.py` reads reports laid out as
+"Test / Result / Flag / Units / Ref. Range / Method" (Medcare and similar UAE
+hospital lab systems). It skips the hospital and patient header repeated on
+every page, joins names that wrap onto a second line, ignores the Method
+column, keeps "<2.04" style results with their unit and range, and turns
+"103/µL" into x10E3/uL. It is added to the upstream parser registry on first
+use (`app/services/lab_parsers/__init__.py`, marked FAMILY) and asks for
+layout text with tighter word spacing (`layout_x_tolerance`), because these
+PDFs set words so close that the default reads "TOTALPROTEIN".
+
 ## Phone home screen
 
 `frontend/src/family/InstallPrompt.jsx` offers to save Dar to the home screen

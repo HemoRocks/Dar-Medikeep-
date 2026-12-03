@@ -41,6 +41,19 @@ class LabParserRegistry:
             EpicMyChartSingleColumnParser(),
         ]
 
+        self._family_added = False  # FAMILY
+
+    def _add_family_parsers(self) -> None:
+        """FAMILY: UAE hospital reports (Medcare and alike), tried right after
+        the Epic card parser. Added on first use because app/family imports
+        this package."""
+        if self._family_added:
+            return
+        from app.family.uae_lab_parser import UaeHospitalLabParser
+
+        self.parsers.insert(1, UaeHospitalLabParser())
+        self._family_added = True
+
     def get_parser(self, text: str) -> Optional[BaseLabParser]:
         """
         Find the appropriate parser for the given text.
@@ -51,6 +64,7 @@ class LabParserRegistry:
         Returns:
             Parser instance if match found, None otherwise
         """
+        self._add_family_parsers()  # FAMILY
         for parser in self.parsers:
             if parser.can_parse(text):
                 return parser
@@ -81,7 +95,13 @@ class LabParserRegistry:
 
         parse_text = text
         if parser.prefers_layout_text and layout_text_provider is not None:
-            layout_text = layout_text_provider()
+            # FAMILY: a parser may ask for tighter word spacing.
+            tolerance = getattr(parser, "layout_x_tolerance", None)
+            layout_text = (
+                layout_text_provider(x_tolerance=tolerance)
+                if tolerance
+                else layout_text_provider()
+            )
             if layout_text:
                 parse_text = layout_text
 
