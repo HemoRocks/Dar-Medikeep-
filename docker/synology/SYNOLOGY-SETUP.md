@@ -20,12 +20,12 @@ about 15 minutes. You need the DSM admin account and the file
    - `uploads` (files you attach to records)
    - `backups` (the app's backups)
    - `logs`
-3. Check your user and group numbers. The compose file assumes `1026:100`,
-   which is the first admin account DSM creates plus the `users` group. To
-   confirm, turn on SSH in **Control Panel > Terminal & SNMP**, connect with
-   `ssh <your-user>@192.168.1.168` and run `id`. If you see something other
-   than `uid=1026` and `gid=100`, put your numbers in `PUID` and `PGID` in the
-   compose file. You can turn SSH off again afterwards.
+3. Check your user number. The compose file assumes `PUID: 1026`, which is
+   the first admin account DSM creates. To confirm, turn on SSH in **Control
+   Panel > Terminal & SNMP**, connect with `ssh <your-user>@192.168.1.168` and
+   run `id`. If `uid` isn't 1026, put your number in `PUID`. Leave `PGID` at
+   1026. Don't set it to 100, because the image already uses that group
+   number and the app won't start. You can turn SSH off again afterwards.
 
 ## 3. Make your two secrets
 

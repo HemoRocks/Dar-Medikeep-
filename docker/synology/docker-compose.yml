@@ -47,10 +47,12 @@ services:
       LOG_LEVEL: INFO
       DEBUG: "false"
       ENABLE_API_DOCS: "false"
-      # Owner of the files written to the folders below. 1026:100 is the first
-      # DSM admin account and the "users" group; see step 2 of the guide.
+      # Owner of the files written to the folders below. 1026 is the first
+      # DSM admin account; see step 2 of the guide. PGID must not be 100:
+      # the image already has a "users" group with that number, and the app
+      # refuses to start with "PGID 100 is already in use".
       PUID: 1026
-      PGID: 100
+      PGID: 1026
     volumes:
       - /volume1/docker/medikeep/uploads:/app/uploads
       - /volume1/docker/medikeep/backups:/app/backups
