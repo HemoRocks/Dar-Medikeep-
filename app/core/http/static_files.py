@@ -110,6 +110,18 @@ def setup_static_files(app: FastAPI) -> tuple[str | None, str | None]:
             )
             logger.info(f"Serving i18n locales from: {locales_dir}")
 
+        # FAMILY: Dar logo, favicon and app icons (frontend/public/dar)
+        dar_dir = os.path.join(static_dir, "dar")
+        if os.path.exists(dar_dir):
+            app.mount(
+                "/dar",
+                CachedStaticFiles(
+                    directory=dar_dir,
+                    cache_control="public, max-age=86400",
+                ),
+                name="dar",
+            )
+
         # Also mount at /static for backward compatibility
         app.mount("/static", StaticFiles(directory=static_dir), name="static")
         logger.info(f"Serving static files from: {static_dir}")
