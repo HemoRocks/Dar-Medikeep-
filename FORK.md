@@ -100,6 +100,10 @@ docker login ghcr.io -u HemoRocks
 
 ## Running on the Synology NAS
 
+The simplest route is `docker/synology/`: a single compose file to paste into
+Container Manager, plus `SYNOLOGY-SETUP.md` with the step-by-step install,
+backups and remote access. The two-file route below also works.
+
 Copy `docker/docker-compose.yml`, `docker/docker-compose.family.yml` and a
 `.env` file to a folder on the NAS (for example `/volume1/docker/medikeep`), then:
 

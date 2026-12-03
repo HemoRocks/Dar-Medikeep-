@@ -1,0 +1,73 @@
+# Family Health (MediKeep family build) for Synology Container Manager.
+#
+# Paste this whole file into Container Manager > Project > Create >
+# "Create docker-compose.yml". Before you click Next, replace the three
+# CHANGE_ME values below (see SYNOLOGY-SETUP.md, step 3):
+#   - CHANGE_ME_DB_PASSWORD  appears twice and must be the same both times
+#   - CHANGE_ME_SECRET_KEY   a long random string (64+ characters)
+#
+# Data lives in /volume1/docker/medikeep (create the folders first, step 2).
+# The database is only reachable by the app: no database port is opened.
+
+services:
+  postgres:
+    image: postgres:15.8-alpine
+    container_name: familyhealth-db
+    environment:
+      POSTGRES_DB: medical_records
+      POSTGRES_USER: medapp
+      POSTGRES_PASSWORD: CHANGE_ME_DB_PASSWORD
+      TZ: Asia/Dubai
+    volumes:
+      - /volume1/docker/medikeep/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medapp -d medical_records"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - familyhealth
+
+  app:
+    image: ghcr.io/hemorocks/medikeep-family:latest
+    container_name: familyhealth-app
+    ports:
+      - "8005:8000" # open http://<NAS address>:8005
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: medical_records
+      DB_USER: medapp
+      DB_PASSWORD: CHANGE_ME_DB_PASSWORD
+      SECRET_KEY: CHANGE_ME_SECRET_KEY
+      TZ: Asia/Dubai
+      TOTP_ISSUER: Family Health
+      LOG_LEVEL: INFO
+      DEBUG: "false"
+      ENABLE_API_DOCS: "false"
+      # Owner of the files written to the folders below. 1026:100 is the first
+      # DSM admin account and the "users" group; see step 2 of the guide.
+      PUID: 1026
+      PGID: 100
+    volumes:
+      - /volume1/docker/medikeep/uploads:/app/uploads
+      - /volume1/docker/medikeep/backups:/app/backups
+      - /volume1/docker/medikeep/logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-k", "http://localhost:8000/health"]
+      interval: 120s
+      timeout: 15s
+      retries: 2
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - familyhealth
+
+networks:
+  familyhealth:
+    driver: bridge
