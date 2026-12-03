@@ -34,6 +34,11 @@ const en = {
     open: 'Open and save',
     cancel: 'Cancel',
   },
+  glucose: {
+    unitLabel: 'Unit your meter shows',
+    min: 'Blood glucose must be at least 1.1 mmol/L',
+    max: 'Blood glucose cannot exceed 44.4 mmol/L',
+  },
   calendar: {
     title: 'Calendar',
     everyone: 'Everyone',
@@ -80,6 +85,11 @@ const ar: typeof en = {
     wrong: 'كلمة المرور هذه لم تفتح الملف. حاول مرة أخرى.',
     open: 'فتح وحفظ',
     cancel: 'إلغاء',
+  },
+  glucose: {
+    unitLabel: 'الوحدة التي يعرضها جهازك',
+    min: 'يجب ألا يقل سكر الدم عن 1.1 ملمول/لتر',
+    max: 'يجب ألا يزيد سكر الدم عن 44.4 ملمول/لتر',
   },
   calendar: {
     title: 'التقويم',

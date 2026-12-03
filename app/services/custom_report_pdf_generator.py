@@ -1611,7 +1611,8 @@ class CustomReportPDFGenerator:
             # Blood glucose (universal - mg/dL)
             glucose = record.get("blood_glucose")
             if glucose is not None:
-                glucose_str = f"{glucose} mg/dL"
+                # FAMILY: UAE meters often show mmol/L, so give both
+                glucose_str = f"{glucose:g} mg/dL ({glucose / 18.016:.1f} mmol/L)"
                 ctx = record.get("glucose_context")
                 if ctx:
                     glucose_str += f" ({ctx})"

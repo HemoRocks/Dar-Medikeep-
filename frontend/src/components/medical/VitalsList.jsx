@@ -78,6 +78,7 @@ import {
   GLUCOSE_CONTEXT_MANTINE_COLORS,
   GLUCOSE_DEFAULT_MANTINE_COLOR,
 } from './vitals/types';
+import { MMOL, fromMgdl, glucoseDisplay } from '../../family/glucose'; // FAMILY
 
 const PAGE_SIZE_OPTIONS = [
   { value: '10', label: '10' },
@@ -481,9 +482,14 @@ const VitalsList = ({
         items: [
           {
             label: 'Blood Glucose',
-            value: selectedVital.blood_glucose || 'N/A',
+            // FAMILY: shown in the family's unit, with the other in brackets
+            value: selectedVital.blood_glucose
+              ? glucoseDisplay(selectedVital.blood_glucose).value
+              : 'N/A',
             icon: IconDroplet,
-            unit: selectedVital.blood_glucose ? 'mg/dL' : '',
+            unit: selectedVital.blood_glucose
+              ? `${glucoseDisplay(selectedVital.blood_glucose).unit} (${glucoseDisplay(selectedVital.blood_glucose).secondary})`
+              : '',
           },
           {
             label: 'A1C',
@@ -1167,7 +1173,7 @@ const VitalsList = ({
                       <Tooltip
                         contentStyle={{ fontSize: 12 }}
                         formatter={value => [
-                          `${value} mg/dL`,
+                          `${value} mg/dL (${fromMgdl(value, MMOL)} mmol/L)`, // FAMILY
                           t('vitals:modal.bloodGlucose', 'Glucose'),
                         ]}
                       />

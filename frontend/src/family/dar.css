@@ -257,7 +257,12 @@ a {
 
 .mantine-Modal-header,
 .mantine-Drawer-header {
-  background: transparent !important;
+  background: var(--dar-surface) !important;
+}
+
+/* Units beside a number stay on one line */
+.mantine-Input-section {
+  white-space: nowrap;
 }
 
 .mantine-Modal-title,
@@ -685,6 +690,12 @@ img[src$='medikeep.svg'] {
     --input-height: 52px;
     min-height: 52px;
     font-size: 17px;
+  }
+
+  /* Forms in dialogs: one field per row, so labels and units fit */
+  .mantine-Modal-content .mantine-Grid-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
   }
 
   /* Bottom sheets on phones */

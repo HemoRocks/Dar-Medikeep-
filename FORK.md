@@ -141,6 +141,9 @@ Pin a specific build with `MEDIKEEP_TAG=sha-abc1234` in `.env` to roll back.
   moved existing users over once. Settings still let anyone change it.
 - Money shows in AED (`VITE_CURRENCY` in `frontend/.env.production`).
 - Lab result units are kept exactly as typed from the lab's report.
+- Home blood sugar can be typed in mmol/L or mg/dL (switch under the field,
+  remembered per device, mmol/L first). It is still stored in mg/dL;
+  `frontend/src/family/glucose.js` converts, and screens and PDFs show both.
 
 ## Locked clinic PDFs
 

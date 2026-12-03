@@ -56,6 +56,7 @@ import { VITAL_FILTER_TYPES } from '../../constants/vitalFilters';
 import { useUserPreferences } from '../../contexts/UserPreferencesContext';
 import { convertForDisplay, unitLabels } from '../../utils/unitConversion';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
+import { getGlucoseUnit, glucoseDisplay } from '../../family/glucose'; // FAMILY
 
 // level is language-neutral (drives badge color); label is the translated text
 const buildCategory = (level, t) => {
@@ -180,11 +181,12 @@ const Vitals = () => {
       blood_glucose: {
         title: t('vitals:modal.bloodGlucose', 'Blood Glucose'),
         icon: IconDroplet,
+        // FAMILY: shown in the unit the family's meters use
         getValue: stats =>
           stats.current_blood_glucose
-            ? stats.current_blood_glucose.toFixed(0)
+            ? String(glucoseDisplay(stats.current_blood_glucose).value)
             : t('labels.notAvailable', 'N/A'),
-        getUnit: () => t('vitals:units.mgdl', 'mg/dL'),
+        getUnit: () => getGlucoseUnit(),
         getCategory: stats => {
           if (!stats.current_blood_glucose) return null;
           const glucose = stats.current_blood_glucose;

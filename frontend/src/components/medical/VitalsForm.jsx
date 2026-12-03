@@ -23,6 +23,14 @@ import {
   Popover,
   Tabs,
 } from '@mantine/core';
+// FAMILY: home blood sugar in mmol/L or mg/dL
+import {
+  fromMgdl,
+  glucoseFieldConfig,
+  toMgdl,
+  useGlucoseUnit,
+} from '../../family/glucose';
+import GlucoseUnitSwitch from '../../family/GlucoseUnitSwitch';
 import {
   IconCalendar,
   IconHeart,
@@ -77,6 +85,7 @@ const VitalsForm = ({
   useTimezone();
   const { patient: currentPatient } = useCurrentPatient();
   const { unitSystem } = useUserPreferences();
+  const [glucoseUnit, setGlucoseUnit] = useGlucoseUnit(); // FAMILY
   const {
     formatDateTimeInput,
     dateFormat,
@@ -85,7 +94,7 @@ const VitalsForm = ({
     dateParser,
   } = useDateFormat();
 
-  const FIELD_CONFIGS = useMemo(() => {
+  const UPSTREAM_FIELD_CONFIGS = useMemo(() => {
     // Sample value shown (faintly) in an empty field, e.g. "e.g., 120"
     const example = value =>
       t('vitals:form.exampleValue', {
@@ -449,6 +458,19 @@ const VitalsForm = ({
     };
   }, [unitSystem, t]);
 
+  // FAMILY: blood glucose field in the unit the meter shows
+  const FIELD_CONFIGS = useMemo(
+    () => ({
+      ...UPSTREAM_FIELD_CONFIGS,
+      blood_glucose: glucoseFieldConfig(
+        UPSTREAM_FIELD_CONFIGS.blood_glucose,
+        glucoseUnit,
+        t
+      ),
+    }),
+    [UPSTREAM_FIELD_CONFIGS, glucoseUnit, t]
+  );
+
   // Form state
   const [formData, setFormData] = useState({
     patient_id: patientId || '',
@@ -519,7 +541,9 @@ const VitalsForm = ({
           : '',
         respiratory_rate: vitals.respiratory_rate || '',
         oxygen_saturation: vitals.oxygen_saturation || '',
-        blood_glucose: vitals.blood_glucose || '',
+        blood_glucose: vitals.blood_glucose
+          ? fromMgdl(vitals.blood_glucose, glucoseUnit) // FAMILY
+          : '',
         a1c: vitals.a1c || '',
         glucose_context: vitals.glucose_context || '',
         pain_scale: vitals.pain_scale || '',
@@ -531,6 +555,9 @@ const VitalsForm = ({
       // Sync manual datetime text input
       setManualDateTimeText(formatDateTimeInput(recordedDate, false));
     }
+    // FAMILY: switching the glucose unit converts the typed value itself;
+    // reloading the record here would throw away unsaved edits
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     vitals,
     isEdit,
@@ -754,7 +781,7 @@ const VitalsForm = ({
           ? parseInt(formData.oxygen_saturation)
           : null,
         blood_glucose: formData.blood_glucose
-          ? parseFloat(formData.blood_glucose)
+          ? toMgdl(parseFloat(formData.blood_glucose), glucoseUnit) // FAMILY
           : null,
         a1c: formData.a1c ? parseFloat(formData.a1c) : null,
         glucose_context: formData.glucose_context || null,
@@ -1074,7 +1101,23 @@ const VitalsForm = ({
                   <Grid.Col span={6}>
                     {renderField('oxygen_saturation')}
                   </Grid.Col>
-                  <Grid.Col span={6}>{renderField('blood_glucose')}</Grid.Col>
+                  <Grid.Col span={6}>
+                    {renderField('blood_glucose')}
+                    {/* FAMILY: unit the meter shows */}
+                    <GlucoseUnitSwitch
+                      value={glucoseUnit}
+                      onChange={next => {
+                        const typed = parseFloat(formData.blood_glucose);
+                        if (!Number.isNaN(typed)) {
+                          handleInputChange(
+                            'blood_glucose',
+                            fromMgdl(toMgdl(typed, glucoseUnit), next)
+                          );
+                        }
+                        setGlucoseUnit(next);
+                      }}
+                    />
+                  </Grid.Col>
                   <Grid.Col span={6}>{renderField('a1c')}</Grid.Col>
                   <Grid.Col span={6}>
                     <Select
