@@ -46,6 +46,7 @@ import {
 } from '../../../constants/equipmentConstants';
 import { useNestedDialog } from '../../../hooks/useNestedDialog';
 import { useTreatmentInlineCreate } from '../../../hooks/useTreatmentInlineCreate';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const INITIAL_RELATIONSHIP_STATE = {
   equipment_ids: [],
@@ -349,12 +350,12 @@ function TreatmentEquipmentRelationships({
 
   const handleDeleteRelationship = async relationshipId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'messages.confirmRemoveEquipmentRelationship',
           'Are you sure you want to remove this equipment link?'
         )
-      )
+      ))
     ) {
       return;
     }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useApi } from './useApi.js';
 import logger from '../services/logger';
+import confirmDialog from '../family/confirmDialog'; // FAMILY: app-styled confirm
 
 export const useAdminData = config => {
   const {
@@ -148,9 +149,9 @@ export const useAdminData = config => {
       const config = configRef.current;
 
       if (
-        !window.confirm(
+        !(await confirmDialog(
           `Are you sure you want to delete this ${config.entityName}?`
-        )
+        ))
       ) {
         return false;
       }

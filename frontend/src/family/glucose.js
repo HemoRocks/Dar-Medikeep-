@@ -80,7 +80,10 @@ export function glucoseFieldConfig(config, unit, t) {
       },
       max: {
         value: 44.4,
-        message: t('family:glucose.max', 'Blood glucose cannot exceed 44.4 mmol/L'),
+        message: t(
+          'family:glucose.max',
+          'Blood glucose cannot exceed 44.4 mmol/L'
+        ),
       },
     },
   };

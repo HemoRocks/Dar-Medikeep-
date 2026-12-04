@@ -20,6 +20,7 @@ import EmptyState from '../../shared/EmptyState';
 import MedicalPageLoading from '../../shared/MedicalPageLoading';
 import PracticeEditModal from './PracticeEditModal';
 import frontendLogger from '../../../services/frontendLogger';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const PracticesList = ({ onPracticeSaved }) => {
   const { t } = useTranslation(['common', 'shared']);
@@ -66,9 +67,9 @@ const PracticesList = ({ onPracticeSaved }) => {
   const handleDeletePractice = useCallback(
     async practice => {
       if (
-        !window.confirm(
+        !(await confirmDialog(
           t('practitioners.practices.deleteConfirm', { name: practice.name })
-        )
+        ))
       ) {
         return;
       }

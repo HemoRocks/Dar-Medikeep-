@@ -15,6 +15,12 @@ import TwoFactorChallenge from '../../components/auth/TwoFactorChallenge';
 import { LOW_BACKUP_CODES } from '../../constants/twoFactor';
 import styles from '../../styles/pages/Login.module.css';
 import AppName from '../../family/AppName'; // FAMILY
+// FAMILY: passkeys, keep me signed in, password saving
+import {
+  KeepSignedInBox,
+  PasskeySignIn,
+  savePassword,
+} from '../../family/LoginExtras';
 
 /**
  * Copy for each `reason` the redirect helper can attach.
@@ -345,6 +351,7 @@ const Login = () => {
     try {
       const result = await login(formData);
       if (result.success && result.mfaRequired) {
+        savePassword(formData.username, formData.password); // FAMILY
         setFormData(prev => ({ ...prev, password: '' }));
         setChallenge({
           ticket: result.mfaTicket,
@@ -352,6 +359,7 @@ const Login = () => {
           rememberDeviceDays: result.rememberDeviceDays,
         });
       } else if (result.success) {
+        savePassword(formData.username, formData.password); // FAMILY
         await finishSignIn(result);
       } else {
         notifyError('notifications:toasts.auth.loginFailed');
@@ -470,6 +478,10 @@ const Login = () => {
                   value={formData.username}
                   onChange={handleChange}
                   placeholder={t('login.usernamePlaceholder')}
+                  autoComplete="username webauthn" // FAMILY: autofill + passkeys
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   required
                   disabled={isLoading}
                 />
@@ -489,6 +501,7 @@ const Login = () => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder={t('login.passwordPlaceholder')}
+                  autoComplete="current-password" // FAMILY: password autofill
                   required
                   disabled={isLoading}
                 />
@@ -518,6 +531,8 @@ const Login = () => {
               </div>
             </div>
 
+            <KeepSignedInBox /> {/* FAMILY */}
+
             <button
               type="submit"
               disabled={isLoading}
@@ -526,6 +541,11 @@ const Login = () => {
               {isLoading ? t('login.submitting') : t('login.submit')}
             </button>
           </form>
+        )}
+
+        {/* FAMILY: passkey sign-in */}
+        {passwordFormVisible && !challenge && (
+          <PasskeySignIn onSignedIn={finishSignIn} formVisible />
         )}
 
         {/* Config-fetch failed -- show retry instead of silently hiding SSO */}

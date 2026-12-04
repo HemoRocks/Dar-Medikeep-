@@ -49,6 +49,7 @@ import { useSubDialog } from '../../../contexts/SubDialogContext';
 import NotesField from '../../shared/NotesField';
 import FormErrorPopup from '../../shared/FormErrorPopup';
 import RecordForm from '../../shared/RecordForm';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const EMPTY_PENDING_RELATIONSHIPS = {
   medications: [],
@@ -443,7 +444,7 @@ const TreatmentFormWrapper = ({
                         </Text>
                         <SegmentedControl
                           value={formData.mode || 'simple'}
-                          onChange={value => {
+                          onChange={async value => {
                             // Simple mode has no Medications tab, so medications linked
                             // to the treatment would stay linked without being shown
                             if (
@@ -464,12 +465,12 @@ const TreatmentFormWrapper = ({
                                 return;
                               }
                               if (
-                                !window.confirm(
+                                !(await confirmDialog(
                                   t(
                                     'treatments.mode.confirmSimpleDropsMedications',
                                     'Simple mode does not link medications. Switch to Simple and remove the medications you selected?'
                                   )
-                                )
+                                ))
                               ) {
                                 return;
                               }

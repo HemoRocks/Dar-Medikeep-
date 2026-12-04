@@ -14,7 +14,7 @@ import {
   Button,
   Group,
   Select,
-  TextInput,
+  // FAMILY: TextInput no longer used (dates use DateInput)
   Checkbox,
   Alert,
   Loader,
@@ -33,6 +33,7 @@ import {
 } from '@tabler/icons-react';
 import { PageHeader } from '../components';
 import { exportService } from '../services/exportService';
+import { DateInput } from '../components/adapters/DateInput'; // FAMILY
 
 // The backend's export scope value doesn't always match the shared:categories
 // locale key for that data type; list the exceptions here.
@@ -492,27 +493,29 @@ const ExportPage = () => {
 
             {/* Date Range */}
             <Group grow>
-              <TextInput
-                type="date"
+              {/* FAMILY: app date picker instead of the browser's */}
+              <DateInput
                 label={t('export.configuration.dateRange.startDate')}
-                value={exportConfig.startDate}
-                onChange={e =>
+                value={exportConfig.startDate || null}
+                onChange={value =>
                   setExportConfig(prev => ({
                     ...prev,
-                    startDate: e.target.value,
+                    startDate: value || '',
                   }))
                 }
+                clearable
               />
-              <TextInput
-                type="date"
+              {/* FAMILY: app date picker instead of the browser's */}
+              <DateInput
                 label={t('export.configuration.dateRange.endDate')}
-                value={exportConfig.endDate}
-                onChange={e =>
+                value={exportConfig.endDate || null}
+                onChange={value =>
                   setExportConfig(prev => ({
                     ...prev,
-                    endDate: e.target.value,
+                    endDate: value || '',
                   }))
                 }
+                clearable
               />
             </Group>
 

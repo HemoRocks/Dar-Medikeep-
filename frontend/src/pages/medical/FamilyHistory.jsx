@@ -51,6 +51,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { useTranslation } from 'react-i18next';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
 import { getUserFriendlyError } from '../../constants/errorMessages';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 // Removed style constants - now handled in extracted components
 
@@ -358,12 +359,12 @@ const FamilyHistory = () => {
 
   const handleDeleteMember = async memberId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'familyHistory.confirmations.deleteMember',
           'Are you sure you want to delete this family member?'
         )
-      )
+      ))
     ) {
       return;
     }
@@ -478,12 +479,12 @@ const FamilyHistory = () => {
 
   const handleDeleteCondition = async (familyMemberId, conditionId) => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'familyHistory.confirmations.deleteCondition',
           'Are you sure you want to delete this condition?'
         )
-      )
+      ))
     ) {
       return;
     }

@@ -40,6 +40,7 @@ import type {
   LinkUpdate,
   PurposeConfig,
 } from '../../types/encounterLinks';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const VISIT_PURPOSES: PurposeConfig = {
   options: PURPOSE_OPTIONS,
@@ -193,7 +194,7 @@ const LinkSection = ({
   };
 
   const handleRemove = async (row: LinkRow) => {
-    if (!window.confirm(t('common:visits.relationships.confirmRemove'))) return;
+    if (!(await confirmDialog(t('common:visits.relationships.confirmRemove')))) return;
     await run(() => onRemove(row), 'errors:relationships.deleteFailed');
   };
 

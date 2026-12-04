@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiService } from '../services/api';
 import logger from '../services/logger';
+import confirmDialog from '../family/confirmDialog'; // FAMILY: app-styled confirm
 
 /**
  * Configuration for different relationship types.
@@ -231,7 +232,7 @@ export function useTreatmentRelationships({
         `Are you sure you want to remove this ${config.entityName} link?`
       );
 
-      if (!window.confirm(confirmMessage || defaultMessage)) {
+      if (!(await confirmDialog(confirmMessage || defaultMessage))) {
         return;
       }
 

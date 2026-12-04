@@ -21,6 +21,7 @@ import PharmacyCard from '../../components/medical/pharmacy/PharmacyCard';
 import PharmacyViewModal from '../../components/medical/pharmacy/PharmacyViewModal';
 import PharmacyFormWrapper from '../../components/medical/pharmacy/PharmacyFormWrapper';
 import { getUserFriendlyError } from '../../constants/errorMessages';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const Pharmacies = () => {
   const { t } = useTranslation(['common', 'shared']);
@@ -197,11 +198,11 @@ const Pharmacies = () => {
 
   const handleDeletePharmacy = async pharmacyId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t('messages.confirmDeleteEntity', {
           entity: t('medical:entityNames.pharmacy'),
         })
-      )
+      ))
     ) {
       return;
     }

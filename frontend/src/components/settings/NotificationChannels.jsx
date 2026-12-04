@@ -7,6 +7,7 @@ import { notificationApi } from '../../services/api/notificationApi';
 import frontendLogger from '../../services/frontendLogger';
 import { notifySuccess, notifyError } from '../../utils/notifyTranslated';
 import '../../styles/components/NotificationChannels.css';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 /**
  * Channel type display names and icons
@@ -57,12 +58,12 @@ const NotificationChannels = ({
 
   const handleDeleteChannel = async channelId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'channels.deleteConfirm',
           'Are you sure you want to delete this channel?'
         )
-      )
+      ))
     ) {
       return;
     }

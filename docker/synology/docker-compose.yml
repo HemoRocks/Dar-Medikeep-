@@ -56,6 +56,12 @@ services:
       # refuses to start with "PGID 100 is already in use".
       PUID: 1026
       PGID: 1026
+      # Passkeys (sign in with Face ID / fingerprint) work only on the https
+      # address. Put your NAS's Tailscale address here (step 7 of the guide).
+      FAMILY_WEBAUTHN_RP_ID: CHANGE_ME_NAS_NAME.CHANGE_ME_TAILNET.ts.net
+      FAMILY_WEBAUTHN_ORIGINS: https://CHANGE_ME_NAS_NAME.CHANGE_ME_TAILNET.ts.net
+      # How long you stay signed in, in days (renewed while you use the app).
+      FAMILY_STAY_SIGNED_IN_DAYS: "30"
     volumes:
       - /volume1/docker/medikeep/uploads:/app/uploads
       - /volume1/docker/medikeep/backups:/app/backups

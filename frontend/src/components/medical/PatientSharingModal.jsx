@@ -43,6 +43,7 @@ import invitationApi from '../../services/api/invitationApi';
 import logger from '../../services/logger';
 import { useCacheManager } from '../../hooks/useGlobalData';
 import { useDateFormat } from '../../hooks/useDateFormat';
+import { DateTimePicker } from '@mantine/dates'; // FAMILY
 
 /**
  * Safely parse JSON string with error handling
@@ -640,29 +641,19 @@ const PatientSharingModal = ({ opened, onClose, patient, onShareUpdate }) => {
                 />
 
                 {formData.has_expiration && (
-                  <TextInput
-                    type="datetime-local"
+                  // FAMILY: app date and time picker instead of the browser's
+                  <DateTimePicker
                     label="Expires At"
                     placeholder="Select expiration date and time"
-                    value={
-                      formData.expires_at
-                        ? new Date(
-                            formData.expires_at -
-                              formData.expires_at.getTimezoneOffset() * 60000
-                          )
-                            .toISOString()
-                            .slice(0, 16)
-                        : ''
-                    }
-                    onChange={e =>
+                    value={formData.expires_at || null}
+                    onChange={value =>
                       setFormData({
                         ...formData,
-                        expires_at: e.target.value
-                          ? new Date(e.target.value)
-                          : null,
+                        expires_at: value ? new Date(value) : null,
                       })
                     }
-                    min={new Date().toISOString().slice(0, 16)}
+                    minDate={new Date()}
+                    clearable
                   />
                 )}
 

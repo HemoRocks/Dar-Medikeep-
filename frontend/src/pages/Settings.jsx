@@ -21,6 +21,7 @@ import HemoglobinUnitCard from '../components/settings/HemoglobinUnitCard';
 import NotificationSettings from '../components/settings/NotificationSettings';
 import ProfileSettings from '../components/settings/ProfileSettings';
 import TwoFactorSettings from '../components/settings/TwoFactorSettings';
+import PasskeySettings from '../family/PasskeySettings'; // FAMILY: passkeys
 import OtherSessionsSetting from '../components/settings/OtherSessionsSetting';
 import { useAuth } from '../contexts/AuthContext';
 import { useUserPreferences } from '../contexts/UserPreferencesContext';
@@ -584,6 +585,7 @@ const Settings = () => {
                 </div>
               </div>
 
+              <PasskeySettings /> {/* FAMILY */}
               <TwoFactorSettings sessionsRevision={sessionsRevision} />
               <OtherSessionsSetting
                 onSignedOut={() => setSessionsRevision(n => n + 1)}

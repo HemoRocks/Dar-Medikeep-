@@ -4,6 +4,7 @@ import { useApi } from './useApi.js';
 import { useCurrentPatient } from './useGlobalData';
 import { useAuth } from '../contexts/AuthContext';
 import logger from '../services/logger';
+import confirmDialog from '../family/confirmDialog'; // FAMILY: app-styled confirm
 
 export const useMedicalData = config => {
   const {
@@ -242,11 +243,11 @@ export const useMedicalData = config => {
   const deleteItem = useCallback(
     async id => {
       if (
-        !window.confirm(
+        !(await confirmDialog(
           t('messages.confirmDeleteEntity', {
             entity: entityLabel || entityName,
           })
-        )
+        ))
       ) {
         return false;
       }

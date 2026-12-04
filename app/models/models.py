@@ -50,3 +50,6 @@ from .enums import (  # noqa: F401  # pylint: disable=unused-import
     get_all_severity_levels,
     get_all_treatment_statuses,
 )
+
+# FAMILY: fork-only tables, so Alembic and create_all see them
+from app.family.passkey_models import FamilyPasskey  # noqa: E402,F401

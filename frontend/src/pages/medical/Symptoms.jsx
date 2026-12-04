@@ -51,6 +51,7 @@ import {
   createInitialSymptomFormData,
   validateSymptomForm,
 } from '../../utils/symptomFormUtils';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const Symptoms = () => {
   const { t } = useTranslation(['common', 'shared']);
@@ -359,12 +360,12 @@ const Symptoms = () => {
 
   const handleDeleteSymptom = async symptomId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'symptoms.confirmDeleteSymptom',
           'Are you sure you want to delete this symptom and all its occurrences?'
         )
-      )
+      ))
     ) {
       return;
     }

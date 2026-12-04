@@ -41,6 +41,7 @@ import { OCCURRENCE_SEVERITY_LABEL_KEYS } from '../../../utils/medicalFormFields
 import { usePagination } from '../../../hooks/usePagination';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const SymptomViewModal = ({
   navigate,
@@ -114,12 +115,12 @@ const SymptomViewModal = ({
 
   const handleDeleteOccurrence = async occurrenceId => {
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'symptoms.viewModal.confirmDeleteEpisode',
           'Are you sure you want to delete this episode?'
         )
-      )
+      ))
     ) {
       return;
     }

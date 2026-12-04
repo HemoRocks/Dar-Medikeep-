@@ -17,6 +17,7 @@ os.environ["DATABASE_URL"] = "sqlite:///test_database.db"  # File-based SQLite f
 os.environ["SECRET_KEY"] = "test-secret-key-for-testing-only"
 os.environ["LOG_LEVEL"] = "WARNING"  # Reduce log noise in tests
 os.environ["SKIP_MIGRATIONS"] = "true"  # Skip Alembic migrations for SQLite tests
+os.environ.setdefault("FAMILY_STAY_SIGNED_IN_DAYS", "0")  # FAMILY: upstream tests expect upstream token lifetimes
 
 import pytest
 import pytest_asyncio

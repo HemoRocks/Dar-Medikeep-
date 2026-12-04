@@ -86,6 +86,10 @@ app = FastAPI(
 
 # Add middleware stack (execution order is reverse of registration)
 # RequestIDMiddleware first - adds unique ID to all requests for tracing
+# FAMILY: renew the session cookie while the app is used (stay signed in)
+from app.family.session_renewal import SessionRenewalMiddleware  # noqa: E402
+
+app.add_middleware(SessionRenewalMiddleware)
 app.add_middleware(RequestIDMiddleware)
 app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(ActivityTrackingMiddleware)

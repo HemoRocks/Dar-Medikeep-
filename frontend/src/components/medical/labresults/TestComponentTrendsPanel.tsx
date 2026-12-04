@@ -49,6 +49,7 @@ import { useDateFormat } from '../../../hooks/useDateFormat';
 import TestComponentTrendChart from './TestComponentTrendChart';
 import TestComponentTrendTable from './TestComponentTrendTable';
 import TestComponentEditModal from './TestComponentEditModal';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 interface TestComponentTrendsPanelProps {
   opened: boolean;
@@ -302,12 +303,12 @@ const TestComponentTrendsPanel: React.FC<TestComponentTrendsPanelProps> = ({
       return;
     }
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'labresults:testComponents.confirmDelete',
           'Are you sure you want to delete this test result? This action cannot be undone.'
         )
-      )
+      ))
     ) {
       return;
     }

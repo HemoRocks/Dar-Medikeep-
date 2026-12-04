@@ -45,6 +45,7 @@ import {
 } from '../../../services/api/labTestComponentApi';
 import { useCurrentPatient } from '../../../hooks/useGlobalData';
 import logger from '../../../services/logger';
+import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 interface TestComponentsTabProps {
   labResultId: number;
@@ -227,12 +228,12 @@ const TestComponentsTab: React.FC<TestComponentsTabProps> = ({
   const handleComponentDelete = useCallback(
     async (component: LabTestComponent) => {
       if (
-        !window.confirm(
+        !(await confirmDialog(
           t(
             'labresults:testComponents.confirmDelete',
             'Are you sure you want to delete this test result? This action cannot be undone.'
           )
-        )
+        ))
       ) {
         return;
       }

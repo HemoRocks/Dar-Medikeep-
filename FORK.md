@@ -104,8 +104,17 @@ in some formats.
 
 ## Docker image
 
-The *Family image* workflow builds `ghcr.io/hemorocks/medikeep-family` on every
-push to `family` (tags `latest` and `sha-<commit>`, linux/amd64).
+Images are built and pushed from the PC, not GitHub Actions (the free
+Actions minutes ran out). With Docker Desktop running, from the repo root:
+
+```powershell
+.\scriptsamilyuild-image.ps1          # build, then push latest and sha-<commit>
+.\scriptsamilyuild-image.ps1 -NoPush  # build only
+```
+
+Pushing uses the GitHub CLI's login; it needs the `write:packages` scope once:
+`gh auth refresh -s write:packages`. The *Family image* workflow still exists
+but only runs when started by hand (Actions > Family image > Run workflow).
 Upstream's own workflows are disabled in this fork so they don't run or email.
 
 The package is private by default. Either make it public
@@ -183,3 +192,26 @@ PDFs set words so close that the default reads "TOTALPROTEIN".
 on the dashboard (phones only, hidden for 30 days after "Not now"). A real
 install button needs HTTPS; over plain http it explains the browser menu steps.
 
+## Passkeys and staying signed in
+
+- `app/family/passkeys.py` (+ `passkey_models.py`, migration `a7c3d9e1b5f2`)
+  adds passkey sign-in with py_webauthn. Passkeys are discoverable, so the
+  sign-in page offers them in the username box (`autocomplete="username
+  webauthn"`) or with a button (`frontend/src/family/LoginExtras.jsx`). They
+  are added in Settings > Security (`family/PasskeySettings.jsx`). The
+  relying party comes from `FAMILY_WEBAUTHN_RP_ID` / `FAMILY_WEBAUTHN_ORIGINS`,
+  or from the browser's address when it matches the request's host.
+- `app/family/session_renewal.py`: sessions last `FAMILY_STAY_SIGNED_IN_DAYS`
+  (30) and the cookie is renewed past half its life. `0` restores upstream's
+  lifetimes (the test suite sets that in `tests/conftest.py`). The sign-in
+  page has "Keep me signed in" (on by default); when it is off, the upstream
+  inactivity sign-out applies.
+- Password fields carry `autocomplete` hints so password managers fill them.
+
+## App-styled dialogs and dropdowns
+
+No native `window.confirm`, `<select>` or date inputs: use
+`family/confirmDialog.js` (`if (!(await confirmDialog(text))) return;`),
+`family/DarSelect.jsx` for selects, and Mantine date pickers. Under vitest
+`confirmDialog` falls back to `window.confirm`, so upstream tests that stub it
+still work.

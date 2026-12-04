@@ -70,7 +70,8 @@ export default function BottomTabBar() {
     <nav className="dar-tabbar" aria-label={t('nav.tabBar')}>
       {TABS.map(({ id, path, icon: Icon, labelKey }) => {
         const active =
-          location.pathname === path || location.pathname.startsWith(`${path}/`);
+          location.pathname === path ||
+          location.pathname.startsWith(`${path}/`);
         return (
           <button
             key={id}

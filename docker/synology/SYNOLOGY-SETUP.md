@@ -118,7 +118,21 @@ one for free, with a real certificate:
    and keep it connected. Open the https address in Chrome (Android) or
    Safari (iPhone); the app now offers to install.
 
-The old `http://192.168.1.168:8005` address keeps working at home. To undo:
+### Passkeys (Face ID / fingerprint sign-in)
+
+Passkeys only work on the https address. In the project's YAML put that
+address in `FAMILY_WEBAUTHN_RP_ID` (just the name, like
+`<nas-name>.<tailnet>.ts.net`) and in `FAMILY_WEBAUTHN_ORIGINS` (with
+`https://` in front), then **Stop** and **Build** the project. Each person
+then opens **Settings > Security > Add a passkey on this device** once on
+each phone or laptop. On the sign-in page the phone offers the passkey in
+the username box, or under **Sign in with a passkey**.
+
+A passkey belongs to the address it was made on: if the https address ever
+changes, add the passkeys again.
+
+The old `http://192.168.1.168:8005` address keeps working at home (with a
+password; passkeys need https). To undo:
 `sudo /var/packages/Tailscale/target/bin/tailscale serve --https=443 off`.
 
 **Or Synology VPN Server:** install **VPN Server**, enable WireGuard or

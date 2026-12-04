@@ -47,6 +47,7 @@ import PractitionerFormWrapper from '../../components/medical/practitioners/Prac
 import { getUserFriendlyError } from '../../constants/errorMessages';
 import PracticeEditModal from '../../components/medical/practitioners/PracticeEditModal';
 import PracticesList from '../../components/medical/practitioners/PracticesList';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const Practitioners = () => {
   const { t } = useTranslation(['common', 'shared']);
@@ -172,11 +173,11 @@ const Practitioners = () => {
 
   const handleDeletePractitioner = async practitionerId => {
     if (
-      window.confirm(
+      (await confirmDialog(
         t('messages.confirmDeleteEntity', {
           entity: t('medical:entityNames.practitioner'),
         })
-      )
+      ))
     ) {
       try {
         await apiService.deletePractitioner(practitionerId);

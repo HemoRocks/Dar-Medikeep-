@@ -1,3 +1,9 @@
+// FAMILY: keep me signed in
+import {
+  idleSinceLastVisit,
+  keepSignedIn,
+  rememberActivity,
+} from '../family/keepSignedIn';
 import React, {
   createContext,
   useContext,
@@ -254,6 +260,18 @@ export function AuthProvider({ children }) {
           });
         }
 
+        // FAMILY: "keep me signed in" off and away longer than the timeout
+        if (idleSinceLastVisit(sessionTimeoutMinutes)) {
+          try {
+            await authService.logout();
+          } catch {
+            // the session may already be gone
+          }
+          endSession('session_expired');
+          return;
+        }
+        rememberActivity();
+
         dispatch({
           type: AUTH_ACTIONS.LOGIN_SUCCESS,
           payload: { user, sessionTimeoutMinutes, mustChangePassword },
@@ -306,6 +324,9 @@ export function AuthProvider({ children }) {
     const { SESSION_CHECK_INTERVAL } = getActivityConfig();
 
     const activityTimer = setInterval(async () => {
+      // FAMILY: no inactivity sign-out with "keep me signed in"
+      rememberActivity(lastActivityRef.current);
+      if (keepSignedIn()) return;
       const idle = Date.now() - lastActivityRef.current;
       const timeoutMs = (sessionTimeoutRef.current || 120) * 60 * 1000;
 
@@ -420,6 +441,17 @@ export function AuthProvider({ children }) {
       });
       return { success: false, error: error.message, errorCode: null };
     }
+  };
+
+  // FAMILY: finish a passkey sign-in (family/passkeys.js) the way two-factor does
+  const completePasskeyLogin = loginResponse => {
+    const result = authService.buildLoginResult(loginResponse);
+    if (!result.success) return result;
+    return establishSession({
+      user: result.user,
+      sessionTimeoutMinutes: result.sessionTimeoutMinutes,
+      mustChangePassword: result.mustChangePassword,
+    });
   };
 
   // Auth Actions - handles both username/password credentials and SSO user object.
@@ -623,6 +655,7 @@ export function AuthProvider({ children }) {
     // Actions
     login,
     completeTwoFactorLogin,
+    completePasskeyLogin, // FAMILY
     logout,
     updateActivity,
     clearError,

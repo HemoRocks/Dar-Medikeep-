@@ -79,6 +79,7 @@ import {
   GLUCOSE_DEFAULT_MANTINE_COLOR,
 } from './vitals/types';
 import { MMOL, fromMgdl, glucoseDisplay } from '../../family/glucose'; // FAMILY
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const PAGE_SIZE_OPTIONS = [
   { value: '10', label: '10' },
@@ -228,11 +229,11 @@ const VitalsList = ({
   const handleDelete = async (vitalsId, skipConfirm = false) => {
     if (
       !skipConfirm &&
-      !window.confirm(
+      !(await confirmDialog(
         t('messages.confirmDeleteEntity', {
           entity: t('medical:entityNames.vitals'),
         })
-      )
+      ))
     ) {
       return;
     }
@@ -1068,13 +1069,13 @@ const VitalsList = ({
     const d = new Date(item.date);
     const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     if (
-      !window.confirm(
+      !(await confirmDialog(
         t(
           'shared:labels.deleteAllCountImportedReadingsForThisDay',
           'Delete all {{count}} imported readings for this day?',
           { count: item.count }
         )
-      )
+      ))
     ) {
       return;
     }

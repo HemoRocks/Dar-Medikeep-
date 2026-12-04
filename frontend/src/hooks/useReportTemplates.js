@@ -3,6 +3,7 @@ import { useApi } from './useApi.js';
 import { apiService } from '../services/api/index.js';
 import { notifications } from '@mantine/notifications';
 import logger from '../services/logger';
+import confirmDialog from '../family/confirmDialog'; // FAMILY: app-styled confirm
 
 /**
  * Custom hook for managing report templates
@@ -321,9 +322,9 @@ export const useReportTemplates = () => {
   const deleteTemplate = useCallback(
     async (templateId, templateName) => {
       if (
-        !window.confirm(
+        !(await confirmDialog(
           `Are you sure you want to delete the template "${templateName}"? This action cannot be undone.`
-        )
+        ))
       ) {
         return false;
       }

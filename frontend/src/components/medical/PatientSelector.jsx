@@ -56,6 +56,7 @@ import logger from '../../services/logger';
 import PatientForm from './PatientForm';
 import PatientSharingModal from './PatientSharingModal';
 import PatientAvatar from '../shared/PatientAvatar';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const PatientSelector = ({
   onPatientChange,
@@ -457,9 +458,9 @@ const PatientSelector = ({
     }
 
     if (
-      !window.confirm(
+      !(await confirmDialog(
         `Are you sure you want to delete ${patient.first_name} ${patient.last_name}? This action cannot be undone and will delete all medical records for this patient.`
-      )
+      ))
     ) {
       return;
     }
@@ -571,9 +572,9 @@ const PatientSelector = ({
     }
 
     if (
-      !window.confirm(
+      !(await confirmDialog(
         `Are you sure you want to remove access to ${patient.first_name} ${patient.last_name}? This patient will no longer appear in your patient list.`
-      )
+      ))
     ) {
       return;
     }

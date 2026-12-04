@@ -4,12 +4,9 @@
 
 name: Family image
 
+# Manual only: images are normally built and pushed from the PC with
+# scripts/family/build-image.ps1 to save GitHub Actions minutes.
 on:
-  push:
-    branches: [family]
-    paths-ignore:
-      - 'FORK.md'
-      - 'docs/**'
   workflow_dispatch:
 
 concurrency:

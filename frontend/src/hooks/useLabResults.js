@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { useMedicalData } from './useMedicalData';
 import { apiService } from '../services/api/index.js';
 import { useApi } from './useApi.js';
+import confirmDialog from '../family/confirmDialog'; // FAMILY: app-styled confirm
 
 export const useLabResults = () => {
   const [selectedLabResult, setSelectedLabResult] = useState(null);
@@ -84,7 +85,7 @@ export const useLabResults = () => {
 
   const deleteFile = useCallback(
     async (fileId, labResultId) => {
-      if (!window.confirm('Are you sure you want to delete this file?')) {
+      if (!(await confirmDialog('Are you sure you want to delete this file?'))) {
         return false;
       }
       const result = await execute(

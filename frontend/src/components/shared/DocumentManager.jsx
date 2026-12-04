@@ -48,6 +48,7 @@ import StorageBackendSelector from './StorageBackendSelector';
 import useDocumentManagerCore from './DocumentManagerCore';
 import LinkPaperlessDocumentModal from './LinkPaperlessDocumentModal';
 import LinkPapraDocumentModal from './LinkPapraDocumentModal';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const DocumentManager = ({
   entityType,
@@ -641,7 +642,7 @@ const DocumentManager = ({
       ? 'Are you sure you want to unlink this document? It will remain in Paperless.'
       : 'Are you sure you want to delete this file?';
 
-    if (!window.confirm(confirmMessage)) {
+    if (!(await confirmDialog(confirmMessage))) {
       return;
     }
 

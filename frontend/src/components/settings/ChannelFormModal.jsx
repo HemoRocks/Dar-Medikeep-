@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { Modal, Button } from '../ui';
 import '../../styles/components/ChannelFormModal.css';
+import DarSelect from '../../family/DarSelect'; // FAMILY
 
 /**
  * Channel types with their configuration fields
@@ -385,16 +386,13 @@ const ChannelFormModal = ({ isOpen, onClose, onSave, channel }) => {
         return (
           <div key={field.name} className="form-group">
             <label>{field.label}</label>
-            <select
+            {/* FAMILY: app dropdown instead of the browser's */}
+            <DarSelect
               value={value || field.defaultValue || ''}
               onChange={e => handleConfigChange(field.name, e.target.value)}
-            >
-              {field.options.map(opt => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
+              options={field.options}
+              aria-label={field.label}
+            />
             {error && <span className="field-error">{error}</span>}
           </div>
         );
@@ -465,17 +463,14 @@ const ChannelFormModal = ({ isOpen, onClose, onSave, channel }) => {
         {!isEditing && (
           <div className="form-group">
             <label>{t('channels.fields.type', 'Channel Type')}</label>
-            <select
+            {/* FAMILY: app dropdown instead of the browser's */}
+            <DarSelect
               name="channel_type"
               value={formData.channel_type}
               onChange={handleChannelTypeChange}
-            >
-              {CHANNEL_TYPES.map(type => (
-                <option key={type.value} value={type.value}>
-                  {type.label}
-                </option>
-              ))}
-            </select>
+              options={CHANNEL_TYPES}
+              aria-label={t('channels.fields.type', 'Channel Type')}
+            />
           </div>
         )}
 

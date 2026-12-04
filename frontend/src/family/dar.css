@@ -1201,3 +1201,80 @@ img[src$='medikeep.svg'] {
     align-items: center !important;
   }
 }
+
+/* ---------- Confirm dialog (family/confirmDialog.js) ---------- */
+.dar-confirm p {
+  white-space: pre-line;
+}
+
+.dar-confirm .dar-confirm-danger {
+  background: var(--dar-alert-fg);
+  color: var(--dar-surface);
+}
+
+/* ---------- Sign-in page: keep signed in, passkey ---------- */
+.dar-keep-signed-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 16px;
+  font-size: 16px;
+  color: var(--dar-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dar-keep-signed-in input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--dar-accent);
+  flex: 0 0 auto;
+}
+
+.dar-passkey-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 0 20px !important;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+  font: 600 16px/1.2 var(--dar-font-ui) !important;
+  cursor: pointer;
+}
+
+.dar-passkey-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.dar-passkey-btn:focus-visible {
+  outline: 2px solid var(--dar-accent);
+  outline-offset: 2px;
+}
+
+/* Passkeys in Settings: on a phone the add button takes the full width and
+   its label may wrap, instead of running off the card. */
+@media (max-width: 768px) {
+  .dar-passkeys .settings-option-control,
+  .dar-passkeys .settings-option-control .mantine-Button-root {
+    width: 100%;
+    max-width: 100%;
+  }
+  .dar-passkeys .mantine-Button-root {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .dar-passkeys .mantine-Button-label {
+    white-space: normal;
+    text-align: start;
+  }
+}

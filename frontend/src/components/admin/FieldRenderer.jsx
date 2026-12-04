@@ -8,6 +8,7 @@ import {
 } from '../../constants/validationConstants';
 import { MEDICATION_TYPE_OPTIONS } from '../../constants/medicationTypes';
 import SpecialtySelect from './SpecialtySelect';
+import DarSelect from '../../family/DarSelect'; // FAMILY
 
 /**
  * FieldRenderer Component
@@ -217,18 +218,15 @@ const FieldRenderer = ({
   // Special handling for medication_type field
   if (field.name === 'medication_type' && modelName === 'medication') {
     return (
-      <select
+      // FAMILY: app dropdown instead of the browser's
+      <DarSelect
         value={value || 'prescription'}
         onChange={e => onFieldChange(field.name, e.target.value)}
         className={`field-input ${hasError ? 'error' : ''}`}
         disabled={saving}
-      >
-        {MEDICATION_TYPE_OPTIONS.map(option => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+        options={MEDICATION_TYPE_OPTIONS}
+        aria-label={field.name}
+      />
     );
   }
 
@@ -244,21 +242,23 @@ const FieldRenderer = ({
   switch (field.type) {
     case 'boolean':
       return (
-        <select
-          {...commonProps}
-          value={value === null ? '' : String(value)}
+        // FAMILY: app dropdown instead of the browser's
+        <DarSelect
+          className={commonProps.className}
+          disabled={commonProps.disabled}
+          value={value === null || value === undefined ? '' : String(value)}
           onChange={e => {
             const val =
               e.target.value === '' ? null : e.target.value === 'true';
             onFieldChange(field.name, val);
           }}
-        >
-          <option value="">
-            {t('fieldRenderer.selectDefault', '-- Select --')}
-          </option>
-          <option value="true">{t('common:labels.yes', 'Yes')}</option>
-          <option value="false">{t('common:labels.no', 'No')}</option>
-        </select>
+          options={[
+            { value: '', label: t('fieldRenderer.selectDefault', '-- Select --') },
+            { value: 'true', label: t('common:labels.yes', 'Yes') },
+            { value: 'false', label: t('common:labels.no', 'No') },
+          ]}
+          aria-label={field.name}
+        />
       );
 
     case 'datetime':
@@ -318,19 +318,28 @@ const FieldRenderer = ({
       // Check if field has predefined choices (for dropdowns)
       if (field.choices && field.choices.length > 0) {
         return (
-          <select {...commonProps}>
-            <option value="">
-              {t('fieldRenderer.selectField', '-- Select {{field}} --', {
-                field: field.name,
-              })}
-            </option>
-            {field.choices.map(choice => (
-              <option key={choice} value={choice}>
-                {choice.charAt(0).toUpperCase() +
-                  choice.slice(1).replace(/[-_]/g, ' ')}
-              </option>
-            ))}
-          </select>
+          // FAMILY: app dropdown instead of the browser's
+          <DarSelect
+            className={commonProps.className}
+            disabled={commonProps.disabled}
+            value={value || ''}
+            onChange={e => onFieldChange(field.name, e.target.value)}
+            options={[
+              {
+                value: '',
+                label: t('fieldRenderer.selectField', '-- Select {{field}} --', {
+                  field: field.name,
+                }),
+              },
+              ...field.choices.map(choice => ({
+                value: choice,
+                label:
+                  choice.charAt(0).toUpperCase() +
+                  choice.slice(1).replace(/[-_]/g, ' '),
+              })),
+            ]}
+            aria-label={field.name}
+          />
         );
       }
 

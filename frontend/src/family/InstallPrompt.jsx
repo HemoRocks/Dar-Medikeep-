@@ -125,7 +125,11 @@ export default function InstallPrompt() {
         {how || <p className="dar-install-how">{t('install.why')}</p>}
         <div className="dar-install-actions">
           {canInstall && (
-            <button type="button" className="dar-install-primary" onClick={install}>
+            <button
+              type="button"
+              className="dar-install-primary"
+              onClick={install}
+            >
               {t('install.add')}
             </button>
           )}

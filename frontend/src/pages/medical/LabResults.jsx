@@ -44,6 +44,7 @@ import { IconFileUpload, IconTable, IconLayoutGrid } from '@tabler/icons-react';
 import LabResultsComponentTable from '../../components/medical/labresults/LabResultsComponentTable';
 import TestComponentEditModal from '../../components/medical/labresults/TestComponentEditModal';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
+import confirmDialog from '../../family/confirmDialog'; // FAMILY: app-styled confirm
 
 const COMPONENT_STATUS_PRIORITY = ['critical', 'abnormal', 'high', 'low', 'borderline', 'normal'];
 
@@ -582,12 +583,12 @@ const LabResults = () => {
   const handleDeleteComponentFromTable = useCallback(
     async comp => {
       if (
-        !window.confirm(
+        !(await confirmDialog(
           t(
             'labresults:testComponents.confirmDelete',
             'Are you sure you want to delete this test result? This action cannot be undone.'
           )
-        )
+        ))
       ) {
         return false;
       }
@@ -1058,11 +1059,11 @@ const LabResults = () => {
   // The quick dialog stays mounted in the background when hidden, so no guard is
   // needed switching in that direction.
   const handleAdvancedModeToggle = useCallback(
-    checked => {
+    async checked => {
       if (
         !checked &&
         hasUnsavedAdvancedFormData() &&
-        !window.confirm(t('labresults:messages.confirmDiscardAdvancedForm'))
+        !(await confirmDialog(t('labresults:messages.confirmDiscardAdvancedForm')))
       ) {
         return;
       }
@@ -1086,10 +1087,10 @@ const LabResults = () => {
 
   // Abandons the advanced create form (confirming first if there's anything to
   // lose) and opens the separate Quick PDF Import flow instead.
-  const handleSwitchToQuickImport = useCallback(() => {
+  const handleSwitchToQuickImport = useCallback(async () => {
     if (
       hasUnsavedAdvancedFormData() &&
-      !window.confirm(t('labresults:messages.confirmDiscardAdvancedForm'))
+      !(await confirmDialog(t('labresults:messages.confirmDiscardAdvancedForm')))
     ) {
       return;
     }

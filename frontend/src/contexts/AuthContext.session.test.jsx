@@ -136,6 +136,10 @@ describe('AuthContext session teardown', () => {
       const user = userEvent.setup({
         advanceTimers: vi.advanceTimersByTime.bind(vi),
       });
+      // FAMILY: the inactivity sign-out only runs with "keep me signed in" off
+      localStorage.getItem.mockImplementation(key =>
+        key === 'dar-keep-signed-in' ? 'false' : null
+      );
       await renderHarness();
       await signIn(user);
 
@@ -151,6 +155,7 @@ describe('AuthContext session teardown', () => {
       );
       expect(screen.getByTestId('authenticated')).toHaveTextContent('false');
     } finally {
+      localStorage.getItem.mockReset(); // FAMILY
       vi.useRealTimers();
     }
   });

@@ -160,6 +160,7 @@ const ForceChangePassword = () => {
                 type="password"
                 id="currentPassword"
                 name="currentPassword"
+                autoComplete="current-password" // FAMILY: password managers
                 value={passwordData.currentPassword}
                 onChange={handleChange}
                 required
@@ -178,6 +179,7 @@ const ForceChangePassword = () => {
                 type="password"
                 id="newPassword"
                 name="newPassword"
+                autoComplete="new-password" // FAMILY: password managers
                 value={passwordData.newPassword}
                 onChange={handleChange}
                 required
@@ -199,6 +201,7 @@ const ForceChangePassword = () => {
                 type="password"
                 id="confirmPassword"
                 name="confirmPassword"
+                autoComplete="new-password" // FAMILY: password managers
                 value={passwordData.confirmPassword}
                 onChange={handleChange}
                 required

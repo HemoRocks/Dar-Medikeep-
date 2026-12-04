@@ -201,3 +201,10 @@ api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
 api_router.include_router(
     notifications.router, prefix="/notifications", tags=["notifications"]
 )
+
+# FAMILY: passkey sign-in (app/family/passkeys.py)
+from app.family import passkeys as family_passkeys  # noqa: E402
+
+api_router.include_router(
+    family_passkeys.router, prefix="/family/passkeys", tags=["family"]
+)

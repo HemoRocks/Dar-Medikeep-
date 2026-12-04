@@ -420,8 +420,9 @@ describe('TreatmentFormWrapper - Visits tab in both modes', () => {
       // Confirming switches to Simple and drops the medications, but keeps the visit
       fireEvent.click(screen.getByText('Simple'));
       expect(confirmSpy).toHaveBeenCalledTimes(2);
+      // FAMILY: the confirm answer arrives asynchronously (family/confirmDialog.js)
       expect(
-        screen.getByText('Basic tracking with schedule and dosage')
+        await screen.findByText('Basic tracking with schedule and dosage')
       ).toBeInTheDocument();
 
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);

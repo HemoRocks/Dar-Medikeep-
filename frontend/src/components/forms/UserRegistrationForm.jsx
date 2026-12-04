@@ -6,6 +6,7 @@ import { adminApiService } from '../../services/api/adminApi';
 import frontendLogger from '../../services/frontendLogger';
 import { Button, Checkbox, Select } from '../ui';
 import styles from './UserRegistrationForm.module.css';
+import DarSelect from '../../family/DarSelect'; // FAMILY
 
 const UserRegistrationForm = ({
   onSuccess,
@@ -324,6 +325,7 @@ const UserRegistrationForm = ({
           type="password"
           id="password"
           name="password"
+          autoComplete="new-password" // FAMILY: password managers
           value={formData.password}
           onChange={handleChange}
           required
@@ -379,17 +381,19 @@ const UserRegistrationForm = ({
       {isAdminContext && (
         <div className={styles.formGroup}>
           <label htmlFor="role">{t('shared:labels.role', 'Role')} *</label>
-          <select
+          {/* FAMILY: app dropdown instead of the browser's */}
+          <DarSelect
             id="role"
             name="role"
             value={formData.role}
             onChange={handleChange}
             required
             disabled={isCreating}
-          >
-            <option value="user">{t('shared:labels.user', 'User')}</option>
-            <option value="admin">{t('shared:labels.admin', 'Admin')}</option>
-          </select>
+            options={[
+              { value: 'user', label: t('shared:labels.user', 'User') },
+              { value: 'admin', label: t('shared:labels.admin', 'Admin') },
+            ]}
+          />
         </div>
       )}
 

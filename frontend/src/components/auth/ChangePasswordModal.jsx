@@ -122,6 +122,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
               type="password"
               id="currentPassword"
               name="currentPassword"
+              autoComplete="current-password" // FAMILY: password managers
               value={passwordData.currentPassword}
               onChange={handlePasswordInputChange}
               required
@@ -138,6 +139,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
               type="password"
               id="newPassword"
               name="newPassword"
+              autoComplete="new-password" // FAMILY: password managers
               value={passwordData.newPassword}
               onChange={handlePasswordInputChange}
               required
@@ -158,6 +160,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
               type="password"
               id="confirmPassword"
               name="confirmPassword"
+              autoComplete="new-password" // FAMILY: password managers
               value={passwordData.confirmPassword}
               onChange={handlePasswordInputChange}
               required

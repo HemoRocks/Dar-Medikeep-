@@ -41,6 +41,10 @@ def _session_timing(db: Session, user: User) -> tuple[int, int]:
     )
     # The cookie must outlive the frontend inactivity timer, or the user gets a hard 401
     jwt_lifetime = max(settings.ACCESS_TOKEN_EXPIRE_MINUTES, session_timeout_minutes)
+    # FAMILY: stay signed in for days (app/family/session_renewal.py)
+    from app.family.session_renewal import stay_signed_in_minutes
+
+    jwt_lifetime = max(jwt_lifetime, stay_signed_in_minutes())
     return session_timeout_minutes, jwt_lifetime
 
 
