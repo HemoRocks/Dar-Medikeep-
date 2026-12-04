@@ -1278,3 +1278,98 @@ img[src$='medikeep.svg'] {
     text-align: start;
   }
 }
+
+/* ---------- Dialogs: height follows the content ---------- */
+/* ResponsiveModal wraps every dialog body in a ScrollArea with a fixed
+   height (45rem), so a two-line question sat in a 720px box. The box now
+   grows with its content and scrolls only past the screen height. */
+.mantine-Modal-body > .mantine-ScrollArea-root,
+.mantine-Modal-body > div:only-child > .mantine-ScrollArea-root:only-child {
+  height: auto !important;
+}
+
+.mantine-Modal-body > .mantine-ScrollArea-root > .mantine-ScrollArea-viewport,
+.mantine-Modal-body > div:only-child > .mantine-ScrollArea-root:only-child > .mantine-ScrollArea-viewport {
+  max-height: calc(90dvh - 140px);
+}
+
+/* Small dialogs (questions, confirmations): a little wider, so two buttons
+   fit on one row. */
+.mantine-Modal-root[style*='--modal-size: var(--modal-size-sm)'],
+.mantine-Modal-root[style*='--modal-size: var(--modal-size-xs)'] {
+  --modal-size: min(440px, calc(100vw - 32px)) !important;
+}
+
+/* Two-button footers: one row, equal 52px pills, at the end of the row
+   (the left in Arabic). */
+.mantine-Modal-body
+  .mantine-Group-root:last-child:has(> .mantine-Button-root + .mantine-Button-root):not(
+    :has(> .mantine-Button-root ~ .mantine-Button-root ~ .mantine-Button-root)
+  ) {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.mantine-Modal-body
+  .mantine-Group-root:last-child:has(> .mantine-Button-root + .mantine-Button-root)
+  > .mantine-Button-root {
+  --button-height: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding-inline: 22px;
+  border-radius: 999px;
+}
+
+/* "Cancel" buttons drawn in Mantine's grey default style become the Dar
+   secondary: transparent with an accent ring. */
+.mantine-Modal-body .mantine-Button-root[data-variant='default'] {
+  background: transparent;
+  border: none;
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+  color: var(--dar-accent);
+}
+
+.mantine-Modal-body .mantine-Button-root[data-variant='default']:hover:not(:disabled) {
+  background: var(--dar-accent-soft);
+}
+
+@media (max-width: 768px) {
+  /* Sheets are as tall as their content, not the whole screen. */
+  .mantine-Modal-content {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Questions on a phone: full-width buttons, the main one on top. */
+  .mantine-Modal-body
+    .mantine-Group-root:last-child:has(> .mantine-Button-root + .mantine-Button-root):not(
+      :has([type='submit'])
+    ):not(:has(> .mantine-Button-root ~ .mantine-Button-root ~ .mantine-Button-root)) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .mantine-Modal-body
+    .mantine-Group-root:last-child:has(> .mantine-Button-root + .mantine-Button-root):not(
+      :has([type='submit'])
+    ):not(:has(> .mantine-Button-root ~ .mantine-Button-root ~ .mantine-Button-root))
+    > .mantine-Button-root {
+    width: 100%;
+  }
+}
+
+/* The app's own confirm dialog (confirmDialog.js): same buttons. */
+.dar-confirm .dar-pdf-password-actions button {
+  min-height: 52px;
+}
+
+@media (max-width: 480px) {
+  .dar-confirm .dar-pdf-password-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dar-confirm .dar-pdf-password-actions button {
+    width: 100%;
+  }
+}
