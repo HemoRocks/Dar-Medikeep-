@@ -131,7 +131,7 @@ export default function PasskeySettings() {
       {supported && (
         <div className="settings-option-control">
           <Button
-            variant="light"
+            variant="outline"
             leftSection={<IconFingerprint size={18} />}
             onClick={add}
             loading={busy}

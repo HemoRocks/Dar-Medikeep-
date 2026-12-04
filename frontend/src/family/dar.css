@@ -1392,3 +1392,55 @@ img[src$='medikeep.svg'] {
   align-items: center;
   gap: 6px;
 }
+
+/* ---------- Settings ---------- */
+/* Every button in a settings row: the same outline pill, same width. */
+.settings-option-control {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-option-control .mantine-Button-root {
+  min-width: 170px;
+}
+
+/* Radio choices (unit system, date format): 22px circles, 48px rows. */
+.settings-radio-option {
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.settings-radio-option input[type='radio'] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  margin-inline-end: 12px;
+  flex: 0 0 auto;
+}
+
+.settings-radio-label {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.settings-radio-example {
+  font-size: 14px;
+}
+
+.settings-radio-group {
+  gap: 4px;
+}
+
+@media (max-width: 768px) {
+  .settings-option-control,
+  .settings-option-control .mantine-Button-root {
+    width: 100%;
+  }
+
+  .settings-option-control .mantine-Button-root {
+    height: auto;
+    min-height: 52px;
+    white-space: normal;
+  }
+}
