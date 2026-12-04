@@ -26,7 +26,9 @@ export const HEALTH_KINDS = [
 ];
 
 const KEY = 'dar.health';
-const FIRST_DAYS = 90; // the first import reaches back this far
+// the first import asks for everything; Health Connect gives all of it when
+// "past data" is allowed, otherwise only 30 days before Dar was first allowed
+const EVERYTHING = '2000-01-01T00:00:00Z';
 const EVERY_MS = 60 * 60 * 1000;
 
 export function healthSettings() {
@@ -76,11 +78,19 @@ export function importHealth({ full = false } = {}) {
     const since =
       !full && lastUntil
         ? new Date(new Date(lastUntil).getTime() - 24 * 3600 * 1000) // a day back, for late syncs
-        : new Date(Date.now() - FIRST_DAYS * 24 * 3600 * 1000);
+        : new Date(EVERYTHING);
     const result = await DarHealth.read({ since: since.toISOString(), kinds: settings.kinds });
     const records = result?.records || [];
     let saved = 0;
     let skipped = 0;
+    const byType = {};
+    let first = null;
+    let last = null;
+    for (const r of records) {
+      byType[r.type] = (byType[r.type] || 0) + 1;
+      if (!first || r.time < first) first = r.time;
+      if (!last || r.time > last) last = r.time;
+    }
     for (let start = 0; start < Math.max(records.length, 1); start += 5000) {
       const chunk = records.slice(start, start + 5000);
       if (!chunk.length) break;
@@ -96,9 +106,19 @@ export function importHealth({ full = false } = {}) {
       skipped += out.skipped || 0;
     }
     const until = { ...(settings.until || {}), [settings.patientId]: result?.until || new Date().toISOString() };
-    saveHealthSettings({ until, lastRun: Date.now(), lastSaved: saved, lastError: null });
+    const summary = {
+      read: records.length,
+      saved,
+      skipped,
+      byType,
+      first,
+      last,
+      since: since.toISOString(),
+      full: !lastUntil || full,
+    };
+    saveHealthSettings({ until, lastRun: Date.now(), lastSaved: saved, lastError: null, lastResult: summary });
     if (saved) window.dispatchEvent(new CustomEvent('dar:synced'));
-    return { saved, skipped, read: records.length };
+    return summary;
   })();
   running.catch(error => {
     saveHealthSettings({ lastError: String(error?.message || error), lastTry: Date.now() });

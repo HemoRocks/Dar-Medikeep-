@@ -15,6 +15,7 @@ import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.WeightRecord
+import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import com.getcapacitor.JSArray
@@ -30,6 +31,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDateTime
+import java.time.Period
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -95,6 +97,8 @@ class DarHealthPlugin : Plugin() {
                 call.resolve(JSObject().apply {
                     put("status", status)
                     put("granted", JSArray(names.toList()))
+                    // without it Health Connect only gives 30 days before the first "allow"
+                    put("history", HISTORY in granted)
                 })
             } catch (e: Exception) {
                 call.reject(e.message ?: "Health Connect error")
@@ -108,8 +112,7 @@ class DarHealthPlugin : Plugin() {
             call.reject("Health Connect is not available on this phone", "UNAVAILABLE")
             return
         }
-        val wanted = permissionsFor(namesOf(call)) +
-            "android.permission.health.READ_HEALTH_DATA_HISTORY"
+        val wanted = permissionsFor(namesOf(call)) + HISTORY
         val intent = PermissionController.createRequestPermissionResultContract()
             .createIntent(context, wanted)
         startActivityForResult(call, intent, "permissionsDone")
@@ -148,6 +151,8 @@ class DarHealthPlugin : Plugin() {
     }
 
     private val fmt = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    private val HISTORY = "android.permission.health.READ_HEALTH_DATA_HISTORY"
+
     private fun local(time: Instant, offset: ZoneOffset?): String {
         val zone: ZoneId = offset ?: ZoneId.systemDefault()
         return LocalDateTime.ofInstant(time, zone).withNano(0).format(fmt)
@@ -233,18 +238,25 @@ class DarHealthPlugin : Plugin() {
                                 }
                             }
                             if (ok(HeartRateRecord::class)) {
-                                // one value a day: the median, at that day's last sample
-                                val byDay = sortedMapOf<String, MutableList<Pair<String, Long>>>()
-                                readAll(client, HeartRateRecord::class, since).forEach { r ->
-                                    r.samples.forEach { s ->
-                                        val t = local(s.time, r.startZoneOffset)
-                                        byDay.getOrPut(t.substring(0, 10)) { mutableListOf() } += t to s.beatsPerMinute
+                                // a watch records thousands of beats a day: ask Health
+                                // Connect for one average a day instead, a year at a time
+                                val zone = ZoneId.systemDefault()
+                                var from = LocalDateTime.ofInstant(since, zone).toLocalDate().atStartOfDay()
+                                val end = LocalDateTime.now(zone)
+                                while (from.isBefore(end)) {
+                                    val to = minOf(from.plusDays(365), end)
+                                    client.aggregateGroupByPeriod(
+                                        AggregateGroupByPeriodRequest(
+                                            metrics = setOf(HeartRateRecord.BPM_AVG),
+                                            timeRangeFilter = TimeRangeFilter.between(from, to),
+                                            timeRangeSlicer = Period.ofDays(1),
+                                        )
+                                    ).forEach { day ->
+                                        day.result[HeartRateRecord.BPM_AVG]?.let { bpm ->
+                                            add(name, day.startTime.withHour(12).format(fmt)) { put("value", bpm) }
+                                        }
                                     }
-                                }
-                                byDay.values.forEach { list ->
-                                    val sorted = list.map { it.second }.sorted()
-                                    val median = sorted[sorted.size / 2]
-                                    add(name, list.maxOf { it.first }) { put("value", median) }
+                                    from = to
                                 }
                             }
                         }

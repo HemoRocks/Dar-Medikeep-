@@ -82,7 +82,8 @@ function whatChanged(item, t) {
 
 export default function SyncPage() {
   const { t } = useTranslation(['family']);
-  const { formatDateTime } = useDateFormat();
+  const { formatDateTime, formatDate: formatDay } = useDateFormat();
+  const formatDate = value => (value ? formatDay(new Date(value)) : '');
   const status = useSyncStatus();
   const [items, setItems] = useState([]);
   const [health, setHealth] = useState(healthSettings());
@@ -140,11 +141,11 @@ export default function SyncPage() {
     return [m.first_name, m.last_name].filter(Boolean).join(' ') || m.full_name || `#${m.id}`;
   };
 
-  const doImport = async () => {
+  const doImport = async (full = false) => {
     setImporting(true);
     setImportMsg(null);
     try {
-      const out = await importHealth();
+      const out = await importHealth({ full });
       setImportMsg(t('family:sync.hc.imported', { count: out.saved }));
     } catch (e) {
       setImportMsg(
@@ -353,10 +354,48 @@ export default function SyncPage() {
               </button>
             )}
             {importMsg && <p className="dar-sync-note">{importMsg}</p>}
+            {health.enabled && !needsGrant && hc.history === false && (
+              <p className="dar-sync-note">{t('family:sync.hc.noHistory')}</p>
+            )}
+            {health.lastResult && (
+              <div className="dar-sync-result">
+                <p className="dar-sync-note">
+                  {health.lastResult.read
+                    ? t('family:sync.hc.resultRead', {
+                        count: health.lastResult.read,
+                        from: formatDate(health.lastResult.first),
+                        to: formatDate(health.lastResult.last),
+                      })
+                    : t('family:sync.hc.resultNone')}{' '}
+                  {t('family:sync.hc.resultSaved', {
+                    saved: health.lastResult.saved,
+                    skipped: health.lastResult.skipped,
+                  })}
+                </p>
+                {Object.keys(health.lastResult.byType || {}).length > 0 && (
+                  <ul className="dar-sync-counts">
+                    {Object.entries(health.lastResult.byType).map(([kind, count]) => (
+                      <li key={kind}>
+                        <span>{t(`family:sync.hcKind.${kind}`)}</span>
+                        <strong>{count}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
             {health.enabled && (
               <div className="dar-sync-links">
                 <button type="button" className="dar-sync-link" onClick={() => openHealthSettings()}>
                   {t('family:sync.hc.settings')}
+                </button>
+                <button
+                  type="button"
+                  className="dar-sync-link"
+                  onClick={() => doImport(true)}
+                  disabled={importing || !online || !health.patientId}
+                >
+                  {t('family:sync.hc.again')}
                 </button>
                 <button
                   type="button"

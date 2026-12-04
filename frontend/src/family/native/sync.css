@@ -286,3 +286,31 @@
   padding-bottom: 12px;
   border-bottom: 1px solid var(--dar-line);
 }
+
+.dar-sync-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dar-sync-counts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  font-size: 15px;
+  color: var(--dar-ink-2);
+}
+
+.dar-sync-counts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dar-sync-counts strong {
+  color: var(--dar-ink);
+  font-variant-numeric: tabular-nums;
+}
