@@ -23,8 +23,9 @@ if ($LASTEXITCODE -ne 0) { throw 'docker build failed' }
 
 if ($NoPush) { Write-Host "Built ${image}:latest (sha-$sha), not pushed."; exit 0 }
 
-$token = (gh auth token).Trim()
-$token | docker login ghcr.io -u HemoRocks --password-stdin
+# Piped through cmd: Windows PowerShell's own pipe to a native program
+# mangles the token and GHCR answers "denied".
+cmd /c "gh auth token | docker login ghcr.io -u HemoRocks --password-stdin"
 if ($LASTEXITCODE -ne 0) { throw 'docker login to ghcr.io failed (gh auth refresh -s write:packages)' }
 
 docker push "${image}:latest"
