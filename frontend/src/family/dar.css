@@ -1444,3 +1444,17 @@ img[src$='medikeep.svg'] {
     white-space: normal;
   }
 }
+
+/* Red (destructive) buttons: Dar's alert red, readable in light and dark
+   (Mantine's dark-mode red is a pale pink under white text). */
+.mantine-Button-root[style*='--mantine-color-red-filled'] {
+  --button-bg: var(--dar-alert-fg) !important;
+  --button-hover: color-mix(in srgb, var(--dar-alert-fg) 85%, var(--dar-ink)) !important;
+  --button-color: var(--dar-surface) !important;
+  color: var(--dar-surface) !important;
+}
+
+/* Dialog header rule: the hairline colour, not a light grey line in dark. */
+.mantine-Modal-header {
+  border-bottom-color: var(--dar-line) !important;
+}
