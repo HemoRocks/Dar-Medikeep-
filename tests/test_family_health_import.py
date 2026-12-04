@@ -226,7 +226,8 @@ class TestHealthConnect:
         body = {"patient_id": test_patient.id, "records": CONNECT_RECORDS}
         first = client.post("/api/v1/family/health-import/connect", headers=user_token_headers, json=body)
         assert first.status_code == 201, first.text
-        assert first.json()["saved"] == 4  # bp, glucose, 30 Nov daily, 1 Dec daily
+        assert first.json()["vitals_saved"] == 4  # bp, glucose, 30 Nov daily, 1 Dec daily
+        assert first.json()["metrics"]["counts"] == {"resting_heart_rate": 1}
         again = client.post("/api/v1/family/health-import/connect", headers=user_token_headers, json=body)
         assert again.json()["saved"] == 0
 

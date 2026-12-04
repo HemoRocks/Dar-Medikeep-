@@ -50,6 +50,7 @@ import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
 import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
+import ActivityPage from './family/activity/ActivityPage'; // FAMILY: Health Connect activity and sleep
 import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
@@ -521,6 +522,15 @@ function App() {
                             element={
                               <ProtectedRoute>
                                 <LabImport />
+                              </ProtectedRoute>
+                            }
+                          />
+                          {/* FAMILY: sleep, steps and exercise from Health Connect */}
+                          <Route
+                            path="/activity"
+                            element={
+                              <ProtectedRoute>
+                                <ActivityPage />
                               </ProtectedRoute>
                             }
                           />

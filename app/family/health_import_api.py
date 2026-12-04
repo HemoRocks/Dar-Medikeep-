@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 
 from app.api import deps
 from app.core.logging.config import get_logger
-from app.family import health_import
+from app.family import health_import, health_metrics
 from app.models.clinical import Vitals
 from app.models.user import User
 
@@ -255,7 +255,8 @@ def save_connect(
             status_code=413,
             detail={"error_code": "HEALTH_TOO_BIG", "message": "Send fewer readings at a time."},
         )
-    data = health_import.read_connect_records(body.records)
+    vital_records, metric_records = health_metrics.split_metrics(body.records)
+    data = health_import.read_connect_records(vital_records)
 
     rows = (
         db.query(Vitals)
@@ -305,6 +306,9 @@ def save_connect(
     for start in range(0, len(objects), 500):
         db.bulk_save_objects(objects[start : start + 500])
         db.flush()
+    metrics = health_metrics.save_metrics(
+        db, body.patient_id, metric_records, health_import.HEALTH_CONNECT
+    )
     db.commit()
     logger.info(
         "Health Connect readings saved",
@@ -313,6 +317,14 @@ def save_connect(
             "user_id": current_user.id,
             "saved": len(objects),
             "skipped": skipped,
+            "metrics_saved": metrics["saved"],
+            "metrics_updated": metrics["updated"],
         },
     )
-    return {"saved": len(objects), "skipped": skipped, "counts": data.counts}
+    return {
+        "saved": len(objects) + metrics["saved"] + metrics["updated"],
+        "skipped": skipped + metrics["skipped"],
+        "counts": {**data.counts, **metrics["counts"]},
+        "vitals_saved": len(objects),
+        "metrics": metrics,
+    }

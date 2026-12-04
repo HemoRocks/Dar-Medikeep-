@@ -5,7 +5,18 @@ import androidx.activity.result.ActivityResult
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.aggregate.AggregateMetric
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord
+import androidx.health.connect.client.records.BodyFatRecord
+import androidx.health.connect.client.records.DistanceRecord
+import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.HydrationRecord
+import androidx.health.connect.client.records.NutritionRecord
+import androidx.health.connect.client.records.SleepSessionRecord
+import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.Vo2MaxRecord
 import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.BodyTemperatureRecord
 import androidx.health.connect.client.records.HeartRateRecord
@@ -58,6 +69,42 @@ class DarHealthPlugin : Plugin() {
         "oxygen_saturation" to listOf(OxygenSaturationRecord::class),
         "respiratory_rate" to listOf(RespiratoryRateRecord::class),
         "temperature" to listOf(BodyTemperatureRecord::class),
+        "sleep" to listOf(SleepSessionRecord::class),
+        "steps" to listOf(StepsRecord::class),
+        "distance" to listOf(DistanceRecord::class),
+        "active_calories" to listOf(ActiveCaloriesBurnedRecord::class),
+        "exercise" to listOf(ExerciseSessionRecord::class),
+        "hrv" to listOf(HeartRateVariabilityRmssdRecord::class),
+        "resting_heart_rate" to listOf(RestingHeartRateRecord::class),
+        "body_fat" to listOf(BodyFatRecord::class),
+        "vo2_max" to listOf(Vo2MaxRecord::class),
+        "hydration" to listOf(HydrationRecord::class),
+        "nutrition" to listOf(NutritionRecord::class),
+    )
+
+    private val exerciseNames: Map<Int, String> = mapOf(
+        ExerciseSessionRecord.EXERCISE_TYPE_WALKING to "walking",
+        ExerciseSessionRecord.EXERCISE_TYPE_RUNNING to "running",
+        ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL to "treadmill",
+        ExerciseSessionRecord.EXERCISE_TYPE_BIKING to "cycling",
+        ExerciseSessionRecord.EXERCISE_TYPE_BIKING_STATIONARY to "exercise_bike",
+        ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL to "swimming",
+        ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_OPEN_WATER to "swimming",
+        ExerciseSessionRecord.EXERCISE_TYPE_HIKING to "hiking",
+        ExerciseSessionRecord.EXERCISE_TYPE_YOGA to "yoga",
+        ExerciseSessionRecord.EXERCISE_TYPE_PILATES to "pilates",
+        ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING to "strength",
+        ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING to "strength",
+        ExerciseSessionRecord.EXERCISE_TYPE_ELLIPTICAL to "elliptical",
+        ExerciseSessionRecord.EXERCISE_TYPE_ROWING_MACHINE to "rowing",
+        ExerciseSessionRecord.EXERCISE_TYPE_STAIR_CLIMBING to "stairs",
+        ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING to "hiit",
+        ExerciseSessionRecord.EXERCISE_TYPE_DANCING to "dancing",
+        ExerciseSessionRecord.EXERCISE_TYPE_FOOTBALL_AMERICAN to "football",
+        ExerciseSessionRecord.EXERCISE_TYPE_SOCCER to "football",
+        ExerciseSessionRecord.EXERCISE_TYPE_TENNIS to "tennis",
+        ExerciseSessionRecord.EXERCISE_TYPE_BADMINTON to "badminton",
+        ExerciseSessionRecord.EXERCISE_TYPE_PADDLING to "paddling",
     )
 
     private fun permissionsFor(names: List<String>): Set<String> =
@@ -185,6 +232,34 @@ class DarHealthPlugin : Plugin() {
     }
 
     /**
+     * One value a day from Health Connect's own totals (it removes double
+     * counting when the phone and a watch both count steps), a year a call.
+     */
+    private suspend fun daily(
+        client: HealthConnectClient,
+        since: Instant,
+        metrics: Set<AggregateMetric<*>>,
+        each: (String, androidx.health.connect.client.aggregate.AggregationResult) -> Unit,
+    ) {
+        val zone = ZoneId.systemDefault()
+        var from = LocalDateTime.ofInstant(since, zone).toLocalDate().atStartOfDay()
+        val end = LocalDateTime.now(zone)
+        while (from.isBefore(end)) {
+            val to = minOf(from.plusDays(365), end)
+            client.aggregateGroupByPeriod(
+                AggregateGroupByPeriodRequest(
+                    metrics = metrics,
+                    timeRangeFilter = TimeRangeFilter.between(from, to),
+                    timeRangeSlicer = Period.ofDays(1),
+                )
+            ).forEach { day -> each(day.startTime.toLocalDate().atStartOfDay().format(fmt), day.result) }
+            from = to
+        }
+    }
+
+    private fun minutes(a: Instant, b: Instant): Long = java.time.Duration.between(a, b).toMinutes()
+
+    /**
      * Reads every granted kind since `since` (ISO instant). Kinds without
      * permission are skipped and listed in `skipped`.
      */
@@ -268,6 +343,96 @@ class DarHealthPlugin : Plugin() {
                         }
                         "temperature" -> readAll(client, BodyTemperatureRecord::class, since).forEach {
                             add(name, local(it.time, it.zoneOffset)) { put("value", it.temperature.inCelsius); put("unit", "degC") }
+                        }
+                        "steps" -> daily(client, since, setOf(StepsRecord.COUNT_TOTAL)) { day, r ->
+                            r[StepsRecord.COUNT_TOTAL]?.let { v -> if (v > 0) add(name, day) { put("value", v) } }
+                        }
+                        "distance" -> daily(client, since, setOf(DistanceRecord.DISTANCE_TOTAL)) { day, r ->
+                            r[DistanceRecord.DISTANCE_TOTAL]?.let { v -> if (v.inMeters > 0) add(name, day) { put("value", v.inMeters) } }
+                        }
+                        "active_calories" -> daily(client, since, setOf(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)) { day, r ->
+                            r[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.let { v ->
+                                if (v.inKilocalories > 0) add(name, day) { put("value", v.inKilocalories) }
+                            }
+                        }
+                        "hydration" -> daily(client, since, setOf(HydrationRecord.VOLUME_TOTAL)) { day, r ->
+                            r[HydrationRecord.VOLUME_TOTAL]?.let { v -> if (v.inLiters > 0) add(name, day) { put("value", v.inLiters) } }
+                        }
+                        "nutrition" -> daily(
+                            client, since,
+                            setOf(
+                                NutritionRecord.ENERGY_TOTAL, NutritionRecord.PROTEIN_TOTAL,
+                                NutritionRecord.TOTAL_CARBOHYDRATE_TOTAL, NutritionRecord.TOTAL_FAT_TOTAL,
+                            ),
+                        ) { day, r ->
+                            r[NutritionRecord.ENERGY_TOTAL]?.let { kcal ->
+                                if (kcal.inKilocalories > 0) add(name, day) {
+                                    put("value", kcal.inKilocalories)
+                                    r[NutritionRecord.PROTEIN_TOTAL]?.let { put("protein", it.inGrams) }
+                                    r[NutritionRecord.TOTAL_CARBOHYDRATE_TOTAL]?.let { put("carbs", it.inGrams) }
+                                    r[NutritionRecord.TOTAL_FAT_TOTAL]?.let { put("fat", it.inGrams) }
+                                }
+                            }
+                        }
+                        "resting_heart_rate" -> {
+                            // already sent with heart rate when that kind is chosen too
+                            if ("heart_rate" !in names) {
+                                readAll(client, RestingHeartRateRecord::class, since).forEach {
+                                    add(name, local(it.time, it.zoneOffset)) { put("value", it.beatsPerMinute) }
+                                }
+                            }
+                        }
+                        "hrv" -> {
+                            // a watch measures it many times a night: one average a day
+                            val days = sortedMapOf<String, MutableList<Double>>()
+                            readAll(client, HeartRateVariabilityRmssdRecord::class, since).forEach {
+                                val day = local(it.time, it.zoneOffset).substring(0, 10) + "T00:00:00"
+                                days.getOrPut(day) { mutableListOf() } += it.heartRateVariabilityMillis
+                            }
+                            days.forEach { (day, values) -> add(name, day) { put("value", values.average()) } }
+                        }
+                        "body_fat" -> readAll(client, BodyFatRecord::class, since).forEach {
+                            add(name, local(it.time, it.zoneOffset)) { put("value", it.percentage.value); deviceOf(it)?.let { d -> put("device", d) } }
+                        }
+                        "vo2_max" -> readAll(client, Vo2MaxRecord::class, since).forEach {
+                            add(name, local(it.time, it.zoneOffset)) { put("value", it.vo2MillilitersPerMinuteKilogram) }
+                        }
+                        "sleep" -> readAll(client, SleepSessionRecord::class, since).forEach { s ->
+                            val stages = mutableMapOf("deep" to 0L, "light" to 0L, "rem" to 0L, "awake" to 0L, "asleep" to 0L)
+                            s.stages.forEach { st ->
+                                val key = when (st.stage) {
+                                    SleepSessionRecord.STAGE_TYPE_DEEP -> "deep"
+                                    SleepSessionRecord.STAGE_TYPE_LIGHT -> "light"
+                                    SleepSessionRecord.STAGE_TYPE_REM -> "rem"
+                                    SleepSessionRecord.STAGE_TYPE_SLEEPING -> "asleep"
+                                    SleepSessionRecord.STAGE_TYPE_AWAKE,
+                                    SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED,
+                                    SleepSessionRecord.STAGE_TYPE_OUT_OF_BED -> "awake"
+                                    else -> null
+                                }
+                                if (key != null) stages[key] = stages[key]!! + minutes(st.startTime, st.endTime)
+                            }
+                            val total = minutes(s.startTime, s.endTime)
+                            val asleep = if (s.stages.isEmpty()) total
+                                else stages["deep"]!! + stages["light"]!! + stages["rem"]!! + stages["asleep"]!!
+                            if (asleep > 0) add(name, local(s.startTime, s.startZoneOffset)) {
+                                put("end", local(s.endTime, s.endZoneOffset))
+                                put("value", asleep)
+                                put("stages", JSObject().apply {
+                                    listOf("deep", "light", "rem", "awake").forEach { k -> put(k, stages[k]!!) }
+                                })
+                                deviceOf(s)?.let { d -> put("device", d) }
+                            }
+                        }
+                        "exercise" -> readAll(client, ExerciseSessionRecord::class, since).forEach { e ->
+                            val mins = minutes(e.startTime, e.endTime)
+                            if (mins > 0) add(name, local(e.startTime, e.startZoneOffset)) {
+                                put("end", local(e.endTime, e.endZoneOffset))
+                                put("value", mins)
+                                put("activity", exerciseNames[e.exerciseType] ?: "other")
+                                e.title?.takeIf { it.isNotBlank() }?.let { put("title", it.take(100)) }
+                                deviceOf(e)?.let { d -> put("device", d) }
+                            }
                         }
                     }
                 }

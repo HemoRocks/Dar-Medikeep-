@@ -134,6 +134,14 @@ export const NAVIGATION_SECTIONS = {
         icon: '🗓️',
         id: 'calendar',
       },
+      // FAMILY: sleep, steps and exercise from Health Connect
+      {
+        nameKey: 'family:nav.activity',
+        name: 'Activity and sleep',
+        path: '/activity',
+        icon: '🌙',
+        id: 'activity',
+      },
       {
         nameKey: 'sidebarNav.items.visitHistory',
         name: 'Visit History',

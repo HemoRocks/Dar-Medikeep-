@@ -229,3 +229,10 @@ from app.family import health_import_api as family_health_import  # noqa: E402
 api_router.include_router(
     family_health_import.router, prefix="/family/health-import", tags=["family"]
 )
+
+# FAMILY: sleep, steps, exercise and more from Health Connect (app/family/health_metrics.py)
+from app.family import health_metrics as family_health_metrics  # noqa: E402
+
+api_router.include_router(
+    family_health_metrics.router, prefix="/family/health-metrics", tags=["family"]
+)

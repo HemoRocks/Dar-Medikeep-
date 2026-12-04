@@ -23,7 +23,24 @@ export const HEALTH_KINDS = [
   'temperature',
   'respiratory_rate',
   'height',
+  // FAMILY: kept in family_health_metrics, shown on /activity
+  'sleep',
+  'steps',
+  'distance',
+  'active_calories',
+  'exercise',
+  'resting_heart_rate',
+  'hrv',
+  'body_fat',
+  'vo2_max',
+  'hydration',
+  'nutrition',
 ];
+
+// chosen for people who set up Health Connect before these existed: the
+// Sync page then asks once to allow them
+const ADDED_IN_V2 = ['sleep', 'steps', 'distance', 'active_calories', 'exercise', 'resting_heart_rate', 'hrv', 'body_fat', 'vo2_max'];
+const DEFAULT_KINDS = ['weight', 'blood_pressure', 'blood_glucose', 'heart_rate', ...ADDED_IN_V2];
 
 const KEY = 'dar.health';
 // the first import asks for everything; Health Connect gives all of it when
@@ -32,11 +49,19 @@ const EVERYTHING = '2000-01-01T00:00:00Z';
 const EVERY_MS = 60 * 60 * 1000;
 
 export function healthSettings() {
+  let saved = {};
   try {
-    return { kinds: HEALTH_KINDS.slice(0, 4), ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    saved = JSON.parse(localStorage.getItem(KEY) || '{}');
   } catch {
-    return { kinds: HEALTH_KINDS.slice(0, 4) };
+    saved = {};
   }
+  const settings = { kinds: DEFAULT_KINDS, ...saved };
+  if (saved.kinds && !saved.kindsV2) {
+    settings.kinds = [...new Set([...saved.kinds, ...ADDED_IN_V2])];
+    settings.kindsV2 = true;
+    localStorage.setItem(KEY, JSON.stringify(settings));
+  }
+  return settings;
 }
 
 export function saveHealthSettings(change) {
@@ -79,7 +104,20 @@ export function importHealth({ full = false } = {}) {
       !full && lastUntil
         ? new Date(new Date(lastUntil).getTime() - 24 * 3600 * 1000) // a day back, for late syncs
         : new Date(EVERYTHING);
-    const result = await DarHealth.read({ since: since.toISOString(), kinds: settings.kinds });
+    // a kind never imported for this person gets its whole history
+    const seen = settings.seenKinds?.[settings.patientId] || (lastUntil ? DEFAULT_KINDS.slice(0, 4) : []);
+    const fresh = since.toISOString() === new Date(EVERYTHING).toISOString()
+      ? []
+      : settings.kinds.filter(k => !seen.includes(k));
+    const known = settings.kinds.filter(k => !fresh.includes(k));
+    const result = known.length
+      ? await DarHealth.read({ since: since.toISOString(), kinds: known })
+      : { records: [], until: new Date().toISOString() };
+    if (fresh.length) {
+      const more = await DarHealth.read({ since: EVERYTHING, kinds: fresh });
+      result.records = [...(result.records || []), ...(more?.records || [])];
+      result.skipped = [...(result.skipped || []), ...(more?.skipped || [])];
+    }
     const records = result?.records || [];
     let saved = 0;
     let skipped = 0;
@@ -106,6 +144,12 @@ export function importHealth({ full = false } = {}) {
       skipped += out.skipped || 0;
     }
     const until = { ...(settings.until || {}), [settings.patientId]: result?.until || new Date().toISOString() };
+    // only kinds Health Connect let us read count as imported
+    const skippedKinds = new Set(result?.skipped || []);
+    const seenKinds = {
+      ...(settings.seenKinds || {}),
+      [settings.patientId]: [...new Set([...seen, ...settings.kinds.filter(k => !skippedKinds.has(k))])],
+    };
     const summary = {
       read: records.length,
       saved,
@@ -116,7 +160,7 @@ export function importHealth({ full = false } = {}) {
       since: since.toISOString(),
       full: !lastUntil || full,
     };
-    saveHealthSettings({ until, lastRun: Date.now(), lastSaved: saved, lastError: null, lastResult: summary });
+    saveHealthSettings({ until, seenKinds, lastRun: Date.now(), lastSaved: saved, lastError: null, lastResult: summary });
     if (saved) window.dispatchEvent(new CustomEvent('dar:synced'));
     return summary;
   })();
