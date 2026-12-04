@@ -1458,3 +1458,48 @@ img[src$='medikeep.svg'] {
 .mantine-Modal-header {
   border-bottom-color: var(--dar-line) !important;
 }
+
+/* ---------- Dashboard ---------- */
+/* Welcome banner: on phones its title and greeting start at the same edge
+   (upstream centred the stacked title, which read as a deep indent and,
+   in Arabic, as centred text). */
+.mantine-Paper-root[style*='primary-color-filled'] > .mantine-Flex-root {
+  align-items: flex-start !important;
+  text-align: start;
+}
+
+@media (min-width: 48em) {
+  .mantine-Paper-root[style*='primary-color-filled'] > .mantine-Flex-root {
+    align-items: center !important;
+  }
+}
+
+/* Search box and "Advanced Search": one line, centred, easy to tap. */
+.mantine-Group-root:has(> p[role='link']) {
+  align-items: center !important;
+  flex-wrap: nowrap;
+}
+
+.mantine-Group-root:has(> p[role='link']) > p[role='link'] {
+  margin: 0 !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 4px;
+  font-size: 14px;
+}
+
+/* Phones: two tiles a row; an odd last tile takes the whole row instead of
+   sitting alone on the left. */
+@media (max-width: 47.99em) {
+  .mantine-SimpleGrid-root > .dashboard-module-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Its close button sits at the end of the banner in Arabic too, instead of
+   on top of the title. */
+[dir='rtl'] .mantine-Paper-root[style*='primary-color-filled'] > .mantine-ActionIcon-root {
+  right: auto !important;
+  left: 8px !important;
+}

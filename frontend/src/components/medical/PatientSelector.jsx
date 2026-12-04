@@ -664,6 +664,12 @@ const PatientSelector = ({
     return patientPhotos[patient.id] || null;
   };
 
+  // FAMILY: the "Self" badge already says it, so "(Self)" is not repeated
+  // beside the name.
+  const showRelationship = patient =>
+    patient.relationship_to_self &&
+    !(patient.is_self_record && isPatientOwned(patient));
+
   /**
    * Get patient type badge
    */
@@ -707,7 +713,7 @@ const PatientSelector = ({
         <div style={{ flex: 1 }}>
           <Text size="sm" fw={500}>
             {formatPatientName(patient)}
-            {patient.relationship_to_self && (
+            {showRelationship(patient) && (
               <Text
                 span
                 ms="xs"
@@ -874,7 +880,7 @@ const PatientSelector = ({
           <div style={{ flex: 1 }}>
             <Text fw={500} size="sm">
               {formatPatientName(activePatient)}
-              {activePatient.relationship_to_self && (
+              {showRelationship(activePatient) && (
                 <Text
                   span
                   ms="xs"
@@ -1096,7 +1102,7 @@ const PatientSelector = ({
               <div style={{ flex: 1 }}>
                 <Text fw={500} size="lg">
                   {formatPatientName(activePatient)}
-                  {activePatient.relationship_to_self && (
+                  {showRelationship(activePatient) && (
                     <Text
                       span
                       ms="xs"
