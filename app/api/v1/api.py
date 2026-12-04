@@ -209,6 +209,13 @@ api_router.include_router(
     family_passkeys.router, prefix="/family/passkeys", tags=["family"]
 )
 
+# FAMILY: Android app sign-in through the browser (app/family/app_link.py)
+from app.family import app_link as family_app_link  # noqa: E402
+
+api_router.include_router(
+    family_app_link.router, prefix="/family/app-link", tags=["family"]
+)
+
 # FAMILY: import many lab reports at once, and read them (app/family/lab_import.py)
 from app.family import lab_import as family_lab_import  # noqa: E402
 
