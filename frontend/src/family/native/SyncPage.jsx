@@ -148,7 +148,15 @@ export default function SyncPage() {
       setImportMsg(t('family:sync.hc.imported', { count: out.saved }));
     } catch (e) {
       setImportMsg(
-        e?.message === 'no_person' ? t('family:sync.hc.pickPerson') : t('family:sync.hc.failed')
+        e?.message === 'no_person'
+          ? t('family:sync.hc.pickPerson')
+          : /^server_(404|405)$/.test(e?.message || '')
+            ? t('family:sync.hc.serverOld')
+            : /^server_(401|403)$/.test(e?.message || '')
+              ? t('family:sync.hc.notAllowed')
+              : /^server_/.test(e?.message || '')
+                ? t('family:sync.hc.serverError', { code: e.message.slice(7) })
+                : t('family:sync.hc.failed')
       );
     } finally {
       setImporting(false);
