@@ -27,12 +27,12 @@
 }
 
 .fh-calendar .fh-cal-month .mantine-Calendar-day[data-selected] {
-  background: var(--fh-blue, #0a6cff);
-  color: #fff;
+  background: var(--dar-accent, #0a6cff);
+  color: var(--dar-on-accent, #fff);
 }
 
 .fh-calendar .fh-cal-month .mantine-Calendar-day[data-today]:not([data-selected]) {
-  outline: 2px solid rgba(var(--fh-blue-rgb, 10, 108, 255), 0.5);
+  outline: 2px solid rgba(var(--dar-accent-rgb, 10, 108, 255), 0.6);
   outline-offset: -2px;
 }
 
@@ -63,4 +63,23 @@
 
 .fh-calendar button:active .fh-appt {
   transform: scale(0.98);
+}
+
+/* The page header and menu bar use the full page width like every other
+   page; only the calendar itself stays narrow. */
+.fh-calendar {
+  max-width: none !important;
+  padding-inline: 0 !important;
+}
+
+.fh-calendar > .mantine-Stack-root {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (max-width: 48em) {
+  .fh-calendar > .mantine-Stack-root {
+    padding-inline: 12px;
+  }
 }
