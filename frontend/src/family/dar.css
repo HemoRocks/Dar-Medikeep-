@@ -1503,3 +1503,47 @@ img[src$='medikeep.svg'] {
   right: auto !important;
   left: 8px !important;
 }
+
+/* ---------- Forms ---------- */
+/* "+ Link" in a form's tab bar looks like the tabs beside it. */
+.mantine-Tabs-list .link-tab-menu-button {
+  align-self: stretch !important;
+  height: auto;
+  min-height: 34px;
+  padding-inline: 16px;
+  font-weight: 400 !important;
+  font-size: inherit;
+  color: var(--dar-ink);
+}
+
+/* Tag boxes: one field, not a pill inside a box. */
+.tag-input-container > .mantine-Paper-root {
+  background: var(--dar-surface) !important;
+  border: 1.5px solid var(--dar-border-input) !important;
+  border-radius: var(--dar-radius-input) !important;
+  box-shadow: none !important;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tag-input-container > .mantine-Paper-root:focus-within {
+  border-color: var(--dar-accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--dar-accent-rgb), 0.16) !important;
+}
+
+.tag-input-container .mantine-Input-input[data-variant='unstyled'] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  min-height: 32px !important;
+  padding-inline: 4px;
+  font-size: 16px;
+}
+
+/* Dropdown lists: the chosen option is marked with a check in the accent. */
+.mantine-Combobox-optionsDropdownCheckIcon {
+  color: var(--dar-accent);
+}

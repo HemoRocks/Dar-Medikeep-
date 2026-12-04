@@ -46,7 +46,11 @@ export default function DarSelect({
       placeholder={placeholder}
       allowDeselect={false}
       checkIconPosition="right"
-      comboboxProps={{ withinPortal: true }}
+      withCheckIcon
+      maxDropdownHeight="40vh"
+      // Above dialogs (Mantine modals sit at 200; some forms raise theirs),
+      // so the list is never cut off by a dialog's edge.
+      comboboxProps={{ withinPortal: true, zIndex: 4000 }}
       aria-label={ariaLabel}
     />
   );
