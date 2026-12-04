@@ -7,6 +7,7 @@ import i18n from 'i18next';
 const en = {
   nav: {
     calendar: 'Calendar',
+    sync: 'Sync',
     home: 'Home',
     medicines: 'Medicines',
     doctors: 'Doctors',
@@ -312,6 +313,7 @@ const en = {
 const ar: typeof en = {
   nav: {
     calendar: 'التقويم',
+    sync: 'المزامنة',
     home: 'الرئيسية',
     medicines: 'الأدوية',
     doctors: 'الأطباء',

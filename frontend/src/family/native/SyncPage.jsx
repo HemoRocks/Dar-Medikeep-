@@ -18,6 +18,7 @@ import {
   IconRefresh,
 } from '@tabler/icons-react';
 import patientApi from '../../services/api/patientApi';
+import { PageHeader } from '../../components';
 import { useDateFormat } from '../../hooks/useDateFormat';
 import {
   allowLocalNetwork,
@@ -107,12 +108,25 @@ export default function SyncPage() {
     return () => window.removeEventListener('dar:health', onHealth);
   }, [refreshHc]);
 
+  // everyone whose readings this phone may add; asked again when back online,
+  // since offline there may be no saved list yet
+  const online0 = status?.online;
   useEffect(() => {
+    let stopped = false;
+    const keep = list => !stopped && list?.length && setMembers(list);
     patientApi
       .getAccessiblePatients('edit')
-      .then(res => setMembers(res?.patients || []))
-      .catch(() => setMembers([]));
-  }, []);
+      .then(res => keep(res?.patients))
+      .catch(() =>
+        patientApi
+          .getAccessiblePatients('view')
+          .then(res => keep(res?.patients))
+          .catch(() => {})
+      );
+    return () => {
+      stopped = true;
+    };
+  }, [online0]);
 
   if (!isNativeApp()) return <Navigate to="/dashboard" replace />;
   if (!status) return null;
@@ -122,7 +136,8 @@ export default function SyncPage() {
   const waitingCount = items.filter(i => i.state !== 'discarded').length;
   const memberName = id => {
     const m = members.find(p => p.id === id);
-    return m ? [m.first_name, m.last_name].filter(Boolean).join(' ') : '';
+    if (!m) return '';
+    return [m.first_name, m.last_name].filter(Boolean).join(' ') || m.full_name || `#${m.id}`;
   };
 
   const doImport = async () => {
@@ -166,10 +181,11 @@ export default function SyncPage() {
 
   return (
     <div className="dar-sync">
+      {/* the app's usual header: its menu is what "More" opens */}
+      <PageHeader title={t('family:sync.title')} icon="🔄" />
       <header className="dar-sync-head">
         <div>
           <div className="dar-sync-kicker">{t('family:sync.kicker')}</div>
-          <h1 className="dar-sync-title">{t('family:sync.title')}</h1>
         </div>
         <span className="dar-sync-tag" data-state={online ? 'ok' : 'off'}>
           {online ? <IconCloudCheck size={18} aria-hidden="true" /> : <IconCloudOff size={18} aria-hidden="true" />}
