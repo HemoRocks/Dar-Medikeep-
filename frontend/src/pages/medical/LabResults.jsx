@@ -40,7 +40,7 @@ import { labTestComponentApi } from '../../services/api/labTestComponentApi';
 import { submitPendingTestComponents } from '../../utils/labTestComponentUtils';
 import { useFormSubmissionWithUploads } from '../../hooks/useFormSubmissionWithUploads';
 import { Button, Container, Stack, Paper } from '@mantine/core';
-import { IconFileUpload, IconTable, IconLayoutGrid } from '@tabler/icons-react';
+import { IconFileUpload, IconTable, IconLayoutGrid, IconFiles, IconChartLine } from '@tabler/icons-react'; // FAMILY: IconFiles, IconChartLine
 import LabResultsComponentTable from '../../components/medical/labresults/LabResultsComponentTable';
 import TestComponentEditModal from '../../components/medical/labresults/TestComponentEditModal';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
@@ -1313,6 +1313,20 @@ const LabResults = () => {
                 label: t('labresults:quickPdfImport', 'Quick PDF Import'),
                 onClick: () => setShowQuickImportModal(true),
                 leftSection: <IconFileUpload size={16} />,
+                size: 'sm',
+              },
+              // FAMILY: many reports at once, and what they show over time
+              {
+                label: t('family:labs.importButton'),
+                onClick: () => navigate('/lab-results/import'),
+                leftSection: <IconFiles size={16} />,
+                size: 'sm',
+                disabled: isViewOnly,
+              },
+              {
+                label: t('family:labs.trendsButton'),
+                onClick: () => navigate('/lab-results/insights'),
+                leftSection: <IconChartLine size={16} />,
                 size: 'sm',
               },
             ]}

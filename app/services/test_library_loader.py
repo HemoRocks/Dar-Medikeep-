@@ -81,6 +81,16 @@ def load_test_library() -> Dict[str, Any]:
         with open(TEST_LIBRARY_PATH, "r", encoding="utf-8") as f:
             _test_library_cache = json.load(f)
 
+        # FAMILY: add the tests our labs report that the library lacks
+        family_path = TEST_LIBRARY_PATH.with_name("family_test_library.json")
+        if family_path.exists():
+            with open(family_path, "r", encoding="utf-8") as f:
+                extra = json.load(f).get("tests", [])
+            known = {t.get("test_name", "").lower() for t in _test_library_cache.get("tests", [])}
+            _test_library_cache["tests"] = _test_library_cache.get("tests", []) + [
+                t for t in extra if t.get("test_name", "").lower() not in known
+            ]
+
         logger.info(
             "Test library loaded successfully",
             extra={

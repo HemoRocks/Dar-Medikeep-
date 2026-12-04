@@ -31,6 +31,7 @@ import {
   IconAlertTriangle,
   IconDroplet,
   IconFileImport,
+  IconHeartbeat, // FAMILY
 } from '@tabler/icons-react';
 import { PageHeader } from '../../components';
 import MedicalPageFilters from '../../components/shared/MedicalPageFilters';
@@ -483,6 +484,16 @@ const Vitals = () => {
               variant: 'light',
               size: 'sm',
               leftSection: <IconFileImport size={14} />,
+              disabled: isViewOnly,
+              tooltip: viewOnlyTooltip,
+            },
+            // FAMILY: Apple Health / Samsung Health exports
+            {
+              label: t('family:health.fromApps'),
+              onClick: () => navigate('/lab-results/import'),
+              variant: 'light',
+              size: 'sm',
+              leftSection: <IconHeartbeat size={14} />,
               disabled: isViewOnly,
               tooltip: viewOnlyTooltip,
             },

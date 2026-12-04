@@ -44,6 +44,8 @@ import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
 import FamilyCalendar from './family/calendar/FamilyCalendar'; // FAMILY
+import LabImport from './family/labs/LabImport'; // FAMILY
+import LabInsights from './family/labs/LabInsights'; // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 
@@ -509,6 +511,23 @@ function App() {
                           />
                           {/* Generated entity routes */}
                           {generateEntityRoutes()}
+                          {/* FAMILY: many lab reports at once, and lab trends */}
+                          <Route
+                            path="/lab-results/import"
+                            element={
+                              <ProtectedRoute>
+                                <LabImport />
+                              </ProtectedRoute>
+                            }
+                          />
+                          <Route
+                            path="/lab-results/insights"
+                            element={
+                              <ProtectedRoute>
+                                <LabInsights />
+                              </ProtectedRoute>
+                            }
+                          />
                           {/* FAMILY: family calendar */}
                           <Route
                             path="/calendar"

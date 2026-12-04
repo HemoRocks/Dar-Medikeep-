@@ -1,0 +1,199 @@
+"""FAMILY: Apple Health and Samsung Health exports into Vitals.
+
+All readings here are made up.
+"""
+
+import io
+import zipfile
+
+import pytest
+
+from app.family import health_import
+
+APPLE_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!ELEMENT HealthData (ExportDate,Me,(Record|Correlation|Workout)*)>
+]>
+<HealthData locale="en_AE">
+ <ExportDate value="2025-01-10 09:00:00 +0400"/>
+ <Me HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexMale"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" unit="kg" startDate="2025-01-05 07:00:00 +0400" endDate="2025-01-05 07:00:00 +0400" value="80"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Scale" unit="kg" startDate="2025-01-05 21:00:00 +0400" endDate="2025-01-05 21:00:00 +0400" value="81"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Watch" unit="count/min" startDate="2025-01-05 10:00:00 +0400" endDate="2025-01-05 10:00:00 +0400" value="90"/>
+ <Record type="HKQuantityTypeIdentifierRestingHeartRate" sourceName="Watch" unit="count/min" startDate="2025-01-05 23:00:00 +0400" endDate="2025-01-05 23:00:00 +0400" value="58"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Watch" unit="%" startDate="2025-01-05 03:00:00 +0400" endDate="2025-01-05 03:00:00 +0400" value="0.96"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Watch" unit="%" startDate="2025-01-05 04:00:00 +0400" endDate="2025-01-05 04:00:00 +0400" value="0.98"/>
+ <Record type="HKQuantityTypeIdentifierBodyTemperature" sourceName="Phone" unit="degC" startDate="2025-01-06 08:00:00 +0400" endDate="2025-01-06 08:00:00 +0400" value="37"/>
+ <Record type="HKQuantityTypeIdentifierBloodGlucose" sourceName="Meter" unit="mmol&lt;180.1558800000541&gt;/L" startDate="2025-01-06 08:30:00 +0400" endDate="2025-01-06 08:30:00 +0400" value="5.5"/>
+ <Correlation type="HKCorrelationTypeIdentifierBloodPressure" sourceName="Cuff" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 09:00:00 +0400">
+  <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Cuff" unit="mmHg" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 09:00:00 +0400" value="122"/>
+  <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="Cuff" unit="mmHg" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 09:00:00 +0400" value="78"/>
+ </Correlation>
+ <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Cuff" unit="mmHg" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 09:00:00 +0400" value="122"/>
+ <Record type="HKQuantityTypeIdentifierBloodPressureDiastolic" sourceName="Cuff" unit="mmHg" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 09:00:00 +0400" value="78"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Phone" unit="count" startDate="2025-01-06 09:00:00 +0400" endDate="2025-01-06 10:00:00 +0400" value="1200"/>
+</HealthData>
+"""
+
+SAMSUNG_WEIGHT = """com.samsung.health.weight,6302012,3
+start_time,height,weight,time_offset,deviceuuid,
+2025-01-05 03:00:00.000,180,80.5,UTC+0400,abc,
+"""
+
+SAMSUNG_BP = """com.samsung.health.blood_pressure,6302012,3
+com.samsung.health.blood_pressure.start_time,com.samsung.health.blood_pressure.systolic,com.samsung.health.blood_pressure.diastolic,com.samsung.health.blood_pressure.pulse,com.samsung.health.blood_pressure.time_offset,
+2025-01-05 05:00:00.000,130,85,70,UTC+0400,
+2025-01-05 06:00:00.000,999,85,70,UTC+0400,
+"""
+
+SAMSUNG_GLUCOSE = """com.samsung.health.blood_glucose,6302012,3
+start_time,glucose,time_offset,
+2025-01-05 04:00:00.000,6.0,UTC+0400,
+"""
+
+
+def _zip(files):
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name, text in files.items():
+            archive.writestr(name, text)
+    return buffer.getvalue()
+
+
+def _by_kind(data):
+    rows = {}
+    for r in data.readings:
+        for key in r.values:
+            rows.setdefault(key, []).append(r)
+    return rows
+
+
+class TestApple:
+    def test_export_zip(self):
+        data = health_import.read_files(
+            [("export.zip", _zip({"apple_health_export/export.xml": APPLE_XML}))]
+        )
+        assert data.source == health_import.APPLE
+        rows = _by_kind(data)
+
+        # one blood pressure reading, though Apple lists it twice
+        [bp] = rows["systolic_bp"]
+        assert (bp.values["systolic_bp"], bp.values["diastolic_bp"]) == (122, 78)
+
+        [glucose] = rows["blood_glucose"]
+        assert glucose.values["blood_glucose"] == pytest.approx(99.1, abs=0.1)
+
+        # the day's last weight, in lbs
+        [weight] = rows["weight"]
+        assert weight.values["weight"] == pytest.approx(178.6, abs=0.1)
+        # resting heart rate wins over the day's other readings
+        assert weight.values["heart_rate"] == 58
+        assert weight.values["oxygen_saturation"] == pytest.approx(97.0)
+
+        [temp] = rows["temperature"]
+        assert temp.values["temperature"] == pytest.approx(98.6)
+        assert data.counts["blood_pressure"] == 1
+
+
+class TestSamsung:
+    def test_zipped_folder(self):
+        data = health_import.read_files(
+            [
+                (
+                    "samsung.zip",
+                    _zip(
+                        {
+                            "samsunghealth_x/com.samsung.health.weight.20250110.csv": SAMSUNG_WEIGHT,
+                            "samsunghealth_x/com.samsung.health.blood_pressure.20250110.csv": SAMSUNG_BP,
+                            "samsunghealth_x/com.samsung.health.blood_glucose.20250110.csv": SAMSUNG_GLUCOSE,
+                        }
+                    ),
+                )
+            ]
+        )
+        assert data.source == health_import.SAMSUNG
+        rows = _by_kind(data)
+        # the second reading (999) is a typo and is left out
+        [bp] = rows["systolic_bp"]
+        assert bp.values == {"systolic_bp": 130, "diastolic_bp": 85, "heart_rate": 70}
+        # UTC time moved to the phone's own clock
+        assert bp.recorded.hour == 9
+        [glucose] = rows["blood_glucose"]
+        assert glucose.values["blood_glucose"] == pytest.approx(108.1, abs=0.1)
+        [weight] = rows["weight"]
+        assert weight.values["weight"] == pytest.approx(177.5, abs=0.1)
+        assert weight.values["height"] == pytest.approx(70.9, abs=0.1)
+
+    def test_single_csv(self):
+        data = health_import.read_files(
+            [("com.samsung.health.blood_glucose.20250110.csv", SAMSUNG_GLUCOSE.encode())]
+        )
+        assert data.counts == {"blood_glucose": 1}
+
+    def test_not_an_export(self):
+        with pytest.raises(health_import.NotAHealthExport):
+            health_import.read_files([("notes.csv", b"a,b\n1,2\n")])
+
+
+class TestEndpoints:
+    def _read(self, client, headers, patient_id, name, data):
+        return client.post(
+            "/api/v1/family/health-import/read",
+            headers=headers,
+            files=[("files", (name, data, "application/zip"))],
+            data={"patient_id": str(patient_id)},
+        )
+
+    def test_read_then_save_skips_what_is_saved(self, client, user_token_headers, test_patient):
+        export = _zip({"apple_health_export/export.xml": APPLE_XML})
+        r = self._read(client, user_token_headers, test_patient.id, "export.zip", export)
+        assert r.status_code == 200, r.text
+        found = r.json()
+        assert found["source"] == "apple_health"
+        assert found["new_count"] == found["total"] == 4
+
+        s = client.post(
+            "/api/v1/family/health-import/save",
+            headers=user_token_headers,
+            json={"token": found["token"], "patient_id": test_patient.id},
+        )
+        assert s.status_code == 201, s.text
+        assert s.json()["saved"] == 4
+
+        vitals = client.get(
+            f"/api/v1/vitals/?patient_id={test_patient.id}", headers=user_token_headers
+        ).json()
+        assert any(v.get("systolic_bp") == 122 for v in vitals)
+
+        again = self._read(client, user_token_headers, test_patient.id, "export.zip", export)
+        assert again.json()["duplicate_count"] == 4
+        assert again.json()["new_count"] == 0
+
+    def test_only_chosen_kinds(self, client, user_token_headers, test_patient):
+        export = _zip({"apple_health_export/export.xml": APPLE_XML})
+        found = self._read(client, user_token_headers, test_patient.id, "export.zip", export).json()
+        s = client.post(
+            "/api/v1/family/health-import/save",
+            headers=user_token_headers,
+            json={"token": found["token"], "patient_id": test_patient.id, "kinds": ["blood_pressure"]},
+        )
+        assert s.json()["saved"] == 1
+
+    def test_token_is_for_one_person(self, client, user_token_headers, admin_token_headers, test_patient):
+        export = _zip({"apple_health_export/export.xml": APPLE_XML})
+        found = self._read(client, user_token_headers, test_patient.id, "export.zip", export).json()
+        s = client.post(
+            "/api/v1/family/health-import/save",
+            headers=admin_token_headers,
+            json={"token": found["token"], "patient_id": test_patient.id},
+        )
+        assert s.status_code in (403, 404, 410)
+
+    def test_not_an_export(self, client, user_token_headers, test_patient):
+        r = self._read(client, user_token_headers, test_patient.id, "x.csv", b"a,b\n1,2\n")
+        assert r.status_code == 400
+
+    def test_share_target_fallback(self, client):
+        r = client.post("/share-target", follow_redirects=False)
+        assert r.status_code == 303
+        assert r.headers["location"] == "/lab-results/import"

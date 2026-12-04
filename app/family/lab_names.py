@@ -39,6 +39,10 @@ _ALIASES = {
     "fasting blood glucose": "Fasting Glucose",
     "fasting blood sugar": "Fasting Glucose",
     "fbs": "Fasting Glucose",
+    "glucose random": "Glucose",
+    "random blood glucose": "Glucose",
+    "random blood sugar": "Glucose",
+    "rbs": "Glucose",
     "thyroid stimulating hormone": "TSH",
     "vitamin d 25 oh": "Vitamin D",
     "25 oh vitamin d": "Vitamin D",
@@ -108,14 +112,33 @@ def _candidates(name: str) -> Iterable[str]:
     yield stripped + "s"
 
 
-def canonical(name: str, unit: str = "") -> Tuple[Optional[str], Optional[str]]:
-    """(canonical test name, category) or (None, None)."""
+def _urine_candidates(name: str) -> Iterable[str]:
+    # A urine report lists "Ketone", "Nitrite", "Colour" under a Urine heading;
+    # the library calls them "Ketones in Urine", "Urine Color".
+    for candidate in _candidates(name):
+        if candidate:
+            yield f"{candidate} in Urine"
+            yield f"Urine {candidate}"
+
+
+def canonical(
+    name: str, unit: str = "", urine: bool = False
+) -> Tuple[Optional[str], Optional[str]]:
+    """(canonical test name, category) or (None, None).
+
+    urine: the result reads like a urine dipstick or microscopy line (a word
+    result, or a /HPF count), so "X in Urine" is tried when X alone is not
+    found."""
     try:
         matcher = _matcher()
     except Exception:
         return None, None
     found = None
-    for candidate in _candidates(name):
+    candidates = list(_candidates(name))
+    if urine:
+        # "Bilirubin: Negative" on a urine report is not blood bilirubin
+        candidates = list(_urine_candidates(name)) + candidates
+    for candidate in candidates:
         if not candidate:
             continue
         key = candidate.lower()

@@ -1,0 +1,290 @@
+{
+  "_comment": "FAMILY: tests seen on our labs' reports (UAE: Medcare, GMC, NMC) that the upstream test_library.json does not list. Merged into the library by app/services/test_library_loader.py and frontend/src/constants/testLibrary.ts.",
+  "tests": [
+    {
+      "test_name": "Indirect Bilirubin",
+      "abbreviation": "IBIL",
+      "test_code": "1971-1",
+      "default_unit": "mg/dL",
+      "category": "hepatology",
+      "common_names": [
+        "Indirect Bilirubin",
+        "Bilirubin Indirect",
+        "Bilirubin, Indirect",
+        "Unconjugated Bilirubin",
+        "BI"
+      ],
+      "is_common": true,
+      "display_order": 1001,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Anti-Thyroglobulin Antibodies",
+      "abbreviation": "Anti-TG",
+      "test_code": "8098-6",
+      "default_unit": "IU/mL",
+      "category": "endocrinology",
+      "common_names": [
+        "Anti-TG",
+        "Antithyroglobulin Antibodies",
+        "Thyroglobulin Antibodies",
+        "TgAb",
+        "ATG"
+      ],
+      "is_common": false,
+      "display_order": 1002,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Zinc",
+      "abbreviation": "Zn",
+      "test_code": "5763-8",
+      "default_unit": "ug/dL",
+      "category": "chemistry",
+      "common_names": [
+        "Zinc",
+        "Serum Zinc",
+        "Zinc Serum",
+        "Zn"
+      ],
+      "is_common": false,
+      "display_order": 1003,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Haptoglobin",
+      "abbreviation": "HPT",
+      "test_code": "4542-7",
+      "default_unit": "g/L",
+      "category": "hematology",
+      "common_names": [
+        "Haptoglobin",
+        "Serum Haptoglobin"
+      ],
+      "is_common": false,
+      "display_order": 1004,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "G6PD",
+      "abbreviation": "G6PD",
+      "test_code": "",
+      "default_unit": "U/g Hb",
+      "category": "hematology",
+      "common_names": [
+        "G6PD",
+        "G6PD Quantitative",
+        "Glucose-6-Phosphate Dehydrogenase"
+      ],
+      "is_common": false,
+      "display_order": 1005,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Reticulocyte Count",
+      "abbreviation": "Retic",
+      "test_code": "4679-7",
+      "default_unit": "%",
+      "category": "hematology",
+      "common_names": [
+        "Reticulocyte Count",
+        "Reticulocytes",
+        "Retic Count",
+        "Retic"
+      ],
+      "is_common": false,
+      "display_order": 1006,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Nucleated Red Blood Cells",
+      "abbreviation": "nRBC",
+      "test_code": "58413-6",
+      "default_unit": "/100 WBC",
+      "category": "hematology",
+      "common_names": [
+        "Nucleated Red Blood Cells",
+        "Nucleated RBC",
+        "nRBC",
+        "NRBC"
+      ],
+      "is_common": false,
+      "display_order": 1007,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Red Cell Morphology",
+      "abbreviation": "RBC Morph",
+      "test_code": "",
+      "default_unit": "",
+      "category": "hematology",
+      "common_names": [
+        "Red Cell Morphology",
+        "RBC Morphology",
+        "Peripheral Smear"
+      ],
+      "is_common": false,
+      "display_order": 1008,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Erythropoietin",
+      "abbreviation": "EPO",
+      "test_code": "15061-5",
+      "default_unit": "mU/mL",
+      "category": "endocrinology",
+      "common_names": [
+        "Erythropoietin",
+        "EPO",
+        "Serum Erythropoietin"
+      ],
+      "is_common": false,
+      "display_order": 1009,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "JAK2 V617F Mutation",
+      "abbreviation": "JAK2",
+      "test_code": "",
+      "default_unit": "",
+      "category": "genetics",
+      "common_names": [
+        "JAK2",
+        "JAK2 V617F",
+        "JAK2 Detection by PCR",
+        "JAK2 (V617F/G1849T) Detection by PCR"
+      ],
+      "is_common": false,
+      "display_order": 1010,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Porphyrins, 24 Hour Urine",
+      "abbreviation": "Porph 24h",
+      "test_code": "",
+      "default_unit": "ug/24h",
+      "category": "chemistry",
+      "common_names": [
+        "Porphyrins (CALC)",
+        "Total Porphyrins 24h",
+        "Urine Porphyrins 24h"
+      ],
+      "is_common": false,
+      "display_order": 1011,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Porphyrins, Urine",
+      "abbreviation": "Porph Ur",
+      "test_code": "",
+      "default_unit": "ug/L",
+      "category": "chemistry",
+      "common_names": [
+        "Porphyrins (PHO)",
+        "Urine Porphyrins",
+        "Total Porphyrins"
+      ],
+      "is_common": false,
+      "display_order": 1012,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Urine Appearance",
+      "abbreviation": "Appear Ur",
+      "test_code": "5767-9",
+      "default_unit": "",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Appearance",
+        "Appearance Urine",
+        "Urine Clarity"
+      ],
+      "is_common": false,
+      "display_order": 1013,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Leukocyte Esterase in Urine",
+      "abbreviation": "LE Ur",
+      "test_code": "5799-2",
+      "default_unit": "",
+      "category": "chemistry",
+      "common_names": [
+        "Leucocyte esterase",
+        "Leukocyte Esterase",
+        "Urine Leukocyte Esterase"
+      ],
+      "is_common": false,
+      "display_order": 1014,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Casts in Urine",
+      "abbreviation": "Casts Ur",
+      "test_code": "",
+      "default_unit": "/LPF",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Casts"
+      ],
+      "is_common": false,
+      "display_order": 1015,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Crystals in Urine",
+      "abbreviation": "Cryst Ur",
+      "test_code": "",
+      "default_unit": "",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Crystals"
+      ],
+      "is_common": false,
+      "display_order": 1016,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Deposits in Urine",
+      "abbreviation": "Dep Ur",
+      "test_code": "",
+      "default_unit": "",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Deposits",
+        "Amorphous Deposits"
+      ],
+      "is_common": false,
+      "display_order": 1017,
+      "result_type": "qualitative"
+    },
+    {
+      "test_name": "Epithelial Cells in Urine",
+      "abbreviation": "Epi Ur",
+      "test_code": "11277-1",
+      "default_unit": "/HPF",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Epithelial Cells",
+        "Squamous Epithelial Cells"
+      ],
+      "is_common": false,
+      "display_order": 1018,
+      "result_type": "quantitative"
+    },
+    {
+      "test_name": "Mucus in Urine",
+      "abbreviation": "Mucus Ur",
+      "test_code": "",
+      "default_unit": "",
+      "category": "chemistry",
+      "common_names": [
+        "Urine Mucus",
+        "Mucus Threads"
+      ],
+      "is_common": false,
+      "display_order": 1019,
+      "result_type": "qualitative"
+    }
+  ]
+}

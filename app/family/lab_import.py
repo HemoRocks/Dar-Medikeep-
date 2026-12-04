@@ -91,7 +91,9 @@ def normalize(result) -> Dict:
             ref_min = ref_max = None
             ref_text = result.reference_range or None
 
-    name, category = canonical(result.test_name, result.unit or "")
+    unit_text = (result.unit or "").upper()
+    urine = result_type != "quantitative" or "HPF" in unit_text or "LPF" in unit_text
+    name, category = canonical(result.test_name, result.unit or "", urine=urine)
     status = lab_analysis.status_of(value, ref_min, ref_max, None, qualitative_value)
     if status is None and result.flag:
         flag = result.flag.lower()

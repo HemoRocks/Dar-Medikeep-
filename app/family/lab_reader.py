@@ -14,6 +14,7 @@ single-report import (pdf_text_extraction_service, marked FAMILY).
 from __future__ import annotations
 
 import io
+import re
 from typing import Dict, List, Optional
 
 import pdfplumber
@@ -159,6 +160,21 @@ def read_pages(pdf_bytes: bytes, use_ocr: Optional[bool] = None) -> Dict:
     return {"pages": pages, "ocr_pages": ocr_pages, "needs_ocr": needs_ocr}
 
 
+# Lines of a report's notes that look like a result row ("Note:- levels
+# peak around 8 a.m.", "Deficiency: <20").
+_NOT_A_UNIT = {"yrs", "years", "am", "a.m.", "pm", "p.m.", "-", "hrs"}
+_NOT_A_NAME = re.compile(r"^(?:\d+[.)]\s|note\b|optimal\b|others?$|more\s+th[ae]n\b)", re.IGNORECASE)
+
+
+def looks_like_note(result: LabTestResult) -> bool:
+    name = (result.test_name or "").strip(" *")
+    if not name or ":" in name or _NOT_A_NAME.match(name):
+        return True
+    if len(name.split()) > 8:
+        return True
+    return (result.unit or "").strip().lower() in _NOT_A_UNIT
+
+
 def parse_pages(pages: List[str]) -> Dict:
     joined = "\n".join(pages)
     medcare = UaeHospitalLabParser()
@@ -169,6 +185,7 @@ def parse_pages(pages: List[str]) -> Dict:
         generic = GenericTableLabParser()
         results = generic.parse("\f".join(pages)) if generic.can_parse(joined) else []
         lab = find_lab_name(joined)
+    results = [r for r in results if not looks_like_note(r)]
     return {
         "results": results,
         "lab_name": lab or find_lab_name(joined),

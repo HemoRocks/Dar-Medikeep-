@@ -215,3 +215,10 @@ from app.family import lab_import as family_lab_import  # noqa: E402
 api_router.include_router(
     family_lab_import.router, prefix="/family/lab-import", tags=["family"]
 )
+
+# FAMILY: Apple Health / Samsung Health exports into Vitals (app/family/health_import_api.py)
+from app.family import health_import_api as family_health_import  # noqa: E402
+
+api_router.include_router(
+    family_health_import.router, prefix="/family/health-import", tags=["family"]
+)

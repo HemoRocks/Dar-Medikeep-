@@ -122,6 +122,10 @@ setup_error_handling(app)
 # Include API routers
 app.include_router(api_router, prefix="/api/v1")
 
+from app.family.share_target import router as _family_share_router  # noqa: E402  FAMILY
+
+app.include_router(_family_share_router)  # FAMILY: share sheet fallback
+
 
 # Must be registered before setup_static_files(), whose catch-all matches every GET
 @app.get("/health")

@@ -132,10 +132,41 @@ class TestNamesAndUnits:
             ("Absolute Neutrophil count", "/uL", "Neutrophils (Absolute)"),
             ("Neutrophil", "x10E9/L", "Neutrophils (Absolute)"),
             ("Haemoglobin", "g/dL", "Hemoglobin"),
+            # added in shared/data/family_test_library.json
+            ("Bilirubin Indirect (BI)", "mg/dL", "Indirect Bilirubin"),
+            ("Anti-TG (Antithyroglobulin Antibodies)", "IU/mL", "Anti-Thyroglobulin Antibodies"),
+            ("ZINC (Serum)", "ug/dL", "Zinc"),
+            ("Glucose Random", "mg/dL", "Glucose"),
         ],
     )
     def test_canonical(self, name, unit, expected):
         assert canonical(name, unit)[0] == expected
+
+    @pytest.mark.parametrize(
+        "name,expected",
+        [
+            ("Ketone", "Ketones in Urine"),
+            ("Bilirubin", "Bilirubin in Urine"),
+            ("Colour", "Urine Color"),
+            ("Appearance", "Urine Appearance"),
+            ("Leucocyte esterase", "Leukocyte Esterase in Urine"),
+            ("Crystals", "Crystals in Urine"),
+        ],
+    )
+    def test_urine_lines(self, name, expected):
+        assert canonical(name, "", urine=True)[0] == expected
+
+    def test_note_lines_are_not_results(self):
+        from app.family.lab_reader import looks_like_note
+        from app.services.lab_parsers.base_parser import LabTestResult
+
+        def r(name, unit=None):
+            return LabTestResult(test_name=name, value=1.0, unit=unit)
+
+        assert looks_like_note(r("Deficiency:"))
+        assert looks_like_note(r("1. There is a circadian variation", "am"))
+        assert looks_like_note(r("More then", "yrs"))
+        assert not looks_like_note(r("Vitamin B12", "pg/mL"))
 
     def test_conversions(self):
         assert to_unit(1.0, "mg/dL", "umol/L", "Total Bilirubin") == pytest.approx(17.1)

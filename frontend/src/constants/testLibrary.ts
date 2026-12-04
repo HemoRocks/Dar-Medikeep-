@@ -8,13 +8,23 @@
 
 // Use relative path for CI/CD compatibility (alias may not resolve correctly in Docker builds)
 import testLibraryData from '../../../shared/data/test_library.json';
+import familyLibraryData from '../../../shared/data/family_test_library.json'; // FAMILY
 import { TestLibraryItem, TestLibraryData } from './testLibraryTypes';
 
 // Cast the imported JSON data to our typed interface
 const typedLibraryData = testLibraryData as TestLibraryData;
 
+// FAMILY: tests our labs report that the upstream library lacks
+// (shared/data/family_test_library.json, also merged on the server)
+const familyTests = (familyLibraryData as { tests: TestLibraryItem[] }).tests.filter(
+  extra =>
+    !typedLibraryData.tests.some(
+      t => t.test_name.toLowerCase() === extra.test_name.toLowerCase()
+    )
+);
+
 // Export the test library array for backward compatibility
-export const TEST_LIBRARY: TestLibraryItem[] = typedLibraryData.tests;
+export const TEST_LIBRARY: TestLibraryItem[] = [...typedLibraryData.tests, ...familyTests]; // FAMILY
 
 // Export library metadata
 export const TEST_LIBRARY_VERSION = typedLibraryData.version;

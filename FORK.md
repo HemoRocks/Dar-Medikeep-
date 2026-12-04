@@ -186,6 +186,61 @@ use (`app/services/lab_parsers/__init__.py`, marked FAMILY) and asks for
 layout text with tighter word spacing (`layout_x_tolerance`), because these
 PDFs set words so close that the default reads "TOTALPROTEIN".
 
+## Many lab reports at once, and lab trends
+
+- **Reading** (`app/family/lab_reader.py`): Medcare reports go to the parser
+  above; everything else (GMC, NMC and other table layouts) to
+  `generic_lab_parser.py`, which keeps each page's own collection date. Pages
+  whose results are pictures (scans, or GMC's image-only results) are read
+  with OCR (Tesseract, only inside the Docker image). Lines from a report's
+  notes ("Note:-", "Deficiency:") are dropped. The upstream Quick PDF Import
+  uses the same reader (`pdf_text_extraction_service.py`, FAMILY).
+- **Names and units** (`lab_names.py`): labs' names map to the test library
+  (bracketed short forms, British spellings, "Bilirubin, Total", urine
+  dipstick lines), and values convert between units so trends line up across
+  labs. Tests our labs report that upstream's library lacks are in
+  `shared/data/family_test_library.json`, merged by
+  `app/services/test_library_loader.py` and
+  `frontend/src/constants/testLibrary.ts` (both FAMILY).
+- **Bulk import** (`lab_import.py`, `/family/lab-import/read` and `/save`;
+  page `/lab-results/import`): one entry per test date, duplicates (in the
+  batch or already saved) start unticked, a report whose name, birth date or
+  age fits another family member is flagged and set to them
+  (`lab_identity.py`). Nothing is saved before the review; the PDF is attached
+  to each saved result.
+- **Trends** (`lab_analysis.py`, `/family/lab-import/insights/{patient}`;
+  page `/lab-results/insights`): out-of-range now, newly out, back in range,
+  still out, a chart per test with the normal range shaded, and a summary per
+  report. Both pages are linked from Lab Results.
+- Tests use made-up reports only (`tests/test_family_lab_import.py`). Real
+  reports stay out of git; `tests/test_zz_private_samples.py` (git-ignored)
+  runs them from a local folder.
+
+## Apple Health and Samsung Health
+
+Neither has a web API; their data stays on the phone. Both can export it, and
+the import page takes the export (`app/family/health_import.py`,
+`/family/health-import/read` and `/save`, linked from Vitals):
+
+- Apple Health: Health app, profile picture, Export All Health Data, then
+  share export.zip to Dar (or pick it on the import page).
+- Samsung Health: Settings, Download personal data; zip the folder it makes,
+  or pick its CSV files.
+
+Blood pressure and glucose come in reading by reading; weight, height, BMI,
+resting heart rate, oxygen, breathing rate and temperature as one row a day.
+Rows already imported (same source and time) are skipped. Live sync would need
+a native app (HealthKit, Health Connect).
+
+## Share to Dar
+
+`frontend/public/manifest.json` has a `share_target`, so an installed Dar
+appears in Android's share sheet for PDFs, zips, CSV and XML. The service
+worker keeps the shared files and opens the import page, which picks them up
+(`frontend/src/family/labs/sharedFiles.js`); `app/family/share_target.py`
+catches the first share before the service worker runs. iPhone Safari does
+not support share targets; on iPhone use the import page's file picker.
+
 ## Phone home screen
 
 `frontend/src/family/InstallPrompt.jsx` offers to save Dar to the home screen

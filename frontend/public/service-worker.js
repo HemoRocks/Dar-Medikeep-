@@ -9,6 +9,34 @@ const STATIC_ASSETS = [
   '/offline.html'
 ];
 
+// FAMILY: shared files wait in their own cache until the import page reads them
+const SHARE_CACHE = 'dar-shared-files';
+
+async function takeShare(request) {
+  try {
+    const form = await request.formData();
+    const files = form.getAll('files').filter(f => f && typeof f !== 'string');
+    const cache = await caches.open(SHARE_CACHE);
+    for (const key of await cache.keys()) await cache.delete(key);
+    let n = 0;
+    for (const file of files) {
+      n += 1;
+      await cache.put(
+        `/shared-file/${n}`,
+        new Response(file, {
+          headers: {
+            'Content-Type': file.type || 'application/octet-stream',
+            'X-File-Name': encodeURIComponent(file.name || `file-${n}`),
+          },
+        })
+      );
+    }
+  } catch (e) {
+    // fall through: the page shows an empty picker
+  }
+  return Response.redirect('/lab-results/import?shared=1', 303);
+}
+
 // Install event - cache static assets
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -29,7 +57,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName !== CACHE_NAME && cacheName !== SHARE_CACHE) { // FAMILY: keep shared files
             return caches.delete(cacheName);
           }
         })
@@ -43,6 +71,14 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
+
+  // FAMILY: files shared to Dar from the phone's share sheet (manifest
+  // share_target). Keep them here and open the import page, which picks
+  // them up (src/family/labs/sharedFiles.js).
+  if (request.method === 'POST' && url.pathname === '/share-target') {
+    event.respondWith(takeShare(request));
+    return;
+  }
 
   // CRITICAL: Skip ALL API calls to prevent logging loops
   if (url.pathname.startsWith('/api/')) {
