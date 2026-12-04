@@ -2,6 +2,8 @@
 
 POST /family/health-import/read   the export file(s): what is in them
 POST /family/health-import/save   save what /read found (by its token)
+POST /family/health-import/connect  readings the Android app read from
+                                    Health Connect, saved straight away
 
 An Apple export can be hundreds of MB, so /read keeps what it found in memory
 for a while (the app runs one worker) and /save only sends the token back.
@@ -226,3 +228,91 @@ def save_export(
         },
     )
     return {"saved": len(objects), "skipped": skipped}
+
+
+# ---------- Health Connect (the Dar Android app) ----------
+
+# Samsung Health readings can arrive twice: once from an earlier Samsung export
+# file and again through Health Connect. Both count when looking for repeats.
+_CONNECT_SEEN_SOURCES = (health_import.HEALTH_CONNECT, health_import.SAMSUNG)
+_DAILY_COLUMNS = ("weight", "height", "heart_rate", "oxygen_saturation", "respiratory_rate", "temperature")
+
+
+class ConnectIn(BaseModel):
+    patient_id: int
+    records: List[Dict]
+
+
+@router.post("/connect", status_code=201)
+def save_connect(
+    body: ConnectIn,
+    db: Session = Depends(deps.get_db),
+    current_user: User = Depends(deps.get_current_user),
+):
+    deps.verify_patient_access(body.patient_id, db, current_user, required_permission="edit")
+    if len(body.records) > 50000:
+        raise HTTPException(
+            status_code=413,
+            detail={"error_code": "HEALTH_TOO_BIG", "message": "Send fewer readings at a time."},
+        )
+    data = health_import.read_connect_records(body.records)
+
+    rows = (
+        db.query(Vitals)
+        .filter(
+            Vitals.patient_id == body.patient_id,
+            Vitals.import_source.in_(_CONNECT_SEEN_SOURCES),
+        )
+        .all()
+    )
+    seen_times = {r.recorded_date.replace(microsecond=0) for r in rows if r.recorded_date}
+    # one row per day for daily readings: a day that has one keeps it
+    seen_daily = {
+        (r.recorded_date.date(), column)
+        for r in rows
+        if r.recorded_date
+        for column in _DAILY_COLUMNS
+        if getattr(r, column) is not None and r.systolic_bp is None
+    }
+
+    objects = []
+    skipped = 0
+    for reading in data.readings:
+        when = reading.recorded.replace(microsecond=0)
+        values = dict(reading.values)
+        is_point = "systolic_bp" in values or "blood_glucose" in values
+        if when in seen_times:
+            skipped += 1
+            continue
+        if not is_point:
+            values = {k: v for k, v in values.items() if (when.date(), k) not in seen_daily}
+            if not values:
+                skipped += 1
+                continue
+        objects.append(
+            Vitals(
+                patient_id=body.patient_id,
+                recorded_date=when,
+                device_used=(reading.device or "Health Connect")[:200],
+                import_source=health_import.HEALTH_CONNECT,
+                **values,
+            )
+        )
+        seen_times.add(when)
+        if not is_point:
+            seen_daily.update((when.date(), k) for k in values)
+
+    for start in range(0, len(objects), 500):
+        db.bulk_save_objects(objects[start : start + 500])
+        db.flush()
+    db.commit()
+    logger.info(
+        "Health Connect readings saved",
+        extra={
+            "patient_id": body.patient_id,
+            "user_id": current_user.id,
+            "saved": len(objects),
+            "skipped": skipped,
+        },
+    )
+    return {"saved": len(objects), "skipped": skipped, "counts": data.counts}

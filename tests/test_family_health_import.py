@@ -197,3 +197,53 @@ class TestEndpoints:
         r = client.post("/share-target", follow_redirects=False)
         assert r.status_code == 303
         assert r.headers["location"] == "/lab-results/import"
+
+
+CONNECT_RECORDS = [
+    {"type": "weight", "time": "2026-11-30T07:00:00", "value": 80, "unit": "kg"},
+    {"type": "weight", "time": "2026-11-30T21:00:00", "value": 81, "unit": "kg"},
+    {"type": "blood_pressure", "time": "2026-11-30T09:00:00", "systolic": 124, "diastolic": 79, "device": "Omron"},
+    {"type": "blood_glucose", "time": "2026-11-30T08:30:00", "value": 5.5, "unit": "mmol/L"},
+    {"type": "heart_rate", "time": "2026-11-30T23:00:00", "value": 61, "resting": True},
+    {"type": "temperature", "time": "2026-12-01T08:00:00", "value": 37, "unit": "degC"},
+    {"type": "weight", "time": "bad", "value": 80},
+]
+
+
+class TestHealthConnect:
+    def test_reads_records(self):
+        data = health_import.read_connect_records(CONNECT_RECORDS)
+        assert data.source == "health_connect"
+        assert data.counts["blood_pressure"] == 1
+        assert data.counts["blood_glucose"] == 1
+        glucose = next(r for r in data.readings if "blood_glucose" in r.values)
+        assert glucose.values["blood_glucose"] == pytest.approx(99.1, abs=0.1)
+        day = next(r for r in data.readings if "weight" in r.values)
+        assert day.values["weight"] == pytest.approx(178.6, abs=0.1)  # last of the day
+        assert day.values["heart_rate"] == 61
+
+    def test_save_twice_saves_once(self, client, user_token_headers, test_patient):
+        body = {"patient_id": test_patient.id, "records": CONNECT_RECORDS}
+        first = client.post("/api/v1/family/health-import/connect", headers=user_token_headers, json=body)
+        assert first.status_code == 201, first.text
+        assert first.json()["saved"] == 4  # bp, glucose, 30 Nov daily, 1 Dec daily
+        again = client.post("/api/v1/family/health-import/connect", headers=user_token_headers, json=body)
+        assert again.json()["saved"] == 0
+
+        # a later sync on the same day adds no second weight for that day
+        later = client.post(
+            "/api/v1/family/health-import/connect",
+            headers=user_token_headers,
+            json={"patient_id": test_patient.id, "records": [
+                {"type": "weight", "time": "2026-11-30T22:30:00", "value": 81.2, "unit": "kg"},
+            ]},
+        )
+        assert later.json()["saved"] == 0
+
+    def test_other_persons_record(self, client, admin_token_headers, test_patient):
+        r = client.post(
+            "/api/v1/family/health-import/connect",
+            headers=admin_token_headers,
+            json={"patient_id": test_patient.id, "records": CONNECT_RECORDS},
+        )
+        assert r.status_code in (403, 404)

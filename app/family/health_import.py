@@ -36,8 +36,13 @@ from xml.etree.ElementTree import iterparse
 
 APPLE = "apple_health"
 SAMSUNG = "samsung_health"
+HEALTH_CONNECT = "health_connect"
 
-SOURCE_NAMES = {APPLE: "Apple Health", SAMSUNG: "Samsung Health"}
+SOURCE_NAMES = {
+    APPLE: "Apple Health",
+    SAMSUNG: "Samsung Health",
+    HEALTH_CONNECT: "Health Connect",
+}
 
 KINDS = (
     "blood_pressure",
@@ -481,4 +486,65 @@ def read_files(items: Iterable[Tuple[str, object]]) -> HealthData:
             "No Apple Health or Samsung Health data found in the file."
         )
     data.readings, data.counts = collector.build()
+    return data
+
+
+# ---------- Android Health Connect (the Dar phone app) ----------
+
+# What the phone app sends: one dict per Health Connect record, times already
+# in the phone's local time (no zone), units as Health Connect gives them.
+#   {"type": "weight", "time": "2026-12-04T07:50:00", "value": 78.4, "unit": "kg"}
+#   {"type": "blood_pressure", "time": ..., "systolic": 128, "diastolic": 82}
+#   {"type": "heart_rate", "time": ..., "value": 64, "resting": true}
+# Samsung Health writes into Health Connect, so this is how its readings reach
+# Dar without an export file.
+
+
+def _connect_time(text) -> Optional[datetime]:
+    try:
+        when = datetime.fromisoformat(str(text).replace("Z", ""))
+    except (TypeError, ValueError):
+        return None
+    return when.replace(tzinfo=None, microsecond=0)
+
+
+def _float(value) -> Optional[float]:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def read_connect_records(records: Iterable[Dict]) -> HealthData:
+    collector = _Collector()
+    for record in records:
+        when = _connect_time(record.get("time"))
+        if when is None:
+            continue
+        kind = record.get("type")
+        device = (record.get("device") or None)
+        value = _float(record.get("value"))
+        unit = record.get("unit") or ""
+        if kind == "blood_pressure":
+            systolic, diastolic = _float(record.get("systolic")), _float(record.get("diastolic"))
+            if systolic is not None and diastolic is not None:
+                collector.bp_part(when, "systolic_bp", systolic, device)
+                collector.bp_part(when, "diastolic_bp", diastolic, device)
+        elif kind == "blood_glucose" and value is not None:
+            collector.add_glucose(when, _glucose_mg_dl(value, unit or "mmol/L"), device)
+        elif kind == "weight" and value is not None:
+            collector.add_daily(when, "weight", _to_lb(value, unit or "kg"))
+        elif kind == "height" and value is not None:
+            collector.add_daily(when, "height", _to_in(value, unit or "m"))
+        elif kind == "heart_rate" and value is not None:
+            collector.add_daily(when, "heart_rate", value, resting=bool(record.get("resting")))
+        elif kind == "oxygen_saturation" and value is not None:
+            collector.add_daily(when, "oxygen_saturation", value)
+        elif kind == "respiratory_rate" and value is not None:
+            collector.add_daily(when, "respiratory_rate", value)
+        elif kind == "temperature" and value is not None:
+            collector.add_daily(when, "temperature", _to_f(value, unit or "degC"))
+    data = HealthData(source=HEALTH_CONNECT)
+    data.readings, data.counts = collector.build()
+    data.files_read = 1
     return data
