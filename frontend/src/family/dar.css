@@ -1710,3 +1710,40 @@ img[src$='medikeep.svg'] {
     white-space: nowrap;
   }
 }
+
+/* ---------- Sign-in page ---------- */
+[class*='loginContainer'] [class*='loginDivider'] {
+  font-size: 14px !important;
+}
+
+[class*='loginContainer'] [class*='loginDivider'] * {
+  font-size: inherit !important;
+}
+
+/* Show-password eye: a 40px target. */
+[class*='loginContainer'] [class*='inputIconSuffix'] {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+/* Passkey and "Create account": same height, same outline, spaced apart. */
+[class*='loginContainer'] .dar-passkey-btn {
+  min-height: var(--dar-tap);
+  font-size: 17px !important;
+}
+
+[class*='loginContainer'] [class*='loginActions'] {
+  margin-top: 12px !important;
+}
+
+[class*='loginContainer'] button[class*='createUserBtn'] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--dar-line) !important;
+  color: var(--dar-accent) !important;
+  font-size: 17px !important;
+}
