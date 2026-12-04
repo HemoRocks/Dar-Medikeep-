@@ -9,7 +9,9 @@
 
 param([switch]$NoPush)
 
-$ErrorActionPreference = 'Stop'
+# Not 'Stop': docker writes its normal progress to stderr, which Windows
+# PowerShell would treat as a failure. Exit codes are checked instead.
+$ErrorActionPreference = 'Continue'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 Set-Location $root
 
