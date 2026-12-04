@@ -1665,3 +1665,19 @@ img[src$='medikeep.svg'] {
     min-height: 44px;
   }
 }
+
+/* ---------- Arabic: numbers and Latin values keep their own direction ---------- */
+/* Card values and table cells take their direction from their own text, so
+   "+971 4 555 0104" is not reversed into "0104 555 4 971+". */
+[dir='rtl'] .mantine-Card-root .mantine-Stack-root > .mantine-Group-root:has(> p[data-size]:first-child),
+[dir='rtl'] .mantine-Card-root .mantine-Stack-root > .mantine-Group-root > p[data-size]:not(:first-child),
+[dir='rtl'] .mantine-Table-td,
+[dir='rtl'] .mantine-Table-td > :where(span, p, div, a) {
+  unicode-bidi: plaintext;
+}
+
+/* ...while every cell still lines up on the right, like its heading. */
+[dir='rtl'] .mantine-Table-td,
+[dir='rtl'] .mantine-Table-td > :where(span, p, div) {
+  text-align: right;
+}
