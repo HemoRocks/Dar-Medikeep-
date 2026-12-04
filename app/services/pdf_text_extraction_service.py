@@ -409,6 +409,11 @@ class PDFTextExtractionService:
                     parsed_result["fallback_triggered"] = False
                     return parsed_result
 
+                # FAMILY: other lab layouts, and results pasted in as pictures
+                family_result = self._family_read(pdf_bytes, filename_hash)
+                if family_result:
+                    return family_result
+
                 # Fallback to generic cleaning if no lab parser matched
                 cleaned_text = self._clean_extracted_text(native_result["text"])
 
@@ -432,6 +437,11 @@ class PDFTextExtractionService:
                     "lab_name": "Unknown",
                     "fallback_triggered": False,
                 }
+
+            # FAMILY: scanned reports, read page by page into test rows
+            family_result = self._family_read(pdf_bytes, filename_hash)
+            if family_result:
+                return family_result
 
             # Phase 2: Fallback to OCR (slow path) - only if available
             if not self.ocr_available:
@@ -516,6 +526,37 @@ class PDFTextExtractionService:
                 "error": EXTRACTION_FAILED_MESSAGE,
                 "fallback_triggered": False,
             }
+
+    def _family_read(self, pdf_bytes: bytes, filename_hash: str) -> Optional[Dict]:
+        """FAMILY: app/family/lab_reader.py for layouts no parser above knows
+        (GMC Clinics, NMC, referral labs) and results that are pictures."""
+        try:
+            from app.family.lab_reader import read_report, results_as_text
+
+            report = read_report(pdf_bytes)
+        except Exception as e:
+            logger.warning(
+                "Family lab reader failed",
+                extra={"component": "PDFTextExtractionService", "error": str(e)[:200]},
+            )
+            return None
+        results = report["results"]
+        if not results:
+            return None
+        text = results_as_text(results)
+        dates = [r.test_date for r in results if r.test_date]
+        return {
+            "text": text,
+            "page_count": report["page_count"],
+            "char_count": len(text),
+            "method": "family_lab_reader_ocr" if report["ocr_pages"] else "family_lab_reader",
+            "confidence": 0.85 if report["ocr_pages"] else 0.95,
+            "error": None,
+            "lab_name": report["lab_name"] or "Lab report",
+            "test_count": len(results),
+            "test_date": dates[0] if dates else report["report_date"],
+            "fallback_triggered": False,
+        }
 
     def _extract_native_text(self, pdf_bytes: bytes) -> Dict:
         """Extract text using pdfplumber (fast, for digital PDFs)."""

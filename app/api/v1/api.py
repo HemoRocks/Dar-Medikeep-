@@ -208,3 +208,10 @@ from app.family import passkeys as family_passkeys  # noqa: E402
 api_router.include_router(
     family_passkeys.router, prefix="/family/passkeys", tags=["family"]
 )
+
+# FAMILY: import many lab reports at once, and read them (app/family/lab_import.py)
+from app.family import lab_import as family_lab_import  # noqa: E402
+
+api_router.include_router(
+    family_lab_import.router, prefix="/family/lab-import", tags=["family"]
+)
