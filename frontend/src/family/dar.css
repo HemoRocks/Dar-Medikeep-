@@ -1547,3 +1547,16 @@ img[src$='medikeep.svg'] {
 .mantine-Combobox-optionsDropdownCheckIcon {
   color: var(--dar-accent);
 }
+
+/* ---------- Dark mode: text on the lavender accent ---------- */
+/* Mantine picks white text for filled indigo buttons even in dark mode,
+   where the accent is a light lavender; use the dark ink instead. */
+[data-mantine-color-scheme='dark'] .mantine-Button-root[data-variant='filled'][style*='--mantine-color-primary-filled'],
+[data-mantine-color-scheme='dark'] .mantine-Button-root[data-variant='filled'][style*='--mantine-color-blue-filled'],
+[data-mantine-color-scheme='dark'] .mantine-Button-root[data-variant='filled']:not([style*='--button-bg']),
+[data-mantine-color-scheme='dark'] .mantine-ActionIcon-root[data-variant='filled'][style*='--mantine-color-primary-filled'],
+[data-mantine-color-scheme='dark'] .view-toggle-btn.active {
+  --button-color: var(--dar-on-accent) !important;
+  --ai-color: var(--dar-on-accent) !important;
+  color: var(--dar-on-accent) !important;
+}
