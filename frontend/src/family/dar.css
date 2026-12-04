@@ -1560,3 +1560,108 @@ img[src$='medikeep.svg'] {
   --ai-color: var(--dar-on-accent) !important;
   color: var(--dar-on-accent) !important;
 }
+
+/* ---------- Sweep: small text and small targets ---------- */
+/* Badges (status, dose, family member): at least 12-13px text. */
+.mantine-Badge-root {
+  --badge-fz-xs: 12px;
+  --badge-fz-sm: 13px;
+  --badge-height-xs: 20px;
+  --badge-height-sm: 24px;
+}
+
+/* Dashboard: tile names, banner text and resource links at a readable size. */
+.dashboard-module-card .mantine-Text-root,
+.dashboard-resource-item .mantine-Text-root {
+  font-size: 15px !important;
+}
+
+.mantine-Paper-root[style*='primary-color-filled'] .mantine-Text-root,
+.mantine-Paper-root[style*='primary-color-filled'] .mantine-Badge-root {
+  font-size: 15px !important;
+}
+
+.mantine-Paper-root[style*='primary-color-filled'] .mantine-Badge-root {
+  height: auto;
+  min-height: 30px;
+  padding-block: 4px;
+  text-transform: none;
+}
+
+/* Patient Information: the "Edit Profile" button is no longer covered by
+   the name card, and the card is a plain Dar surface. */
+.patient-hero {
+  background: var(--dar-accent) !important;
+}
+
+[data-mantine-color-scheme='dark'] .patient-hero {
+  background: #2b3a67 !important;
+}
+
+.patient-hero-profile {
+  background: var(--dar-surface) !important;
+  border: 1px solid var(--dar-line) !important;
+  box-shadow: var(--dar-shadow) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.patient-hero-actions .mantine-Button-root {
+  color: #fbfaf7 !important;
+}
+
+@media (max-width: 768px) {
+  .patient-hero {
+    padding-top: 68px !important;
+  }
+
+  /* Long page titles end in "…" instead of running under the menu button. */
+  .page-header .page-title {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  .page-header .page-title .title-icon {
+    display: inline-block !important;
+    vertical-align: -2px;
+    margin-inline-end: 8px;
+  }
+
+  .page-header .header-right {
+    margin-inline-start: 8px;
+  }
+
+  .header-mobile-nav-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 999px !important;
+  }
+
+  /* Icon buttons (filters, patient switcher, page arrows): 40px or more,
+     except the small ones inside fields and tags. */
+  .mantine-ActionIcon-root:not(.mantine-Input-section *):not(.mantine-Badge-root *):not(
+      .mantine-Pill-root *
+    ):not(.mantine-Modal-close) {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .mantine-Pagination-control {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+.mantine-Badge-root {
+  font-size: max(12px, var(--badge-fz, 12px)) !important;
+}
+
+.dashboard-stat-card .mantine-Text-root {
+  font-size: max(14px, 1em) !important;
+}
+
+@media (max-width: 768px) {
+  .mantine-Tabs-tab {
+    min-height: 44px;
+  }
+}
