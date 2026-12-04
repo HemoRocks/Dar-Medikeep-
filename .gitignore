@@ -153,3 +153,6 @@ report.html
 audit/
 docs/superpowers/
 docs/research/
+
+# Android APKs copied out of the Gradle build
+dist-android/

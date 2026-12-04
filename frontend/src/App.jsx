@@ -48,6 +48,8 @@ import LabImport from './family/labs/LabImport'; // FAMILY
 import LabInsights from './family/labs/LabInsights'; // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
+import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
+import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -445,6 +447,7 @@ function App() {
                     <WhatsNewTrigger />
                     <BottomTabBar /> {/* FAMILY */}
                     <InstallPrompt /> {/* FAMILY */}
+                    <NativeShell /> {/* FAMILY: Android app */}
                     {/* <ActivityTracker /> */}
                     <div className="App">
                       <div style={{ flex: 1 }}>
@@ -517,6 +520,15 @@ function App() {
                             element={
                               <ProtectedRoute>
                                 <LabImport />
+                              </ProtectedRoute>
+                            }
+                          />
+                          {/* FAMILY: Android app sync and Health Connect */}
+                          <Route
+                            path="/sync"
+                            element={
+                              <ProtectedRoute>
+                                <SyncPage />
                               </ProtectedRoute>
                             }
                           />

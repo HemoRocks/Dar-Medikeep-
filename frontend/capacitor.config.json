@@ -1,0 +1,15 @@
+{
+  "appId": "app.dar.family",
+  "appName": "Dar",
+  "webDir": "build",
+  "android": {
+    "path": "android"
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "CapacitorCookies": { "enabled": true }
+  }
+}

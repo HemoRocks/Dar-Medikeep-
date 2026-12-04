@@ -17,6 +17,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconDots, IconShare2, IconX } from '@tabler/icons-react';
 import { useAuth } from '../contexts/AuthContext';
+import { isNativeApp } from './native/platform';
 
 const DISMISS_KEY = 'dar-install-dismissed-at';
 const DISMISS_DAYS = 30;
@@ -63,7 +64,7 @@ export default function InstallPrompt() {
   const location = useLocation();
   const [canInstall, setCanInstall] = useState(Boolean(deferredPrompt));
   const [hidden, setHidden] = useState(
-    () => isStandalone() || recentlyDismissed()
+    () => isNativeApp() || isStandalone() || recentlyDismissed()
   );
 
   useEffect(() => {
