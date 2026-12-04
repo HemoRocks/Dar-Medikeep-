@@ -1373,3 +1373,22 @@ img[src$='medikeep.svg'] {
     width: 100%;
   }
 }
+
+/* ---------- Page header ---------- */
+/* Upstream keeps the title stuck to the top; with Dar's see-through header
+   the page ran underneath it. The title now scrolls with the page. */
+.page-header,
+.page-header.dashboard-header {
+  position: relative !important;
+}
+
+/* Back pill: centred with the title, readable, easy to hit. */
+.page-header .back-button {
+  margin: 0 !important;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
