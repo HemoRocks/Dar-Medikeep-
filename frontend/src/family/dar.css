@@ -1747,3 +1747,69 @@ img[src$='medikeep.svg'] {
   color: var(--dar-accent) !important;
   font-size: 17px !important;
 }
+
+/* FAMILY: /app-sign-in, the browser page that hands a sign-in back to the app */
+.dar-passkey-note {
+  margin: 8px 0 0;
+  font: 400 14px/1.45 var(--dar-font-ui);
+  color: var(--dar-ink-2);
+  text-align: center;
+}
+
+.dar-app-handoff {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.dar-app-handoff-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--dar-surface);
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-radius-card);
+  box-shadow: var(--dar-shadow);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.dar-app-handoff-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--dar-accent-rgb), 0.12);
+  color: var(--dar-accent);
+}
+
+.dar-app-handoff h1.dar-app-handoff-title {
+  margin: 4px 0 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.dar-app-handoff-text {
+  margin: 0;
+  font: 400 16px/1.5 var(--dar-font-ui);
+  color: var(--dar-ink-2);
+}
+
+.dar-app-handoff-btn {
+  margin-top: 8px;
+  min-height: 52px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--dar-accent);
+  color: #fff;
+  font: 600 17px/1 var(--dar-font-ui);
+  text-decoration: none;
+}

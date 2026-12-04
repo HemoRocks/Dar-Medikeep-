@@ -50,6 +50,7 @@ const NEVER_QUEUE = [
   '/frontend-logs',
   '/auth/',
   '/family/passkeys',
+  '/family/app-link',
   '/family/health-import',
   '/family/lab-import',
   '/upload',
@@ -75,6 +76,7 @@ const state = {
   lastSync: Number(localStorage.getItem(LAST_SYNC_KEY) || 0) || null,
   offlineSince: null, // when saved data started being shown
   place: 'away', // 'home': the NAS on the home network; 'away': Tailscale
+  localNetwork: 'granted', // Android 17 permission to reach the home network
 };
 const listeners = new Set();
 
@@ -642,8 +644,9 @@ export function chooseServer() {
   if (choosing) return choosing;
   choosing = (async () => {
     const before = serverOrigin();
-    const home = homeOrigin();
+    let home = homeOrigin();
     let place = 'away';
+    if (home && !(await localNetworkAllowed())) home = '';
     if (home) {
       try {
         const ping = await withTimeout(originalFetch(`${home}/health`, { method: 'GET' }), HOME_MS);
@@ -669,6 +672,46 @@ export function chooseServer() {
     choosing = null;
   });
   return choosing;
+}
+
+const ASKED_KEY = 'dar.localNetworkAsked';
+
+// Android 17 asks once whether Dar may use the home network
+async function localNetworkAllowed() {
+  let answer = 'granted';
+  try {
+    answer = (await DarServer.localNetwork()).state;
+    if (answer === 'prompt' && !localStorage.getItem(ASKED_KEY)) {
+      localStorage.setItem(ASKED_KEY, '1');
+      answer = (await DarServer.allowLocalNetwork()).state;
+    }
+  } catch {
+    /* older app shell: no such permission */
+  }
+  if (state.localNetwork !== answer) {
+    state.localNetwork = answer;
+    emit();
+  }
+  return answer === 'granted';
+}
+
+/** The Sync page's "Allow" button. */
+export async function allowLocalNetwork() {
+  try {
+    const { state: answer } = await DarServer.allowLocalNetwork();
+    state.localNetwork = answer;
+  } catch {
+    /* ignore */
+  }
+  emit();
+  if (state.localNetwork === 'denied') {
+    // Android won't ask again: Dar's settings, Permissions, Nearby devices
+    await DarServer.openAppSettings().catch(() => {});
+    return state.localNetwork;
+  }
+  await chooseServer();
+  if (!state.reachable) await probeServer();
+  return state.localNetwork;
 }
 
 function scheduleSync(delay) {
@@ -728,7 +771,15 @@ export async function installOffline() {
     }
     const method = (init.method || 'GET').toUpperCase();
     if (method === 'GET') return handleGet(url, init);
-    if (new URL(url).pathname.includes('/auth/logout')) forgetSaved();
+    if (new URL(url).pathname.includes('/auth/logout')) {
+      forgetSaved();
+      const answer = await handleChange(method, url, init);
+      // the sign-in was carried to both addresses: end it on both
+      await DarServer.clearCookies({
+        urls: [homeOrigin(), awayOrigin()].filter(Boolean),
+      }).catch(() => {});
+      return answer;
+    }
     return handleChange(method, url, init);
   };
 

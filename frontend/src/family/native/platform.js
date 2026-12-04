@@ -17,8 +17,10 @@ export const DEFAULT_SERVER =
 export const DEFAULT_HOME =
   import.meta.env.VITE_DAR_HOME_SERVER ?? 'http://192.168.1.168:8005';
 
-// 'home' while the home address answers, else 'away' (offline.js decides)
-let where = 'away';
+// 'home' while the home address answers, else 'away' (offline.js decides).
+// Kept between starts, so the sign-in is carried from the address used last.
+const PLACE_KEY = 'dar.place';
+let where = localStorage.getItem(PLACE_KEY) === 'home' ? 'home' : 'away';
 
 export function isNativeApp() {
   try {
@@ -51,6 +53,7 @@ export function serverPlace() {
 
 export function setServerPlace(place) {
   where = place === 'home' ? 'home' : 'away';
+  localStorage.setItem(PLACE_KEY, where);
 }
 
 export function setServerOrigin(value) {

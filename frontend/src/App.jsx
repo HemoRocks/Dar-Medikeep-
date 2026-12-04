@@ -50,6 +50,7 @@ import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
 import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
+import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -529,6 +530,14 @@ function App() {
                             element={
                               <ProtectedRoute>
                                 <SyncPage />
+                              </ProtectedRoute>
+                            }
+                          />
+                          <Route
+                            path="/app-sign-in"
+                            element={
+                              <ProtectedRoute>
+                                <AppSignInPage />
                               </ProtectedRoute>
                             }
                           />

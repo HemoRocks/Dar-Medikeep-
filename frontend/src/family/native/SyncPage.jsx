@@ -20,6 +20,7 @@ import {
 import patientApi from '../../services/api/patientApi';
 import { useDateFormat } from '../../hooks/useDateFormat';
 import {
+  allowLocalNetwork,
   queuedChanges,
   resolveChange,
   subscribeSync,
@@ -353,6 +354,14 @@ export default function SyncPage() {
 
       <h2 className="dar-sync-label">{t('family:sync.serverLabel')}</h2>
       <section className="dar-sync-card">
+        {homeOrigin() && status.localNetwork !== 'granted' && (
+          <div className="dar-sync-note-row">
+            <p className="dar-sync-note">{t('family:sync.localNetwork')}</p>
+            <button type="button" className="dar-sync-btn2" onClick={() => allowLocalNetwork()}>
+              {t('family:sync.allowLocalNetwork')}
+            </button>
+          </div>
+        )}
         <TextInput
           label={t('family:sync.homeServer')}
           description={t('family:sync.homeServerHint')}

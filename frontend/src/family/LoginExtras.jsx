@@ -4,6 +4,8 @@
  * - KeepSignedInBox: "Keep me signed in", on by default (family/keepSignedIn.js).
  * - PasskeySignIn: "Sign in with a passkey", and the passkey suggestion in
  *   the username field's autofill where the browser supports it.
+ *   In the Android app passkeys run in the phone's browser instead
+ *   (native/appSignIn.js), since they belong to Dar's https address.
  * - savePassword(): asks Chrome-based browsers to offer saving the password,
  *   since a sign-in that never reloads the page is easy for them to miss.
  */
@@ -20,6 +22,8 @@ import {
   passkeysSupported,
   signInWithPasskey,
 } from './passkeys';
+import { isNativeApp } from './native/platform';
+import { listenForBrowserSignIn, startBrowserSignIn } from './native/appSignIn';
 
 export function savePassword(username, password) {
   try {
@@ -55,9 +59,65 @@ export function KeepSignedInBox() {
 
 const quietErrors = new Set(['NotAllowedError', 'AbortError']);
 
-export function PasskeySignIn({ onSignedIn, formVisible }) {
+export function PasskeySignIn(props) {
+  return isNativeApp() ? <AppPasskeySignIn {...props} /> : <BrowserPasskeySignIn {...props} />;
+}
+
+function AppPasskeySignIn({ onSignedIn }) {
   const { t } = useTranslation('family');
   const { completePasskeyLogin } = useAuth();
+  const [busy, setBusy] = useState(false);
+
+  useEffect(
+    () =>
+      listenForBrowserSignIn(
+        async response => {
+          setBusy(false);
+          const result = completePasskeyLogin(response);
+          if (result.success) await onSignedIn(result);
+          else notifyError('family:signIn.passkeyFailed');
+        },
+        () => {
+          setBusy(false);
+          notifyError('family:signIn.passkeyFailed');
+        }
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- listen once
+    []
+  );
+
+  return (
+    <>
+      <button
+        type="button"
+        className="dar-passkey-btn"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            await startBrowserSignIn();
+          } catch {
+            notifyError('family:signIn.passkeyFailed');
+          } finally {
+            // the browser may simply be closed: let the button work again
+            setTimeout(() => setBusy(false), 3000);
+          }
+        }}
+      >
+        <IconFingerprint size={20} stroke={1.6} aria-hidden="true" />
+        {busy ? t('signIn.passkeyWaiting') : t('signIn.passkey')}
+      </button>
+      <p className="dar-passkey-note">{t('signIn.passkeyInBrowser')}</p>
+    </>
+  );
+}
+
+AppPasskeySignIn.propTypes = { onSignedIn: PropTypes.func.isRequired };
+
+function BrowserPasskeySignIn({ onSignedIn, formVisible }) {
+  const { t } = useTranslation('family');
+  const { completePasskeyLogin } = useAuth();
+
   const [busy, setBusy] = useState(false);
   const supported = passkeysSupported();
 
@@ -122,6 +182,11 @@ export function PasskeySignIn({ onSignedIn, formVisible }) {
     </button>
   );
 }
+
+BrowserPasskeySignIn.propTypes = {
+  onSignedIn: PropTypes.func.isRequired,
+  formVisible: PropTypes.bool,
+};
 
 PasskeySignIn.propTypes = {
   onSignedIn: PropTypes.func.isRequired,

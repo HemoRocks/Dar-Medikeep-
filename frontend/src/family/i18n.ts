@@ -47,6 +47,14 @@ const en = {
     passkeyUnknown:
       'This passkey is not saved in Dar. Sign in with your password, then add it in Settings.',
     passkeyNeedsHttps: 'Passkeys only work on the https address of Dar.',
+    passkeyInBrowser: 'Opens Dar in your browser to use your passkey. Tailscale needs to be on.',
+  },
+  appSignIn: {
+    title: 'Back to the Dar app',
+    text: 'You are signed in. Dar should open by itself.',
+    open: 'Open Dar',
+    failed: 'Could not sign in the app',
+    failedText: 'Close this page and try again from the Dar app.',
   },
   passkeys: {
     title: 'Passkeys',
@@ -259,6 +267,8 @@ const en = {
     serverHint: 'Used everywhere else. The phone needs Tailscale on to reach it.',
     homeServer: 'At home',
     homeServerHint: 'Used when the phone is on your home network, so Tailscale can stay off. Leave empty to always use Tailscale.',
+    localNetwork: 'To use the home address, Android needs your OK for Dar to reach devices on your home network.',
+    allowLocalNetwork: 'Allow home network',
     placeHome: 'at home',
     placeAway: 'through Tailscale',
     saveServer: 'Save and reload',
@@ -342,6 +352,14 @@ const ar: typeof en = {
     passkeyUnknown:
       'مفتاح المرور هذا غير محفوظ في دار. ادخل بكلمة المرور ثم أضفه من الإعدادات.',
     passkeyNeedsHttps: 'مفاتيح المرور تعمل فقط على عنوان https الخاص بدار.',
+    passkeyInBrowser: 'يفتح دار في المتصفح لاستخدام مفتاح المرور. يجب أن يكون Tailscale مفعّلاً.',
+  },
+  appSignIn: {
+    title: 'العودة إلى تطبيق دار',
+    text: 'تم تسجيل دخولك. سيفتح دار تلقائياً.',
+    open: 'افتح دار',
+    failed: 'تعذّر تسجيل الدخول إلى التطبيق',
+    failedText: 'أغلق هذه الصفحة وحاول مجدداً من تطبيق دار.',
   },
   passkeys: {
     title: 'مفاتيح المرور',
@@ -554,6 +572,8 @@ const ar: typeof en = {
     serverHint: 'يُستخدم في أي مكان آخر. يحتاج الهاتف إلى تشغيل Tailscale للوصول إليه.',
     homeServer: 'في المنزل',
     homeServerHint: 'يُستخدم عندما يكون الهاتف على شبكة المنزل، فيمكن إبقاء Tailscale مطفأ. اتركه فارغاً لاستخدام Tailscale دائماً.',
+    localNetwork: 'لاستخدام عنوان المنزل، يحتاج Android إلى موافقتك ليصل دار إلى الأجهزة على شبكة المنزل.',
+    allowLocalNetwork: 'السماح بشبكة المنزل',
     placeHome: 'في المنزل',
     placeAway: 'عبر Tailscale',
     saveServer: 'احفظ وأعد التحميل',

@@ -278,3 +278,11 @@
   background: var(--dar-alert-bg);
   color: var(--dar-alert-fg);
 }
+
+.dar-sync-note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dar-line);
+}

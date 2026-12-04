@@ -38,6 +38,14 @@
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
 
+            <!-- Back from passkey sign-in in the browser -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="app.dar.family" android:host="signed-in" />
+            </intent-filter>
+
             <!-- Health Connect shows why Dar asks (Android 13 and older) -->
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
@@ -72,6 +80,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17: needed to reach the NAS on the home network (192.168.1.168) -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- Health Connect: read only -->
     <uses-permission android:name="android.permission.health.READ_WEIGHT" />
