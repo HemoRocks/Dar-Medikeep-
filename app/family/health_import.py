@@ -37,11 +37,13 @@ from xml.etree.ElementTree import iterparse
 APPLE = "apple_health"
 SAMSUNG = "samsung_health"
 HEALTH_CONNECT = "health_connect"
+BEURER = "beurer_health_manager"
 
 SOURCE_NAMES = {
     APPLE: "Apple Health",
     SAMSUNG: "Samsung Health",
     HEALTH_CONNECT: "Health Connect",
+    BEURER: "Beurer HealthManager Pro",
 }
 
 KINDS = (
@@ -457,6 +459,14 @@ def read_files(items: Iterable[Tuple[str, object]]) -> HealthData:
             data.source = data.source or APPLE
             data.files_read += 1
             return
+        if lower.endswith(".csv"):
+            with opener() as stream:
+                text = _decode(stream.read())
+            if is_beurer_csv(text):
+                read_beurer_csv(text, collector)
+                data.source = data.source or BEURER
+                data.files_read += 1
+                return
         kind = samsung_kind(name)
         if kind:
             with opener() as stream:
@@ -483,10 +493,157 @@ def read_files(items: Iterable[Tuple[str, object]]) -> HealthData:
 
     if not data.files_read:
         raise NotAHealthExport(
-            "No Apple Health or Samsung Health data found in the file."
+            "No Apple Health, Samsung Health or Beurer data found in the file."
         )
     data.readings, data.counts = collector.build()
     return data
+
+
+# ---------- Beurer HealthManager Pro (CSV export) ----------
+
+# The export is ";"-separated and made of blocks: "User details", then one
+# block per measurement ("Blood pressure", "Weight", "Blood glucose", ...),
+# each a title line, a header line starting "Date;Time;..." and rows, ended
+# by a blank line. Summary blocks ("Whole day", "Morning", ...) have no Date
+# column and are skipped. Dates are DD/MM/YYYY (MM/DD/YYYY is recognised
+# when a day above 12 shows it).
+
+_BEURER_DATE = re.compile(r"^(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})$")
+_UNIT_IN_HEADER = re.compile(r"\(([^)]+)\)|\[([^\]]+)\]")
+
+
+def is_beurer_csv(text: str) -> bool:
+    head = text.lstrip("\ufeff")[:4000]
+    return bool(
+        re.search(r"^Date;Time;", head, re.M | re.I)
+        and ("User details" in head or "HealthManager" in head or re.search(r"^Date;Time;Sys;Dia", head, re.M | re.I))
+    )
+
+
+def _beurer_blocks(text: str):
+    lines = [line.strip() for line in text.lstrip("\ufeff").splitlines()]
+    i = 0
+    while i < len(lines):
+        if lines[i].lower().startswith("date;time;"):
+            title = lines[i - 1] if i and ";" not in lines[i - 1] else ""
+            header = [h.strip() for h in lines[i].split(";")]
+            rows = []
+            i += 1
+            while i < len(lines) and lines[i] and ";" in lines[i]:
+                rows.append([c.strip() for c in lines[i].split(";")])
+                i += 1
+            yield title, header, rows
+        i += 1
+
+
+def _beurer_day_first(blocks) -> bool:
+    for _, _, rows in blocks:
+        for row in rows:
+            m = _BEURER_DATE.match(row[0]) if row else None
+            if not m or len(m.group(1)) == 4:
+                continue
+            a, b = int(m.group(1)), int(m.group(2))
+            if a > 12:
+                return True
+            if b > 12:
+                return False
+    return True
+
+
+def _beurer_time(date: str, clock: str, day_first: bool) -> Optional[datetime]:
+    m = _BEURER_DATE.match(date)
+    if not m:
+        return None
+    a, b, c = m.groups()
+    if len(a) == 4:
+        year, month, day = int(a), int(b), int(c)
+    elif day_first:
+        day, month, year = int(a), int(b), int(c)
+    else:
+        month, day, year = int(a), int(b), int(c)
+    if year < 100:
+        year += 2000
+    hour, minute = 0, 0
+    t = re.match(r"^(\d{1,2}):(\d{2})", clock or "")
+    if t:
+        hour, minute = int(t.group(1)), int(t.group(2))
+    try:
+        return datetime(year, month, day, hour, minute)
+    except ValueError:
+        return None
+
+
+def _beurer_num(text: str) -> Optional[float]:
+    m = re.search(r"-?\d+(?:[.,]\d+)?", text or "")
+    return float(m.group(0).replace(",", ".")) if m else None
+
+
+def _beurer_unit(header: str, cell: str) -> str:
+    m = _UNIT_IN_HEADER.search(header)
+    if m:
+        return (m.group(1) or m.group(2)).strip()
+    m = re.search(r"[A-Za-z/%°]+$", cell or "")
+    return m.group(0) if m else ""
+
+
+def read_beurer_csv(text: str, collector: _Collector) -> int:
+    blocks = list(_beurer_blocks(text))
+    day_first = _beurer_day_first(blocks)
+    taken = 0
+    for title, header, rows in blocks:
+        names = [h.lower() for h in header]
+        title_l = title.lower()
+
+        def col(*keys):
+            for key in keys:
+                for idx, name in enumerate(names):
+                    if name == key or name.startswith(key + " ") or name.startswith(key + "("):
+                        return idx
+            return None
+
+        sys_i, dia_i, pulse_i = col("sys", "systolic"), col("dia", "diastolic"), col("pulse")
+        weight_i, bmi_i = col("weight"), col("bmi")
+        glucose_i = col("glucose", "blood glucose", "blood sugar")
+        if glucose_i is None and "glucose" in title_l:
+            glucose_i = col("value")
+        temp_i = col("temperature", "temp")
+        spo2_i = col("spo2", "oxygen", "oxygen saturation")
+
+        for row in rows:
+            when = _beurer_time(row[0], row[1] if len(row) > 1 else "", day_first)
+            if not when:
+                continue
+            get = lambda i: _beurer_num(row[i]) if i is not None and i < len(row) else None
+            sys_v, dia_v = get(sys_i), get(dia_i)
+            if sys_v is not None and dia_v is not None:
+                collector.bp_part(when, "systolic_bp", sys_v, "Beurer")
+                collector.bp_part(when, "diastolic_bp", dia_v, "Beurer")
+                if get(pulse_i) is not None:
+                    collector.bp_part(when, "heart_rate", get(pulse_i), "Beurer")
+                taken += 1
+                continue
+            if get(pulse_i) is not None:
+                collector.add_daily(when, "heart_rate", get(pulse_i))
+                taken += 1
+            if get(weight_i) is not None:
+                unit = _beurer_unit(header[weight_i], row[weight_i])
+                collector.add_daily(when, "weight", _to_lb(get(weight_i), unit or "kg"))
+                taken += 1
+            if get(bmi_i) is not None:
+                collector.add_daily(when, "bmi", get(bmi_i))
+            if get(glucose_i) is not None:
+                unit = _beurer_unit(header[glucose_i], row[glucose_i]) or title
+                collector.add_glucose(when, _glucose_mg_dl(get(glucose_i), unit), "Beurer")
+                taken += 1
+            if get(temp_i) is not None:
+                unit = _beurer_unit(header[temp_i], row[temp_i])
+                value = get(temp_i)
+                collector.add_daily(when, "temperature", _to_f(value, unit or ("degF" if value > 50 else "degC")))
+                taken += 1
+            if get(spo2_i) is not None:
+                collector.add_daily(when, "oxygen_saturation", get(spo2_i))
+                taken += 1
+    return taken
 
 
 # ---------- Android Health Connect (the Dar phone app) ----------

@@ -247,3 +247,37 @@ class TestHealthConnect:
             json={"patient_id": test_patient.id, "records": CONNECT_RECORDS},
         )
         assert r.status_code in (403, 404)
+
+
+# ---------- Beurer HealthManager Pro ----------
+
+BEURER_CSV = (
+    "\ufeffUser details\nGender Male\nFirst name Test\n\n\n"
+    "Blood pressure\nDate;Time;Sys;Dia;Pulse;MAP;IHB;HSD\n"
+    "25/12/2025;07:30;128;82;70;97.3;;\n"
+    "03/01/2026;21:05;135;88;75;103.7;Yes;\n"
+    "\nMAP = mean arterial pressure\n\n"
+    "Whole day 00:00 - 23:59\n;Min;Max;Avg\nSys;128;135;131\n\n"
+    "Weight\nDate;Time;Weight (kg);BMI\n"
+    "26/12/2025;06:45;80.0;24.7\n"
+)
+
+
+class TestBeurer:
+    def test_reads_blood_pressure_and_weight(self):
+        data = health_import.read_files([("export.csv", BEURER_CSV.encode("utf-8"))])
+        assert data.source == health_import.BEURER
+        assert data.counts["blood_pressure"] == 2
+        bp = [r for r in data.readings if "systolic_bp" in r.values]
+        assert bp[0].recorded.isoformat() == "2025-12-25T07:30:00"
+        assert bp[0].values == {"systolic_bp": 128, "diastolic_bp": 82, "heart_rate": 70}
+        weight = [r for r in data.readings if "weight" in r.values][0]
+        assert abs(weight.values["weight"] - 176.4) < 0.2
+        assert weight.values["bmi"] == pytest.approx(24.7, abs=0.1)
+
+    def test_summary_blocks_are_ignored(self):
+        data = health_import.read_files([("export.csv", BEURER_CSV.encode("utf-8"))])
+        assert len(data.readings) == 3
+
+    def test_other_csv_is_not_beurer(self):
+        assert not health_import.is_beurer_csv("a;b;c\n1;2;3\n")
