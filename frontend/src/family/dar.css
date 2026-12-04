@@ -1681,3 +1681,32 @@ img[src$='medikeep.svg'] {
 [dir='rtl'] .mantine-Table-td > :where(span, p, div) {
   text-align: right;
 }
+
+@media (max-width: 768px) {
+  /* Settings: radio choices start at the text edge under the description. */
+  .settings-option-control {
+    justify-content: flex-start;
+  }
+
+  .settings-option-control .settings-radio-group {
+    width: 100%;
+  }
+
+  /* Settings tabs: one row that scrolls instead of running off the screen. */
+  .settings-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: 0 !important;
+  }
+
+  .settings-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .settings-tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: 1rem !important;
+    white-space: nowrap;
+  }
+}
