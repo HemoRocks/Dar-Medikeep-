@@ -5,7 +5,10 @@
  * (services/api, apiClient, baseApi, the auth service) gets the same rules
  * without changing upstream code:
  *
- * - Requests to /api/... go to the family server (platform.js).
+ * - Requests to /api/... go to the family server (platform.js): the NAS's
+ *   home-network address when it answers, else the Tailscale address. Saved
+ *   answers and queued changes use a neutral origin (KEY_ORIGIN), so they
+ *   stay valid when the app moves between the two.
  * - GET: the answer is saved. With no connection, or when the server takes
  *   too long, the saved answer is shown instead.
  * - POST / PUT / PATCH / DELETE with a JSON body: with no connection the
@@ -23,11 +26,23 @@
  */
 import { Network } from '@capacitor/network';
 import { App } from '@capacitor/app';
+import { registerPlugin } from '@capacitor/core';
 import { responses, queue } from './store';
-import { isNativeApp, serverOrigin } from './platform';
+import {
+  awayOrigin,
+  homeOrigin,
+  isNativeApp,
+  serverOrigin,
+  serverPlace,
+  setServerPlace,
+} from './platform';
+
+const DarServer = registerPlugin('DarServer');
 
 const SLOW_MS = 8000; // with a saved answer, wait this long for the server
 const RETRY_MS = 60 * 1000;
+const HOME_MS = 1500; // the NAS on the home network answers fast, or not at all
+const KEY_ORIGIN = 'https://dar.server'; // saved answers and queue, whichever address
 const ID_MAP_KEY = 'dar.offline.ids';
 const LAST_SYNC_KEY = 'dar.offline.lastSync';
 
@@ -47,6 +62,7 @@ let originalFetch = null;
 let started = false;
 let syncing = null;
 let retryTimer = null;
+let choosing = null;
 
 const state = {
   network: true, // the phone has a connection
@@ -58,6 +74,7 @@ const state = {
   needsSignIn: false,
   lastSync: Number(localStorage.getItem(LAST_SYNC_KEY) || 0) || null,
   offlineSince: null, // when saved data started being shown
+  place: 'away', // 'home': the NAS on the home network; 'away': Tailscale
 };
 const listeners = new Set();
 
@@ -103,18 +120,39 @@ function setReachable(value) {
 
 // ---------- URLs ----------
 
+// an app URL in its neutral form (KEY_ORIGIN + path), or null if not for the server
 function toServer(input) {
   const url = String(input);
-  const server = serverOrigin();
-  if (url.startsWith(server)) return url;
+  for (const origin of [KEY_ORIGIN, serverOrigin(), homeOrigin(), awayOrigin()]) {
+    if (origin && url.startsWith(`${origin}/`)) return KEY_ORIGIN + url.slice(origin.length);
+  }
   if (url.startsWith('/api/') || url === '/health' || url.startsWith('/health?')) {
-    return server + url;
+    return KEY_ORIGIN + url;
   }
   const here = window.location.origin;
   if (url.startsWith(`${here}/api/`) || url.startsWith(`${here}/health`)) {
-    return server + url.slice(here.length);
+    return KEY_ORIGIN + url.slice(here.length);
   }
   return null;
+}
+
+// where a neutral URL is sent right now
+function real(url) {
+  const text = String(url);
+  if (text.startsWith(KEY_ORIGIN)) return serverOrigin() + text.slice(KEY_ORIGIN.length);
+  if (text.startsWith('/')) return serverOrigin() + text;
+  return text;
+}
+
+function net(url, init) {
+  return originalFetch(real(url), init);
+}
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, fail) => setTimeout(() => fail(new Error('timeout')), ms)),
+  ]);
 }
 
 function parse(url) {
@@ -277,7 +315,7 @@ async function withOverlay(url, response) {
 
 async function handleGet(url, init) {
   const aborted = () => init?.signal?.aborted;
-  const network = originalFetch(url, init).then(async response => {
+  const network = net(url, init).then(async response => {
     serverAnswered(response);
     await save(url, response);
     return response;
@@ -407,12 +445,12 @@ async function enqueue(method, url, init) {
 async function handleChange(method, url, init) {
   const body = init?.body;
   const queueable = (body == null || typeof body === 'string') && !shouldNeverQueue(url);
-  if (!queueable) return originalFetch(url, init);
+  if (!queueable) return net(url, init);
   if (hasTempId(url) || (typeof body === 'string' && /":\s*-\d{4,}[,}\]]/.test(body))) {
     return enqueue(method, url, init);
   }
   try {
-    const response = await originalFetch(url, init);
+    const response = await net(url, init);
     serverAnswered(response);
     return response;
   } catch (error) {
@@ -434,7 +472,7 @@ async function refreshCounts() {
 }
 
 async function readServerCopy(url) {
-  const response = await originalFetch(url, {
+  const response = await net(url, {
     method: 'GET',
     credentials: 'include',
     headers: { Accept: 'application/json' },
@@ -484,7 +522,7 @@ async function send(item) {
     }
   }
 
-  const response = await originalFetch(url, {
+  const response = await net(url, {
     method: item.method,
     credentials: 'include',
     headers: { 'Content-Type': item.contentType || 'application/json', Accept: 'application/json' },
@@ -521,7 +559,7 @@ async function refreshSaved(collections) {
       })
       .map(async key => {
         try {
-          const response = await originalFetch(key, {
+          const response = await net(key, {
             credentials: 'include',
             headers: { Accept: 'application/json' },
           });
@@ -585,16 +623,52 @@ export function syncNow() {
 }
 
 async function probeServer() {
+  await chooseServer();
   try {
-    const ping = await Promise.race([
-      originalFetch(`${serverOrigin()}/health`, { method: 'GET' }),
-      new Promise((_, fail) => setTimeout(() => fail(new Error('timeout')), SLOW_MS)),
-    ]);
+    const ping = await withTimeout(net(`${KEY_ORIGIN}/health`, { method: 'GET' }), SLOW_MS);
     setReachable(ping.ok);
   } catch {
     setReachable(false);
   }
   return state.reachable;
+}
+
+/**
+ * At home the NAS answers on its home-network address, so Tailscale can stay
+ * off. Ask it first; anywhere else use the Tailscale address. Both are the
+ * same server: on a switch the sign-in cookie is carried to the new address.
+ */
+export function chooseServer() {
+  if (choosing) return choosing;
+  choosing = (async () => {
+    const before = serverOrigin();
+    const home = homeOrigin();
+    let place = 'away';
+    if (home) {
+      try {
+        const ping = await withTimeout(originalFetch(`${home}/health`, { method: 'GET' }), HOME_MS);
+        if (ping.ok) place = 'home';
+      } catch {
+        /* not at home */
+      }
+    }
+    setServerPlace(place);
+    const after = serverOrigin();
+    if (after !== before) {
+      try {
+        await DarServer.copyCookies({ from: before, to: after });
+      } catch {
+        /* then sign in once on this address */
+      }
+    }
+    if (state.place !== serverPlace()) {
+      state.place = serverPlace();
+      emit();
+    }
+  })().finally(() => {
+    choosing = null;
+  });
+  return choosing;
 }
 
 function scheduleSync(delay) {
@@ -618,7 +692,7 @@ export async function resolveChange(id, choice) {
     if (item.reason === 'gone' && item.method !== 'DELETE') {
       // deleted on the server: add it back as a new record
       const { collection, patientId } = parse(item.url);
-      const back = `${collection}/${patientId ? `?patient_id=${patientId}` : ''}`;
+      const back = `${KEY_ORIGIN}${collection}/${patientId ? `?patient_id=${patientId}` : ''}`;
       const data = bodyObject(item.body);
       delete data.id;
       await queue.put({ ...item, method: 'POST', url: back, body: JSON.stringify(data), state: 'waiting', force: true });
@@ -648,8 +722,9 @@ export async function installOffline() {
     const rawUrl = typeof input === 'string' || input instanceof URL ? String(input) : input?.url;
     const url = rawUrl ? toServer(rawUrl) : null;
     if (!url) return originalFetch(input, init);
+    if (choosing) await choosing; // home or away is being worked out
     if (typeof input !== 'string' && !(input instanceof URL)) {
-      return originalFetch(new Request(url, input), init);
+      return originalFetch(new Request(real(url), input), init);
     }
     const method = (init.method || 'GET').toUpperCase();
     if (method === 'GET') return handleGet(url, init);
@@ -660,8 +735,23 @@ export async function installOffline() {
   // XMLHttpRequest is used for uploads with progress: send those to the server too
   const open = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function patchedOpen(method, url, ...rest) {
-    return open.call(this, method, toServer(url) || url, ...rest);
+    const target = toServer(url);
+    return open.call(this, method, target ? real(target) : url, ...rest);
   };
+
+  // saved by an older version under the server's own address
+  for (const key of await responses.keys()) {
+    const neutral = toServer(key);
+    if (neutral && neutral !== key) {
+      await responses.put(neutral, await responses.get(key));
+      await responses.remove(key);
+    }
+  }
+  for (const item of await queue.all()) {
+    const neutral = toServer(item.url);
+    if (neutral && neutral !== item.url) await queue.put({ ...item, url: neutral });
+  }
+  chooseServer();
 
   try {
     const status = await Network.getStatus();
@@ -672,14 +762,14 @@ export async function installOffline() {
       state.network = s.connected;
       if (!changed) return;
       emit();
-      // "no internet" can still reach a server on the home network: ask it
-      if (s.connected) scheduleSync(1500);
-      else probeServer();
+      // a new network may be home or not; "no internet" can still reach the
+      // NAS on the home network, so ask rather than assume
+      chooseServer().then(() => (s.connected ? scheduleSync(500) : probeServer()));
     });
   } catch {
     /* assume online */
   }
-  App.addListener('resume', () => scheduleSync(500));
+  App.addListener('resume', () => chooseServer().then(() => scheduleSync(500)));
   // drop anything queued by an older version that should never have been
   for (const item of await queue.all()) {
     if (shouldNeverQueue(item.url)) await queue.remove(item.id);

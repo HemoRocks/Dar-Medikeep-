@@ -9,9 +9,10 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Dar's own plugins: files shared to Dar, and Health Connect readings
+        // Dar's own plugins: shared files, Health Connect, home/away server
         registerPlugin(DarSharePlugin.class);
         registerPlugin(DarHealthPlugin.class);
+        registerPlugin(DarServerPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

@@ -35,7 +35,15 @@ import {
   openHealthSettings,
   saveHealthSettings,
 } from './healthConnect';
-import { DEFAULT_SERVER, isNativeApp, serverOrigin, setServerOrigin } from './platform';
+import {
+  DEFAULT_HOME,
+  DEFAULT_SERVER,
+  awayOrigin,
+  homeOrigin,
+  isNativeApp,
+  setHomeOrigin,
+  setServerOrigin,
+} from './platform';
 import './sync.css';
 
 function useSyncStatus() {
@@ -80,7 +88,10 @@ export default function SyncPage() {
   const [members, setMembers] = useState([]);
   const [importing, setImporting] = useState(false);
   const [importMsg, setImportMsg] = useState(null);
-  const [server, setServer] = useState(serverOrigin());
+  const [server, setServer] = useState(awayOrigin());
+  const [home, setHome] = useState(homeOrigin());
+  const tidy = value => value.trim().replace(/\/+$/, '');
+  const serverChanged = tidy(server) !== awayOrigin() || tidy(home) !== homeOrigin();
 
   const reload = useCallback(async () => setItems(await queuedChanges()), []);
   useEffect(() => {
@@ -184,7 +195,9 @@ export default function SyncPage() {
             </div>
             <div className="dar-sync-sub">
               {online
-                ? t('family:sync.lastSync', { when: when(status.lastSync) })
+                ? `${t('family:sync.lastSync', { when: when(status.lastSync) })} · ${
+                    status.place === 'home' ? t('family:sync.placeHome') : t('family:sync.placeAway')
+                  }`
                 : t('family:sync.offlineSub', { when: when(status.offlineSince || status.lastSync) })}
             </div>
           </div>
@@ -341,6 +354,16 @@ export default function SyncPage() {
       <h2 className="dar-sync-label">{t('family:sync.serverLabel')}</h2>
       <section className="dar-sync-card">
         <TextInput
+          label={t('family:sync.homeServer')}
+          description={t('family:sync.homeServerHint')}
+          value={home}
+          onChange={e => setHome(e.currentTarget.value)}
+          placeholder={DEFAULT_HOME}
+          inputMode="url"
+          autoCapitalize="off"
+          autoCorrect="off"
+        />
+        <TextInput
           label={t('family:sync.server')}
           description={t('family:sync.serverHint')}
           value={server}
@@ -350,12 +373,13 @@ export default function SyncPage() {
           autoCapitalize="off"
           autoCorrect="off"
         />
-        {server.replace(/\/+$/, '') !== serverOrigin() && (
+        {serverChanged && (
           <button
             type="button"
             className="dar-sync-btn2"
             onClick={() => {
               setServerOrigin(server);
+              setHomeOrigin(home);
               window.location.reload();
             }}
           >

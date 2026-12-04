@@ -43,6 +43,7 @@ export const responses = {
   put: (key, value) => run('responses', 'readwrite', s => s.put(value, key)),
   all: () => run('responses', 'readonly', s => s.getAll()),
   keys: () => run('responses', 'readonly', s => s.getAllKeys()),
+  remove: key => run('responses', 'readwrite', s => s.delete(key)),
   clear: () => run('responses', 'readwrite', s => s.clear()),
 };
 
