@@ -1,12 +1,14 @@
 /**
- * FAMILY: phone bottom tab bar (Dar spec: "phone bottom tab bar, surface,
- * top hairline, active tab accent").
+ * FAMILY: phone bottom tab bar, a floating bar (Dar board "Phone nav"):
+ * frosted surface, 28px corners, each tab an icon in a pill with its label
+ * always shown under it; the active tab's pill is filled.
  *
  * Shows only on phone widths (see dar.css) and only when signed in. "More"
  * opens upstream's existing navigation drawer, so every page stays reachable
- * without changing upstream navigation code.
+ * without changing upstream navigation code. It steps aside while the
+ * on-screen keyboard is open.
  */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -44,6 +46,24 @@ const TABS = [
 
 const HIDDEN_ON = ['/login', '/user-creation', '/change-password', '/auth/'];
 
+// The on-screen keyboard shrinks the visual viewport; more than this and we
+// treat the keyboard as open.
+const KEYBOARD_MIN_HEIGHT = 150;
+
+function useKeyboardOpen() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return undefined;
+    const update = () =>
+      setOpen(window.innerHeight - vv.height > KEYBOARD_MIN_HEIGHT);
+    vv.addEventListener('resize', update);
+    update();
+    return () => vv.removeEventListener('resize', update);
+  }, []);
+  return open;
+}
+
 function openMoreMenu() {
   const toggle = document.querySelector('.header-mobile-nav-toggle');
   if (toggle) toggle.click();
@@ -54,6 +74,7 @@ export default function BottomTabBar() {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const keyboardOpen = useKeyboardOpen();
 
   const visible =
     isAuthenticated &&
@@ -67,7 +88,11 @@ export default function BottomTabBar() {
   if (!visible) return null;
 
   return (
-    <nav className="dar-tabbar" aria-label={t('nav.tabBar')}>
+    <nav
+      className="dar-tabbar"
+      aria-label={t('nav.tabBar')}
+      data-keyboard-open={keyboardOpen || undefined}
+    >
       {TABS.map(({ id, path, icon: Icon, labelKey }) => {
         const active =
           location.pathname === path ||
@@ -81,14 +106,18 @@ export default function BottomTabBar() {
             aria-current={active ? 'page' : undefined}
             onClick={() => navigate(path)}
           >
-            <Icon size={26} stroke={1.6} aria-hidden="true" />
-            <span>{t(labelKey)}</span>
+            <span className="dar-tab-pill" aria-hidden="true">
+              <Icon size={24} stroke={1.7} />
+            </span>
+            <span className="dar-tab-label">{t(labelKey)}</span>
           </button>
         );
       })}
       <button type="button" className="dar-tab" onClick={openMoreMenu}>
-        <IconDots size={26} stroke={1.6} aria-hidden="true" />
-        <span>{t('nav.more')}</span>
+        <span className="dar-tab-pill" aria-hidden="true">
+          <IconDots size={24} stroke={1.7} />
+        </span>
+        <span className="dar-tab-label">{t('nav.more')}</span>
       </button>
     </nav>
   );

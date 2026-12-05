@@ -717,9 +717,10 @@ img[src$='medikeep.svg'] {
     border-radius: var(--dar-radius-sheet) var(--dar-radius-sheet) 0 0 !important;
   }
 
-  /* Leave room for the bottom tab bar */
+  /* Leave room for the floating tab bar: its height, the 12px gap under it,
+     the safe area and 12px of air above it. */
   body.dar-has-tabbar {
-    padding-bottom: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--dar-tabbar-height) + 24px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -730,71 +731,137 @@ img[src$='medikeep.svg'] {
 }
 
 /* ---------- Phone bottom tab bar (BottomTabBar.jsx) ---------- */
+/* A floating, frosted bar (board "Phone nav"): 12px from the screen edges,
+   28px corners, five equal tabs. Each tab is a 58x30 pill holding the icon,
+   with its label always shown under it; the active tab's pill is filled. */
 .dar-tabbar {
   display: none;
+}
+
+:root {
+  --dar-tabbar-bg: rgba(251, 250, 247, 0.86);
+  --dar-tabbar-shadow: 0 10px 30px -8px rgba(30, 35, 33, 0.28);
+  --dar-tab-active-bg: #e3e7f2;
+  /* Space the bar takes at the bottom of the screen, for things that must
+     sit above it (install prompt, toasts). */
+  --dar-tabbar-space: calc(var(--dar-tabbar-height) + 12px + env(safe-area-inset-bottom, 0px));
+}
+
+[data-theme='dark'],
+[data-mantine-color-scheme='dark'] {
+  --dar-tabbar-bg: rgba(27, 31, 35, 0.86);
+  --dar-tabbar-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6);
+  --dar-tab-active-bg: #2c3558;
 }
 
 @media (max-width: 768px) {
   .dar-tabbar {
     position: fixed;
-    inset-inline: 0;
-    bottom: 0;
+    inset-inline: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     z-index: 190;
     display: flex;
-    justify-content: space-around;
     align-items: stretch;
-    height: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px));
-    padding: 6px 6px env(safe-area-inset-bottom, 0px);
-    background: var(--dar-surface);
-    border-top: 1px solid var(--dar-line);
+    height: var(--dar-tabbar-height);
+    padding: 6px;
+    background: var(--dar-tabbar-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--dar-line);
+    border-radius: var(--dar-r-lg);
+    box-shadow: var(--dar-tabbar-shadow);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  /* Out of the way while the on-screen keyboard is open. */
+  .dar-tabbar[data-keyboard-open] {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Content fades out under the bar instead of ending at a hard edge. */
+  body.dar-has-tabbar::after {
+    content: '';
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--dar-bg) 35%, transparent);
+    pointer-events: none;
+    z-index: 189;
+  }
+
+  body.dar-has-tabbar:has(.dar-tabbar[data-keyboard-open])::after {
+    display: none;
   }
 
   .dar-tab {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 44px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
+    padding: 0;
     border: none;
     background: none;
     color: var(--dar-ink-2);
-    font: 500 14px/1.2 var(--dar-font-ui);
     cursor: pointer;
-    border-radius: 16px;
+    border-radius: var(--dar-r-md);
     -webkit-tap-highlight-color: transparent;
   }
 
-  .dar-tab span {
+  .dar-tab-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    max-width: 100%;
+    height: 30px;
+    border-radius: var(--dar-r-pill);
+    transition: background-color 0.2s ease;
+  }
+
+  .dar-tab-label {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font: 600 13px/1.2 var(--dar-font-ui);
   }
 
   .dar-tab[data-active] {
     color: var(--dar-accent);
-    font-weight: 700;
   }
 
-  .dar-tab[data-active] svg {
-    background: var(--dar-accent-soft);
-    border-radius: 999px;
-    padding: 2px 14px;
-    width: 54px;
-    height: 30px;
-    box-sizing: border-box;
+  .dar-tab[data-active] .dar-tab-pill {
+    background: var(--dar-tab-active-bg);
+  }
+
+  .dar-tab[data-active] .dar-tab-label {
+    font-weight: 700;
   }
 
   .dar-tab:focus-visible {
     outline: 2px solid var(--dar-accent);
-    outline-offset: -4px;
+    outline-offset: -2px;
   }
 
-  /* Notifications and floating buttons sit above the bar */
+  /* Notifications sit above the bar */
   .mantine-Notifications-root[data-position^='bottom'] {
-    bottom: calc(var(--dar-tabbar-height) + 12px) !important;
+    bottom: calc(var(--dar-tabbar-space) + 12px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dar-tabbar,
+  .dar-tab-pill {
+    transition: none;
   }
 }
 
@@ -802,7 +869,7 @@ img[src$='medikeep.svg'] {
 .dar-install {
   position: fixed;
   inset-inline: 12px;
-  bottom: calc(var(--dar-tabbar-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  bottom: calc(var(--dar-tabbar-space, 0px) + 12px);
   z-index: 195;
   display: flex;
   gap: 14px;
