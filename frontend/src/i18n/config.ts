@@ -4,6 +4,7 @@ import HttpBackend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { isDevelopment } from '../config/env';
 import logger from '../services/logger';
+import { FAMILY_LANGUAGES } from '../family/languages'; // FAMILY
 
 // Bundle English translations so the fallback language is always available synchronously.
 // This eliminates the race condition where components render before HTTP-loaded translations
@@ -38,6 +39,9 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: 'en',
+    // FAMILY: only English and Arabic; anything else (a French browser, an
+    // old saved preference) shows English.
+    supportedLngs: FAMILY_LANGUAGES,
     debug: isDevelopment(),
 
     // Only load the primary language code (e.g., 'en' not 'en-US')

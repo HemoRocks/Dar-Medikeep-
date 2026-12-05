@@ -5,6 +5,7 @@ import { notifications } from '@mantine/notifications';
 import logger from '../../services/logger';
 import { useUserPreferences } from '../../contexts/UserPreferencesContext';
 import { LANGUAGES, normalizeLanguage } from '../../constants/languages';
+import { FAMILY_LANGUAGES } from '../../family/languages'; // FAMILY
 
 interface LanguageSwitcherProps {
   compact?: boolean;
@@ -120,14 +121,10 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     [selectedLanguage, i18n, t, updatePreferences]
   );
 
-  // FAMILY: the family's two languages first, so Arabic isn't 14th of 14
-  const familyFirst = ['en', 'ar'];
-  const ordered = [
-    ...familyFirst
-      .map(code => LANGUAGES.find(l => l.value === code))
-      .filter((l): l is (typeof LANGUAGES)[number] => Boolean(l)),
-    ...LANGUAGES.filter(l => !familyFirst.includes(l.value)),
-  ];
+  // FAMILY: Dar offers only the family's two languages (see i18n/config.ts)
+  const ordered = FAMILY_LANGUAGES.map(code =>
+    LANGUAGES.find(l => l.value === code)
+  ).filter((l): l is (typeof LANGUAGES)[number] => Boolean(l));
   const selectData = ordered.map(lang => ({
     value: lang.value,
     label: compact ? lang.shortLabel : lang.label,
