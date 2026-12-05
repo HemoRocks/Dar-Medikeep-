@@ -782,9 +782,23 @@ const PatientSelector = ({
           onSuccess={async newPatient => {
             // Invalidate patient list cache to force fresh data
             await invalidatePatientList();
-            setActivePatient(newPatient);
+            // FAMILY: tell the server too. Without this the new person was
+            // only shown here, and the next reload went back to the old one,
+            // so records added "for" them were saved to someone else.
+            let active = newPatient;
+            try {
+              active =
+                (await patientApi.switchActivePatient(newPatient.id)) ||
+                newPatient;
+            } catch (error) {
+              logger.error('patient_selector_switch_new_failed', {
+                message: 'Could not make the new patient active',
+                error: error.message,
+              });
+            }
+            setActivePatient(active);
             if (onPatientChange) {
-              onPatientChange(newPatient);
+              onPatientChange(active);
             }
             closeCreateModal();
             notifySuccess('notifications:toasts.patient.nowViewing', {
