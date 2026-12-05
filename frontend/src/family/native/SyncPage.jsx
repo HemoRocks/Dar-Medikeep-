@@ -14,6 +14,7 @@ import { Loader, Select, TextInput } from '@mantine/core';
 import {
   IconCloudCheck,
   IconCloudOff,
+  IconFingerprint,
   IconHeartRateMonitor,
   IconRefresh,
 } from '@tabler/icons-react';
@@ -46,6 +47,10 @@ import {
   setHomeOrigin,
   setServerOrigin,
 } from './platform';
+import { fingerprintStatus, turnOffFingerprint, turnOnFingerprint } from './deviceKey';
+import { useAuth } from '../../contexts/AuthContext';
+import { confirmDialog } from '../confirmDialog';
+import { notifyError, notifySuccess } from '../../utils/notifyTranslated';
 import './sync.css';
 
 function useSyncStatus() {
@@ -93,6 +98,33 @@ export default function SyncPage() {
   const [importMsg, setImportMsg] = useState(null);
   const [server, setServer] = useState(awayOrigin());
   const [home, setHome] = useState(homeOrigin());
+  const { user } = useAuth();
+  const [finger, setFinger] = useState(null);
+  const [fingerBusy, setFingerBusy] = useState(false);
+  useEffect(() => {
+    fingerprintStatus().then(setFinger);
+  }, []);
+  const toggleFingerprint = async () => {
+    setFingerBusy(true);
+    try {
+      if (finger.on) {
+        const yes = await confirmDialog(t('family:fingerprint.offConfirm'), {
+          okLabel: t('family:fingerprint.turnOff'),
+        });
+        if (!yes) return;
+        await turnOffFingerprint();
+        notifySuccess('family:fingerprint.off');
+      } else {
+        await turnOnFingerprint(user?.username);
+        notifySuccess('family:fingerprint.on');
+      }
+    } catch {
+      notifyError('family:fingerprint.setupFailed');
+    } finally {
+      setFinger(await fingerprintStatus());
+      setFingerBusy(false);
+    }
+  };
   const tidy = value => value.trim().replace(/\/+$/, '');
   const serverChanged = tidy(server) !== awayOrigin() || tidy(home) !== homeOrigin();
 
@@ -414,6 +446,34 @@ export default function SyncPage() {
           </button>
         )}
       </section>
+
+      {finger && (finger.available || finger.on || !finger.enrolled) && (
+        <>
+          <h2 className="dar-sync-label">{t('family:fingerprint.label')}</h2>
+          <section className="dar-sync-card">
+            <div className="dar-sync-note-row">
+              <IconFingerprint size={22} stroke={1.6} aria-hidden="true" />
+              <p className="dar-sync-note">
+                {finger.on
+                  ? t('family:fingerprint.isOn')
+                  : finger.available
+                    ? t('family:fingerprint.isOff')
+                    : t('family:fingerprint.noneEnrolled')}
+              </p>
+              {(finger.available || finger.on) && (
+                <button
+                  type="button"
+                  className="dar-sync-btn2"
+                  disabled={fingerBusy || (!finger.on && !navigator.onLine)}
+                  onClick={toggleFingerprint}
+                >
+                  {finger.on ? t('family:fingerprint.turnOff') : t('family:fingerprint.turnOn')}
+                </button>
+              )}
+            </div>
+          </section>
+        </>
+      )}
 
       <h2 className="dar-sync-label">{t('family:sync.serverLabel')}</h2>
       <section className="dar-sync-card">

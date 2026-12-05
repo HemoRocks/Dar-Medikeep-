@@ -1813,3 +1813,10 @@ img[src$='medikeep.svg'] {
   font: 600 17px/1 var(--dar-font-ui);
   text-decoration: none;
 }
+
+/* Android app: the fingerprint sign-in comes first, filled. */
+.dar-passkey-btn.dar-fingerprint-btn {
+  background: var(--dar-accent);
+  color: var(--dar-on-accent, #fff);
+  box-shadow: none;
+}

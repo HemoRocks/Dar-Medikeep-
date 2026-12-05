@@ -51,6 +51,7 @@ const NEVER_QUEUE = [
   '/auth/',
   '/family/passkeys',
   '/family/app-link',
+  '/family/device-keys',
   '/family/health-import',
   '/family/lab-import',
   '/upload',

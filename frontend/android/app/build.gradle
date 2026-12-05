@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "app.dar.family"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 7
-        versionName "1.0.6"
+        versionCode 8
+        versionName "1.0.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -38,6 +38,8 @@ dependencies {
     implementation project(':capacitor-android')
     // DAR: Health Connect (DarHealthPlugin.kt)
     implementation "androidx.health.connect:connect-client:1.1.0"
+    // DAR: fingerprint sign-in (DarKeyPlugin.kt)
+    implementation "androidx.biometric:biometric:1.1.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
