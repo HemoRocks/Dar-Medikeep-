@@ -98,6 +98,14 @@ const en = {
     openVisits: 'Open in Visits',
     pickMember: 'Who is this appointment for?',
   },
+  vitalsImport: {
+    title: 'Import health readings',
+    intro:
+      'Exports from Apple Health (export.zip), Samsung Health (the folder, zipped) or Beurer HealthManager Pro (CSV). Dar shows what it found, then saves the readings to Vital signs.',
+    forWhom: 'Whose readings?',
+    dropTitle: 'Drop the export here or tap to choose',
+    dropHint: 'ZIP, XML or CSV files.',
+  },
   labs: {
     importTitle: 'Add lab reports',
     importButton: 'Add many reports',
@@ -466,6 +474,14 @@ const ar: typeof en = {
     loadFailed: 'تعذّر تحميل المواعيد.',
     openVisits: 'فتح في الزيارات',
     pickMember: 'لمن هذا الموعد؟',
+  },
+  vitalsImport: {
+    title: 'استيراد القراءات الصحية',
+    intro:
+      'ملفات التصدير من Apple Health (export.zip) أو Samsung Health (المجلد مضغوطاً) أو Beurer HealthManager Pro (CSV). يعرض دار ما وجده ثم يحفظ القراءات في العلامات الحيوية.',
+    forWhom: 'قراءات من؟',
+    dropTitle: 'أفلت ملف التصدير هنا أو اضغط للاختيار',
+    dropHint: 'ملفات ZIP أو XML أو CSV.',
   },
   labs: {
     importTitle: 'إضافة تقارير المختبر',

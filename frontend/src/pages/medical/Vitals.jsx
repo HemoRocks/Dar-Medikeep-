@@ -490,7 +490,7 @@ const Vitals = () => {
             // FAMILY: Apple Health / Samsung Health exports
             {
               label: t('family:health.fromApps'),
-              onClick: () => navigate('/lab-results/import'),
+              onClick: () => navigate('/vitals/import'),
               variant: 'light',
               size: 'sm',
               leftSection: <IconHeartbeat size={14} />,

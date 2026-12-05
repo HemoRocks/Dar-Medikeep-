@@ -525,6 +525,14 @@ function App() {
                               </ProtectedRoute>
                             }
                           />
+                          <Route
+                            path="/vitals/import"
+                            element={
+                              <ProtectedRoute>
+                                <LabImport forVitals />
+                              </ProtectedRoute>
+                            }
+                          />
                           {/* FAMILY: sleep, steps and exercise from Health Connect */}
                           <Route
                             path="/activity"
