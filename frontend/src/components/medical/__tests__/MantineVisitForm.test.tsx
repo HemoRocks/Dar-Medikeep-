@@ -313,11 +313,11 @@ describe('MantineVisitForm - start time and reminders', () => {
     expect(screen.getByLabelText(startTime)).toBeInTheDocument();
   });
 
-  it('reports start time changes by field name', () => {
+  // FAMILY: the start time is a Mantine TimePicker (family/DarTimeInput.jsx)
+  it('reports start time changes by field name', async () => {
     render(<MantineVisitForm {...defaultProps} />);
-    fireEvent.change(screen.getByLabelText(startTime), {
-      target: { value: '09:30' },
-    });
+    await userEvent.click(screen.getByLabelText(startTime));
+    await userEvent.keyboard('0930');
     expect(defaultProps.onInputChange).toHaveBeenCalledWith(
       expect.objectContaining({
         target: expect.objectContaining({ name: 'visit_time', value: '09:30' }),

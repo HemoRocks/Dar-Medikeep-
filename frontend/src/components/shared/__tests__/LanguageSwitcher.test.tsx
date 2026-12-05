@@ -123,6 +123,7 @@ describe('LanguageSwitcher', () => {
     });
   });
 
+  // FAMILY: the switcher offers only English and Arabic
   describe('Backend save failure notification', () => {
     test('shows a user-facing notification when updatePreferences rejects', async () => {
       updatePreferences.mockRejectedValueOnce(new Error('network down'));
@@ -134,14 +135,14 @@ describe('LanguageSwitcher', () => {
       await user.click(select);
       // Mantine's dropdown stays display:none under jsdom (no real
       // transitions/layout), so options must be queried with hidden: true.
-      const frOption = await screen.findByRole('option', {
-        name: 'Français',
+      const arOption = await screen.findByRole('option', {
+        name: 'العربية',
         hidden: true,
       });
-      await user.click(frOption);
+      await user.click(arOption);
 
-      expect(changeLanguage).toHaveBeenCalledWith('fr');
-      expect(updatePreferences).toHaveBeenCalledWith({ language: 'fr' });
+      expect(changeLanguage).toHaveBeenCalledWith('ar');
+      expect(updatePreferences).toHaveBeenCalledWith({ language: 'ar' });
       expect(notificationsShow).toHaveBeenCalledWith(
         expect.objectContaining({
           message:
@@ -152,20 +153,20 @@ describe('LanguageSwitcher', () => {
     });
 
     test('does not show a notification when the backend save succeeds', async () => {
-      updatePreferences.mockResolvedValueOnce({ language: 'fr' });
+      updatePreferences.mockResolvedValueOnce({ language: 'ar' });
       const user = userEvent.setup();
 
       render(<LanguageSwitcher />);
       const select = screen.getByRole('textbox', { name: 'Select language' });
 
       await user.click(select);
-      const frOption = await screen.findByRole('option', {
-        name: 'Français',
+      const arOption = await screen.findByRole('option', {
+        name: 'العربية',
         hidden: true,
       });
-      await user.click(frOption);
+      await user.click(arOption);
 
-      expect(updatePreferences).toHaveBeenCalledWith({ language: 'fr' });
+      expect(updatePreferences).toHaveBeenCalledWith({ language: 'ar' });
       expect(notificationsShow).not.toHaveBeenCalled();
     });
   });

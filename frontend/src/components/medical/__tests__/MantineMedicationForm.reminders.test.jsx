@@ -15,6 +15,27 @@ vi.mock('../../../hooks/useDateFormat', () => ({
 }));
 
 vi.mock('@mantine/dates', () => ({
+  // FAMILY: reminder times use TimePicker (family/DarTimeInput.jsx)
+  TimePicker: ({
+    value,
+    onChange,
+    error,
+    withDropdown: _w,
+    popoverProps: _p,
+    format: _f,
+    ...rest
+  }) => (
+    <span>
+      <input
+        type="time"
+        value={value || ''}
+        onChange={e => onChange(e.target.value)}
+        data-testid="time-input"
+        {...rest}
+      />
+      {error && <span role="alert">{error}</span>}
+    </span>
+  ),
   TimeInput: ({ value, onChange, error, ...rest }) => (
     <span>
       <input

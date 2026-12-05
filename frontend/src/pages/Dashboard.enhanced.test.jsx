@@ -19,6 +19,8 @@ import { AppDataContext } from '../contexts/AppDataContext';
 
 // Mock global data hooks
 vi.mock('../hooks/useGlobalData', () => ({
+  // FAMILY: the "about you" prompt reads the patient list
+  usePatientList: vi.fn(() => ({ patientList: [] })),
   useCurrentPatient: vi.fn(() => ({
     patient: {
       id: 1,
