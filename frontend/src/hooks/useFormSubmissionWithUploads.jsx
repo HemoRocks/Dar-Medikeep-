@@ -1,6 +1,15 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { notifications } from '@mantine/notifications';
 import i18n from 'i18next'; // FAMILY
+
+// FAMILY: translated text, or the original English when i18n isn't ready
+const tr = (key, fallback, values = {}) => {
+  const text = i18n.isInitialized
+    ? i18n.t(key, { ...values, defaultValue: '' })
+    : '';
+  if (typeof text === 'string' && text && text !== key) return text;
+  return fallback.replace(/\{\{(\w+)\}\}/g, (_, k) => String(values[k] ?? ''));
+};
 import { IconCheck, IconX, IconExclamationMark } from '@tabler/icons-react';
 import logger from '../services/logger';
 import {
@@ -145,10 +154,14 @@ export const useFormSubmissionWithUploads = ({
         if (currentOverallSuccess && failedCount === 0) {
           if (completedCount > 0) {
             notifications.show({
-              title: i18n.t('family:saved.title'),
-              message: i18n.t('family:saved.withFiles', {
-                count: completedCount,
-              }),
+              title: tr('family:saved.title', 'Success!'),
+              message: tr(
+                'family:saved.withFiles',
+                'Form saved and {{count}} file(s) uploaded successfully!',
+                {
+                  count: completedCount,
+                }
+              ),
               color: 'green',
               icon: <IconCheck size={16} />,
               autoClose: 5000,
@@ -156,21 +169,26 @@ export const useFormSubmissionWithUploads = ({
           }
         } else if (prev.submitSuccess && failedCount > 0) {
           notifications.show({
-            title: i18n.t('family:saved.partialTitle'),
-            message: i18n.t('family:saved.partial', {
-              failed: failedCount,
-              done: completedCount,
-            }),
+            title: tr('family:saved.partialTitle', 'Partially Successful'),
+            message: tr(
+              'family:saved.partial',
+              'Form saved successfully, but {{failed}} file(s) failed to upload. {{done}} file(s) uploaded successfully.',
+              {
+                failed: failedCount,
+                done: completedCount,
+              }
+            ),
             color: 'orange',
             icon: <IconExclamationMark size={16} />,
             autoClose: 7000,
           });
         } else if (!prev.submitSuccess) {
           notifications.show({
-            title: i18n.t('family:saved.failedTitle'),
-            message: i18n.t('errors:form.submissionFailed', {
-              defaultValue: ERROR_MESSAGES.FORM_SUBMISSION_FAILED,
-            }),
+            title: tr('family:saved.failedTitle', 'Submission Failed'),
+            message: tr(
+              'errors:form.submissionFailed',
+              ERROR_MESSAGES.FORM_SUBMISSION_FAILED
+            ),
             color: 'red',
             icon: <IconX size={16} />,
             autoClose: 7000,
@@ -265,16 +283,22 @@ export const useFormSubmissionWithUploads = ({
   const getStatusMessage = useCallback(() => {
     if (submissionState.isSubmitting && !submissionState.isUploading) {
       return {
-        title: i18n.t('family:saved.saving'),
-        message: i18n.t('family:saved.savingSub'),
+        title: tr('family:saved.saving', 'Saving Form...'),
+        message: tr(
+          'family:saved.savingSub',
+          'Please wait while your information is being saved.'
+        ),
         type: 'loading',
       };
     }
 
     if (submissionState.isUploading) {
       return {
-        title: i18n.t('family:saved.uploading'),
-        message: i18n.t('family:saved.uploadingSub'),
+        title: tr('family:saved.uploading', 'Uploading Files...'),
+        message: tr(
+          'family:saved.uploadingSub',
+          'Your form has been saved, now uploading files...'
+        ),
         type: 'loading',
       };
     }
@@ -282,8 +306,11 @@ export const useFormSubmissionWithUploads = ({
     if (submissionState.isCompleted) {
       if (submissionState.submitSuccess && submissionState.uploadSuccess) {
         return {
-          title: i18n.t('family:saved.title'),
-          message: i18n.t('family:saved.doneSub'),
+          title: tr('family:saved.title', 'Success!'),
+          message: tr(
+            'family:saved.doneSub',
+            'Form and files saved successfully.'
+          ),
           type: 'success',
         };
       } else if (
@@ -291,14 +318,17 @@ export const useFormSubmissionWithUploads = ({
         !submissionState.uploadSuccess
       ) {
         return {
-          title: i18n.t('family:saved.partialTitle'),
-          message: i18n.t('family:saved.partialSub'),
+          title: tr('family:saved.partialTitle', 'Partially Complete'),
+          message: tr(
+            'family:saved.partialSub',
+            'Form saved, but some files failed to upload.'
+          ),
           type: 'warning',
         };
       } else {
         return {
-          title: i18n.t('family:saved.failedTitle'),
-          message: i18n.t('family:saved.failedSub'),
+          title: tr('family:saved.failedTitle', 'Failed'),
+          message: tr('family:saved.failedSub', 'Form submission failed.'),
           type: 'error',
         };
       }

@@ -202,12 +202,8 @@ describe('Upload Progress System Integration Tests', () => {
       });
 
       expect(mockOnSuccess).toHaveBeenCalledTimes(1);
-      expect(notifications.show).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'Success!',
-          color: 'green',
-        })
-      );
+      // FAMILY: a plain save relies on the page's own "created" banner
+      expect(notifications.show).not.toHaveBeenCalled();
     });
 
     test('should handle form submission with single file upload successfully', async () => {

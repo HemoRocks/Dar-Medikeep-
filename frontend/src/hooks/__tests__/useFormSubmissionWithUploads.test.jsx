@@ -831,13 +831,8 @@ describe('useFormSubmissionWithUploads Hook', () => {
         result.current.completeFileUpload(true, 0, 0);
       });
 
-      expect(notifications.show).toHaveBeenCalledWith(
-        expect.objectContaining({
-          title: 'Success!',
-          message: 'Form saved successfully!',
-          color: 'green',
-        })
-      );
+      // FAMILY: a plain save relies on the page's own "created" banner
+      expect(notifications.show).not.toHaveBeenCalled();
     });
   });
 

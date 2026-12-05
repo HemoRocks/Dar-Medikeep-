@@ -55,6 +55,10 @@ describe('VitalsForm', () => {
       )
     ).toBeInTheDocument();
 
+    // FAMILY: a reading is required before saving
+    fireEvent.change(screen.getByLabelText(/heart rate/i), {
+      target: { value: '72' },
+    });
     fireEvent.click(screen.getByRole('button', { name: /save vitals/i }));
 
     await waitFor(() => expect(onSave).toHaveBeenCalled());
