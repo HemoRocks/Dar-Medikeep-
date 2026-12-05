@@ -23,7 +23,7 @@
 .fh-calendar .fh-cal-month .mantine-Calendar-day {
   width: 100% !important;
   height: 46px !important;
-  border-radius: 14px;
+  border-radius: var(--dar-r-sm, 12px);
 }
 
 .fh-calendar .fh-cal-month .mantine-Calendar-day[data-selected] {

@@ -1,7 +1,7 @@
 /* FAMILY: bulk lab import and lab trends */
 .fh-lab-drop {
   border: 2px dashed var(--mantine-color-default-border);
-  border-radius: 18px;
+  border-radius: var(--dar-r-md, 20px);
 }
 
 .fh-lab-drop[data-accept] {

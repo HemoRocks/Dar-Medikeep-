@@ -45,6 +45,9 @@ const darCharcoal = [
   '#0a0c0e',
 ];
 
+// Buttons, chips, avatars and segmented controls are fully round.
+const PILL = '999px';
+
 export const UI_FONT =
   'Figtree, "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
 export const DISPLAY_FONT =
@@ -59,12 +62,14 @@ const familyOverrides = createTheme({
   white: '#FBFAF7',
   black: '#1E2321',
   defaultRadius: 'md',
+  // Same scale as dar.css --dar-r-*: xs badges, sm/md fields and menus,
+  // lg cards, xl dialogs and sheets. Pills use PILL.
   radius: {
     xs: '8px',
     sm: '12px',
-    md: '16px',
-    lg: '22px',
-    xl: '24px',
+    md: '12px',
+    lg: '20px',
+    xl: '28px',
   },
   fontFamily: UI_FONT,
   fontSizes: {
@@ -88,16 +93,22 @@ const familyOverrides = createTheme({
     },
   },
   components: {
-    Button: { defaultProps: { radius: 'xl', size: 'md' } },
-    ActionIcon: { defaultProps: { radius: 'xl' } },
-    Badge: { defaultProps: { radius: 'xl' } },
-    SegmentedControl: { defaultProps: { radius: 'xl' } },
+    Button: { defaultProps: { radius: PILL, size: 'md' } },
+    ActionIcon: { defaultProps: { radius: 'sm' } },
+    Badge: { defaultProps: { radius: 'xs' } },
+    Chip: { defaultProps: { radius: PILL } },
+    Avatar: { defaultProps: { radius: PILL } },
+    SegmentedControl: { defaultProps: { radius: PILL } },
+    Checkbox: { defaultProps: { radius: 'xs' } },
     Card: { defaultProps: { radius: 'lg' } },
     Paper: { defaultProps: { radius: 'lg' } },
-    Modal: { defaultProps: { radius: 'lg' } },
+    Modal: { defaultProps: { radius: 'xl' } },
+    Drawer: { defaultProps: { radius: 'xl' } },
+    Notification: { defaultProps: { radius: 'lg' } },
     Menu: { defaultProps: { radius: 'md' } },
     Popover: { defaultProps: { radius: 'md' } },
-    Tooltip: { defaultProps: { radius: 'sm' } },
+    Combobox: { defaultProps: { radius: 'md' } },
+    Tooltip: { defaultProps: { radius: 'xs' } },
   },
 });
 

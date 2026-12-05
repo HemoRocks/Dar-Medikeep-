@@ -40,9 +40,20 @@
 
   --dar-shadow: 0 1px 2px rgba(30, 35, 33, 0.04), 0 18px 36px -24px rgba(30, 35, 33, 0.18);
   --dar-shadow-float: 0 1px 2px rgba(30, 35, 33, 0.06), 0 24px 48px -20px rgba(30, 35, 33, 0.28);
-  --dar-radius-card: 22px;
-  --dar-radius-input: 16px;
-  --dar-radius-sheet: 32px;
+  /* Radius scale (board "Radius scale v2"). A shape inside another steps
+     down one level. xs: badges, tags, checkboxes. sm: fields, selects,
+     small icon buttons, menus. md: cards, tiles, banners, toasts, list
+     groups. lg: dialogs, bottom sheets, the floating tab bar. pill:
+     buttons, chips, avatars, segmented controls, the active tab. */
+  --dar-r-xs: 8px;
+  --dar-r-sm: 12px;
+  --dar-r-md: 20px;
+  --dar-r-lg: 28px;
+  --dar-r-pill: 999px;
+
+  --dar-radius-card: var(--dar-r-md);
+  --dar-radius-input: var(--dar-r-sm);
+  --dar-radius-sheet: var(--dar-r-lg);
   --dar-tap: 56px;
   --dar-tabbar-height: 68px;
 
@@ -76,9 +87,12 @@
   --card-border-radius: var(--dar-radius-card);
   --card-shadow: var(--dar-shadow);
   --card-border: 1px solid var(--dar-line);
-  --border-radius-lg: 16px;
-  --border-radius-xl: 22px;
-  --border-radius-2xl: 24px;
+  --border-radius-sm: var(--dar-r-xs);
+  --border-radius-md: var(--dar-r-sm);
+  --border-radius-lg: var(--dar-r-sm);
+  --border-radius-xl: var(--dar-r-md);
+  --border-radius-2xl: var(--dar-r-md);
+  --border-radius-full: var(--dar-r-pill);
   --form-input-border: 1.5px solid var(--dar-border-input);
   --form-input-border-radius: var(--dar-radius-input);
   --form-input-focus-border: var(--dar-accent);
@@ -221,7 +235,7 @@ a {
 .mantine-Paper-root .mantine-Card-root {
   background: var(--dar-bg) !important;
   box-shadow: none !important;
-  border-radius: 16px;
+  border-radius: var(--dar-r-sm);
 }
 
 /* Hero panels painted with the primary colour become a calm indigo block */
@@ -252,7 +266,7 @@ a {
 
 .mantine-Modal-content,
 .mantine-Drawer-content {
-  border-radius: 24px !important;
+  border-radius: var(--dar-r-lg) !important;
 }
 
 .mantine-Modal-header,
@@ -308,7 +322,7 @@ a {
 /* Alerts: quiet blocks, no heavy outline */
 .mantine-Alert-root {
   border: none !important;
-  border-radius: 16px;
+  border-radius: var(--dar-r-md);
 }
 
 .mantine-Alert-root[data-variant='light'][style*='red'],
@@ -341,7 +355,7 @@ a {
 
 .header-mobile-nav-toggle,
 .page-header .back-button {
-  border-radius: 999px !important;
+  border-radius: var(--dar-r-pill) !important;
   background: var(--dar-surface) !important;
   border: 1px solid var(--dar-line) !important;
   color: var(--dar-ink) !important;
@@ -359,7 +373,7 @@ a {
 
 .main-navigation .nav-items a {
   color: var(--dar-ink-2) !important;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
   border-bottom: none !important;
   margin: 6px 2px;
   padding: 0.55rem 1rem !important;
@@ -418,7 +432,7 @@ a {
   align-items: center;
   gap: 12px;
   padding: 10px 14px !important;
-  border-radius: 16px !important;
+  border-radius: var(--dar-r-sm) !important;
   color: var(--dar-ink) !important;
   font-size: 18px !important;
 }
@@ -566,7 +580,7 @@ img[src$='medikeep.svg'] {
 [class*='loginForm'] {
   background: var(--dar-surface) !important;
   border: 1px solid var(--dar-line) !important;
-  border-radius: 24px !important;
+  border-radius: var(--dar-r-md) !important;
   color: var(--dar-ink);
 }
 
@@ -601,7 +615,7 @@ img[src$='medikeep.svg'] {
 [class*='loginContainer'] button[class*='createUserBtn'],
 [class*='loginContainer'] button[class*='ssoBtn'] {
   min-height: var(--dar-tap);
-  border-radius: 999px !important;
+  border-radius: var(--dar-r-pill) !important;
   box-shadow: none !important;
   font-size: 18px !important;
   font-weight: 600 !important;
@@ -803,7 +817,7 @@ img[src$='medikeep.svg'] {
 
 .dar-install img {
   flex: none;
-  border-radius: 12px;
+  border-radius: var(--dar-r-sm);
 }
 
 .dar-install-body {
@@ -842,7 +856,7 @@ img[src$='medikeep.svg'] {
   line-height: 1;
   min-height: 48px;
   padding: 0 20px !important;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
   font: 600 16px var(--dar-font-ui) !important;
   cursor: pointer;
 }
@@ -866,7 +880,7 @@ img[src$='medikeep.svg'] {
   height: 36px;
   margin: -6px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
   background: transparent;
   color: var(--dar-ink-2);
   cursor: pointer;
@@ -878,7 +892,7 @@ img[src$='medikeep.svg'] {
   width: min(440px, calc(100vw - 32px));
   padding: 24px;
   border: 1px solid var(--dar-line);
-  border-radius: 24px;
+  border-radius: var(--dar-r-lg);
   background: var(--dar-surface);
   color: var(--dar-ink);
   box-shadow: var(--dar-shadow-float);
@@ -932,7 +946,7 @@ img[src$='medikeep.svg'] {
 .dar-pdf-password .dar-pdf-password-error {
   margin: 10px 0 0;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--dar-r-sm);
   background: var(--dar-alert-bg);
   color: var(--dar-alert-fg);
   font-weight: 600;
@@ -951,7 +965,7 @@ img[src$='medikeep.svg'] {
   line-height: 1;
   min-height: 48px;
   padding: 0 22px !important;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
   font: 600 16px var(--dar-font-ui) !important;
   cursor: pointer;
   white-space: nowrap;
@@ -1242,7 +1256,7 @@ img[src$='medikeep.svg'] {
   margin-top: 12px;
   padding: 0 20px !important;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
   background: transparent;
   color: var(--dar-accent);
   box-shadow: inset 0 0 0 1.5px var(--dar-accent);
@@ -1317,7 +1331,7 @@ img[src$='medikeep.svg'] {
   height: 52px;
   min-height: 52px;
   padding-inline: 22px;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
 }
 
 /* "Cancel" buttons drawn in Mantine's grey default style become the Dar
@@ -1408,7 +1422,7 @@ img[src$='medikeep.svg'] {
 .settings-radio-option {
   min-height: 48px;
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: var(--dar-r-sm);
 }
 
 .settings-radio-option input[type='radio'] {
@@ -1634,7 +1648,7 @@ img[src$='medikeep.svg'] {
   .header-mobile-nav-toggle {
     width: 44px !important;
     height: 44px !important;
-    border-radius: 999px !important;
+    border-radius: var(--dar-r-pill) !important;
   }
 
   /* Icon buttons (filters, patient switcher, page arrows): 40px or more,
@@ -1727,7 +1741,7 @@ img[src$='medikeep.svg'] {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--dar-r-pill);
 }
 
 /* Passkey and "Create account": same height, same outline, spaced apart. */
@@ -1746,4 +1760,31 @@ img[src$='medikeep.svg'] {
   box-shadow: inset 0 0 0 1.5px var(--dar-line) !important;
   color: var(--dar-accent) !important;
   font-size: 17px !important;
+}
+
+/* ---------- Radius scale: upstream shapes ---------- */
+/* Upstream CSS with its own small corners joins the Dar scale. */
+.dashboard-resource-icon,
+.dashboard-module-card .icon-circle {
+  border-radius: var(--dar-r-xs) !important;
+}
+
+.settings-timeout-input {
+  border-radius: var(--dar-r-sm) !important;
+}
+
+.view-toggle,
+.view-toggle-btn {
+  border-radius: var(--dar-r-pill) !important;
+}
+
+/* Dashboard welcome banner: a banner, so card corners. */
+.mantine-Paper-root[style*='primary-color-filled'] {
+  border-radius: var(--dar-r-md) !important;
+}
+
+/* Icon squares inside cards and panels: one step down. */
+.mantine-Card-root .mantine-ThemeIcon-root,
+.mantine-Paper-root .mantine-ThemeIcon-root {
+  border-radius: var(--dar-r-sm);
 }
