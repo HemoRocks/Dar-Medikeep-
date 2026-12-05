@@ -36,6 +36,51 @@ const en = {
     open: 'Open and save',
     cancel: 'Cancel',
   },
+  recent: {
+    action: {
+      created: 'Added',
+      updated: 'Changed',
+      deleted: 'Deleted',
+      viewed: 'Viewed',
+    },
+    kind: {
+      vitals: 'Vital signs',
+      medication: 'Medicine',
+      labResult: 'Lab result',
+      labFile: 'Lab result file',
+      condition: 'Condition',
+      allergy: 'Allergy',
+      immunization: 'Vaccine',
+      procedure: 'Procedure',
+      treatment: 'Treatment',
+      visit: 'Visit',
+      emergencyContact: 'Emergency contact',
+      patient: 'Personal details',
+      doctor: 'Doctor',
+      pharmacy: 'Pharmacy',
+    },
+  },
+  saved: {
+    title: 'Saved',
+    withFiles_one: 'Saved, with {{count}} file uploaded.',
+    withFiles_other: 'Saved, with {{count}} files uploaded.',
+    partialTitle: 'Saved, but some files did not upload',
+    partial:
+      '{{failed}} file(s) did not upload. {{done}} uploaded. Open the record and try the missing ones again.',
+    failedTitle: 'Not saved',
+    saving: 'Saving…',
+    savingSub: 'One moment while this is saved.',
+    uploading: 'Uploading files…',
+    uploadingSub: 'Saved. Now uploading the files.',
+    doneSub: 'Everything was saved.',
+    partialSub: 'Saved, but some files did not upload.',
+    failedSub: 'This could not be saved.',
+  },
+  vitals: {
+    empty: 'Enter at least one reading, such as blood pressure or weight.',
+    temperature: 'Temperature',
+    weight: 'Weight',
+  },
   glucose: {
     unitLabel: 'Unit your meter shows',
     min: 'Blood glucose must be at least 1.1 mmol/L',
@@ -49,7 +94,8 @@ const en = {
     passkeyUnknown:
       'This passkey is not saved in Dar. Sign in with your password, then add it in Settings.',
     passkeyNeedsHttps: 'Passkeys only work on the https address of Dar.',
-    passkeyInBrowser: 'Opens Dar in your browser to use your passkey. Tailscale needs to be on.',
+    passkeyInBrowser:
+      'Opens Dar in your browser to use your passkey. Tailscale needs to be on.',
   },
   fingerprint: {
     label: 'Fingerprint sign-in',
@@ -62,17 +108,22 @@ const en = {
     offline: 'Dar could not be reached. Check your connection and try again.',
     gone: 'Fingerprint sign-in was reset. Sign in with your password, then turn it on again.',
     offerTitle: 'Sign in with your fingerprint?',
-    offer: 'Next time, open Dar and touch the sensor instead of typing your password. The key stays on this phone and only works with your fingerprint, face or screen lock.',
+    offer:
+      'Next time, open Dar and touch the sensor instead of typing your password. The key stays on this phone and only works with your fingerprint, face or screen lock.',
     turnOn: 'Turn on',
     turnOff: 'Turn off',
     notNow: 'Not now',
     on: 'Fingerprint sign-in is on',
     off: 'Fingerprint sign-in is off',
-    setupFailed: 'Fingerprint sign-in could not be changed. Make sure Dar is reachable and try again.',
+    setupFailed:
+      'Fingerprint sign-in could not be changed. Make sure Dar is reachable and try again.',
     isOn: 'On. Dar asks for your fingerprint when you sign in on this phone.',
-    isOff: 'Sign in with your fingerprint, face or screen lock instead of your password.',
-    noneEnrolled: 'Add a fingerprint or screen lock in the phone settings to use this.',
-    offConfirm: 'Turn off fingerprint sign-in on this phone? You will sign in with your password.',
+    isOff:
+      'Sign in with your fingerprint, face or screen lock instead of your password.',
+    noneEnrolled:
+      'Add a fingerprint or screen lock in the phone settings to use this.',
+    offConfirm:
+      'Turn off fingerprint sign-in on this phone? You will sign in with your password.',
   },
   appSignIn: {
     title: 'Back to the Dar app',
@@ -162,10 +213,13 @@ const en = {
     normalRange: 'Normal range',
     countOut: '{{count}} tests, {{out}} outside the normal range',
     countAllNormal: '{{count}} tests, all in the normal range',
-    duplicateSaved: 'This looks already saved as "{{name}}", so it is unticked.',
+    duplicateSaved:
+      'This looks already saved as "{{name}}", so it is unticked.',
     duplicateBatch: 'Same results as {{name}}, so it is unticked.',
-    otherPerson: 'The name or birth date on this report does not match. Check whose it is.',
-    otherPersonNamed: 'This report looks like it belongs to {{name}}, so it is set to them.',
+    otherPerson:
+      'The name or birth date on this report does not match. Check whose it is.',
+    otherPersonNamed:
+      'This report looks like it belongs to {{name}}, so it is set to them.',
     saveCount_one: 'Save 1 report',
     saveCount_other: 'Save {{count}} reports',
     saved: 'Saved',
@@ -183,9 +237,11 @@ const en = {
     notAdvice:
       'Worked out from the ranges printed on each report. It is not medical advice; ask your doctor what the results mean.',
     sumTests_one: '1 test from {{reports}} reports, {{first}} to {{last}}.',
-    sumTests_other: '{{count}} tests from {{reports}} reports, {{first}} to {{last}}.',
+    sumTests_other:
+      '{{count}} tests from {{reports}} reports, {{first}} to {{last}}.',
     sumOutNow_one: 'Outside the normal range on the latest result: {{list}}.',
-    sumOutNow_other: '{{count}} outside the normal range on the latest result: {{list}}.',
+    sumOutNow_other:
+      '{{count}} outside the normal range on the latest result: {{list}}.',
     sumAllNormal: 'Every latest result is in the normal range.',
     sumNewly: 'Newly outside the range since the test before: {{list}}.',
     sumStill: 'Still outside the range: {{list}}.',
@@ -227,7 +283,8 @@ const en = {
     waitingHead_one: '1 change waiting to send',
     waitingHead_other: '{{count}} changes waiting to send',
     offlineHead: 'You are offline',
-    offlineSub: 'Showing saved data from {{when}}. New entries wait here and send by themselves.',
+    offlineSub:
+      'Showing saved data from {{when}}. New entries wait here and send by themselves.',
     signIn: 'Sign in again to send your changes',
     lastSync: 'Last sync {{when}}',
     never: 'not yet',
@@ -251,7 +308,12 @@ const en = {
     chipSending_other: 'Sending {{count}}',
     chipLook_one: '1 change needs a look',
     chipLook_other: '{{count}} changes need a look',
-    action: { POST: 'New', PUT: 'Changed', PATCH: 'Changed', DELETE: 'Deleted' },
+    action: {
+      POST: 'New',
+      PUT: 'Changed',
+      PATCH: 'Changed',
+      DELETE: 'Deleted',
+    },
     kind: {
       vitals: 'vitals',
       medications: 'medicine',
@@ -267,7 +329,8 @@ const en = {
     },
     hc: {
       title: 'Readings from this phone',
-      intro: 'Weight, blood pressure, glucose, sleep, steps and more from Samsung Health and other apps.',
+      intro:
+        'Weight, blood pressure, glucose, sleep, steps and more from Samsung Health and other apps.',
       goesTo: 'Readings go to {{name}}',
       last_one: 'Last import {{when}} · 1 new',
       last_other: 'Last import {{when}} · {{count}} new',
@@ -281,16 +344,24 @@ const en = {
       now: 'Import now',
       imported_one: 'Saved 1 new reading.',
       imported_other: 'Saved {{count}} new readings.',
-      noHistory: 'Health Connect is only sharing the 30 days before you allowed Dar. To get everything, open Health Connect settings and allow Dar to read past data, then use "Import all history".',
-      resultRead_one: 'Last import read 1 reading from Health Connect, dated {{from}}.',
-      resultRead_other: 'Last import read {{count}} readings from Health Connect, dated {{from}} to {{to}}.',
-      resultNone: 'Last import found no readings in Health Connect for the chosen types.',
-      resultSaved: '{{saved}} were new and saved; {{skipped}} were already in Dar.',
+      noHistory:
+        'Health Connect is only sharing the 30 days before you allowed Dar. To get everything, open Health Connect settings and allow Dar to read past data, then use "Import all history".',
+      resultRead_one:
+        'Last import read 1 reading from Health Connect, dated {{from}}.',
+      resultRead_other:
+        'Last import read {{count}} readings from Health Connect, dated {{from}} to {{to}}.',
+      resultNone:
+        'Last import found no readings in Health Connect for the chosen types.',
+      resultSaved:
+        '{{saved}} were new and saved; {{skipped}} were already in Dar.',
       again: 'Import all history',
       failed: 'The readings could not be imported. Try again when online.',
-      serverOld: 'The family server needs updating before it can take these readings.',
-      notAllowed: 'You can’t add readings for this person. Sign in again or choose someone else.',
-      serverError: 'The family server could not save the readings (error {{code}}). Try again later.',
+      serverOld:
+        'The family server needs updating before it can take these readings.',
+      notAllowed:
+        'You can’t add readings for this person. Sign in again or choose someone else.',
+      serverError:
+        'The family server could not save the readings (error {{code}}). Try again later.',
       settings: 'Health Connect settings',
       stop: 'Stop importing',
     },
@@ -317,10 +388,13 @@ const en = {
     },
     serverLabel: 'Family server',
     server: 'Away from home',
-    serverHint: 'Used everywhere else. The phone needs Tailscale on to reach it.',
+    serverHint:
+      'Used everywhere else. The phone needs Tailscale on to reach it.',
     homeServer: 'At home',
-    homeServerHint: 'Used when the phone is on your home network, so Tailscale can stay off. Leave empty to always use Tailscale.',
-    localNetwork: 'To use the home address, Android needs your OK for Dar to reach devices on your home network.',
+    homeServerHint:
+      'Used when the phone is on your home network, so Tailscale can stay off. Leave empty to always use Tailscale.',
+    localNetwork:
+      'To use the home address, Android needs your OK for Dar to reach devices on your home network.',
     allowLocalNetwork: 'Allow home network',
     placeHome: 'at home',
     placeAway: 'through Tailscale',
@@ -337,8 +411,10 @@ const en = {
     avg: { week: 'this week', month: 'this month', year: 'this year' },
     failed: 'Activity could not be loaded. Try again later.',
     emptyHead: 'Nothing here yet',
-    emptyApp: 'Sleep, steps and exercise come from Health Connect. Choose them on the Sync page and import.',
-    emptyWeb: 'Sleep, steps and exercise come from Health Connect through the Dar Android app.',
+    emptyApp:
+      'Sleep, steps and exercise come from Health Connect. Choose them on the Sync page and import.',
+    emptyWeb:
+      'Sleep, steps and exercise come from Health Connect through the Dar Android app.',
     openSync: 'Open Sync',
     sleep: 'Sleep',
     night: '{{day}} · {{from}} to {{to}}',
@@ -359,13 +435,32 @@ const en = {
     bpm: '{{v}} bpm',
     ms: '{{v}} ms',
     litres: '{{v}} L',
-    food: { protein: 'Protein {{v}} g', carbs: 'Carbs {{v}} g', fat: 'Fat {{v}} g' },
+    food: {
+      protein: 'Protein {{v}} g',
+      carbs: 'Carbs {{v}} g',
+      fat: 'Fat {{v}} g',
+    },
     sport: {
-      walking: 'Walking', running: 'Running', treadmill: 'Treadmill', cycling: 'Cycling',
-      exercise_bike: 'Exercise bike', swimming: 'Swimming', hiking: 'Hiking', yoga: 'Yoga',
-      pilates: 'Pilates', strength: 'Strength training', elliptical: 'Elliptical', rowing: 'Rowing',
-      stairs: 'Stairs', hiit: 'Interval training', dancing: 'Dancing', football: 'Football',
-      tennis: 'Tennis', badminton: 'Badminton', paddling: 'Paddling', other: 'Exercise',
+      walking: 'Walking',
+      running: 'Running',
+      treadmill: 'Treadmill',
+      cycling: 'Cycling',
+      exercise_bike: 'Exercise bike',
+      swimming: 'Swimming',
+      hiking: 'Hiking',
+      yoga: 'Yoga',
+      pilates: 'Pilates',
+      strength: 'Strength training',
+      elliptical: 'Elliptical',
+      rowing: 'Rowing',
+      stairs: 'Stairs',
+      hiit: 'Interval training',
+      dancing: 'Dancing',
+      football: 'Football',
+      tennis: 'Tennis',
+      badminton: 'Badminton',
+      paddling: 'Paddling',
+      other: 'Exercise',
     },
   },
   health: {
@@ -436,6 +531,51 @@ const ar: typeof en = {
     open: 'فتح وحفظ',
     cancel: 'إلغاء',
   },
+  recent: {
+    action: {
+      created: 'إضافة',
+      updated: 'تعديل',
+      deleted: 'حذف',
+      viewed: 'عرض',
+    },
+    kind: {
+      vitals: 'العلامات الحيوية',
+      medication: 'دواء',
+      labResult: 'نتيجة فحص',
+      labFile: 'ملف نتيجة فحص',
+      condition: 'حالة مرضية',
+      allergy: 'حساسية',
+      immunization: 'تطعيم',
+      procedure: 'إجراء',
+      treatment: 'علاج',
+      visit: 'زيارة',
+      emergencyContact: 'جهة اتصال للطوارئ',
+      patient: 'البيانات الشخصية',
+      doctor: 'طبيب',
+      pharmacy: 'صيدلية',
+    },
+  },
+  saved: {
+    title: 'تم الحفظ',
+    withFiles_one: 'تم الحفظ ورفع ملف واحد.',
+    withFiles_other: 'تم الحفظ ورفع {{count}} ملفات.',
+    partialTitle: 'تم الحفظ لكن بعض الملفات لم تُرفع',
+    partial:
+      'لم يُرفع {{failed}} ملف، ورُفع {{done}}. افتح السجل وحاول رفع الملفات الناقصة مجدداً.',
+    failedTitle: 'لم يتم الحفظ',
+    saving: 'جارٍ الحفظ…',
+    savingSub: 'لحظة من فضلك.',
+    uploading: 'جارٍ رفع الملفات…',
+    uploadingSub: 'تم الحفظ، والآن يتم رفع الملفات.',
+    doneSub: 'تم حفظ كل شيء.',
+    partialSub: 'تم الحفظ لكن بعض الملفات لم تُرفع.',
+    failedSub: 'تعذّر الحفظ.',
+  },
+  vitals: {
+    empty: 'أدخل قراءة واحدة على الأقل، مثل ضغط الدم أو الوزن.',
+    temperature: 'الحرارة',
+    weight: 'الوزن',
+  },
   glucose: {
     unitLabel: 'الوحدة التي يعرضها جهازك',
     min: 'يجب ألا يقل سكر الدم عن 1.1 ملمول/لتر',
@@ -449,7 +589,8 @@ const ar: typeof en = {
     passkeyUnknown:
       'مفتاح المرور هذا غير محفوظ في دار. ادخل بكلمة المرور ثم أضفه من الإعدادات.',
     passkeyNeedsHttps: 'مفاتيح المرور تعمل فقط على عنوان https الخاص بدار.',
-    passkeyInBrowser: 'يفتح دار في المتصفح لاستخدام مفتاح المرور. يجب أن يكون Tailscale مفعّلاً.',
+    passkeyInBrowser:
+      'يفتح دار في المتصفح لاستخدام مفتاح المرور. يجب أن يكون Tailscale مفعّلاً.',
   },
   fingerprint: {
     label: 'الدخول بالبصمة',
@@ -462,13 +603,15 @@ const ar: typeof en = {
     offline: 'تعذّر الوصول إلى دار. تحقق من الاتصال وحاول مرة أخرى.',
     gone: 'تمت إعادة ضبط الدخول بالبصمة. ادخل بكلمة المرور ثم فعّله مرة أخرى.',
     offerTitle: 'الدخول ببصمتك؟',
-    offer: 'في المرة القادمة افتح دار والمس المستشعر بدل كتابة كلمة المرور. يبقى المفتاح على هذا الهاتف ولا يعمل إلا ببصمتك أو وجهك أو قفل الشاشة.',
+    offer:
+      'في المرة القادمة افتح دار والمس المستشعر بدل كتابة كلمة المرور. يبقى المفتاح على هذا الهاتف ولا يعمل إلا ببصمتك أو وجهك أو قفل الشاشة.',
     turnOn: 'تفعيل',
     turnOff: 'إيقاف',
     notNow: 'ليس الآن',
     on: 'تم تفعيل الدخول بالبصمة',
     off: 'تم إيقاف الدخول بالبصمة',
-    setupFailed: 'تعذّر تغيير الدخول بالبصمة. تأكد من الوصول إلى دار وحاول مرة أخرى.',
+    setupFailed:
+      'تعذّر تغيير الدخول بالبصمة. تأكد من الوصول إلى دار وحاول مرة أخرى.',
     isOn: 'مفعّل. يطلب دار بصمتك عند الدخول على هذا الهاتف.',
     isOff: 'ادخل ببصمتك أو وجهك أو قفل الشاشة بدل كلمة المرور.',
     noneEnrolled: 'أضف بصمة أو قفل شاشة في إعدادات الهاتف لاستخدام هذه الميزة.',
@@ -564,7 +707,8 @@ const ar: typeof en = {
     countAllNormal: '{{count}} تحليلاً، كلها ضمن المعدل الطبيعي',
     duplicateSaved: 'يبدو أنه محفوظ مسبقاً باسم "{{name}}"، لذا أُلغي تحديده.',
     duplicateBatch: 'نفس نتائج {{name}}، لذا أُلغي تحديده.',
-    otherPerson: 'الاسم أو تاريخ الميلاد في هذا التقرير غير مطابق. تحقق لمن هو.',
+    otherPerson:
+      'الاسم أو تاريخ الميلاد في هذا التقرير غير مطابق. تحقق لمن هو.',
     otherPersonNamed: 'يبدو أن هذا التقرير يخص {{name}}، لذا تم تعيينه له.',
     saveCount_one: 'حفظ تقرير واحد',
     saveCount_other: 'حفظ {{count}} تقارير',
@@ -582,8 +726,10 @@ const ar: typeof en = {
     summaryTitle: 'الملخص',
     notAdvice:
       'محسوب من المعدلات المطبوعة في كل تقرير. هذه ليست نصيحة طبية؛ اسأل طبيبك عن معنى النتائج.',
-    sumTests_one: 'تحليل واحد من {{reports}} تقارير، من {{first}} إلى {{last}}.',
-    sumTests_other: '{{count}} تحليلاً من {{reports}} تقارير، من {{first}} إلى {{last}}.',
+    sumTests_one:
+      'تحليل واحد من {{reports}} تقارير، من {{first}} إلى {{last}}.',
+    sumTests_other:
+      '{{count}} تحليلاً من {{reports}} تقارير، من {{first}} إلى {{last}}.',
     sumOutNow_one: 'خارج المعدل الطبيعي في آخر نتيجة: {{list}}.',
     sumOutNow_other: '{{count}} خارج المعدل الطبيعي في آخر نتيجة: {{list}}.',
     sumAllNormal: 'كل النتائج الأخيرة ضمن المعدل الطبيعي.',
@@ -627,7 +773,8 @@ const ar: typeof en = {
     waitingHead_one: 'تغيير واحد بانتظار الإرسال',
     waitingHead_other: '{{count}} تغييرات بانتظار الإرسال',
     offlineHead: 'أنت غير متصل',
-    offlineSub: 'تُعرض البيانات المحفوظة من {{when}}. الإدخالات الجديدة تنتظر هنا وتُرسل تلقائيًا.',
+    offlineSub:
+      'تُعرض البيانات المحفوظة من {{when}}. الإدخالات الجديدة تنتظر هنا وتُرسل تلقائيًا.',
     signIn: 'سجّل الدخول مجددًا لإرسال تغييراتك',
     lastSync: 'آخر مزامنة {{when}}',
     never: 'لم تتم بعد',
@@ -667,7 +814,8 @@ const ar: typeof en = {
     },
     hc: {
       title: 'قراءات من هذا الهاتف',
-      intro: 'الوزن وضغط الدم والسكر والنوم والخطوات وغيرها من Samsung Health وتطبيقات أخرى.',
+      intro:
+        'الوزن وضغط الدم والسكر والنوم والخطوات وغيرها من Samsung Health وتطبيقات أخرى.',
       goesTo: 'القراءات تُحفظ لِـ {{name}}',
       last_one: 'آخر استيراد {{when}} · 1 جديدة',
       last_other: 'آخر استيراد {{when}} · {{count}} جديدة',
@@ -681,16 +829,23 @@ const ar: typeof en = {
       now: 'استورد الآن',
       imported_one: 'حُفظت قراءة جديدة واحدة.',
       imported_other: 'حُفظت {{count}} قراءات جديدة.',
-      noHistory: 'يشارك Health Connect فقط آخر 30 يوماً قبل السماح لدار. للحصول على كل شيء افتح إعدادات Health Connect واسمح لدار بقراءة البيانات السابقة، ثم اضغط "استيراد السجل كاملاً".',
-      resultRead_one: 'قرأ آخر استيراد قراءة واحدة من Health Connect بتاريخ {{from}}.',
-      resultRead_other: 'قرأ آخر استيراد {{count}} قراءة من Health Connect من {{from}} إلى {{to}}.',
-      resultNone: 'لم يجد آخر استيراد أي قراءات في Health Connect للأنواع المختارة.',
-      resultSaved: 'حُفظ منها {{saved}} جديدة، و{{skipped}} كانت موجودة في دار.',
+      noHistory:
+        'يشارك Health Connect فقط آخر 30 يوماً قبل السماح لدار. للحصول على كل شيء افتح إعدادات Health Connect واسمح لدار بقراءة البيانات السابقة، ثم اضغط "استيراد السجل كاملاً".',
+      resultRead_one:
+        'قرأ آخر استيراد قراءة واحدة من Health Connect بتاريخ {{from}}.',
+      resultRead_other:
+        'قرأ آخر استيراد {{count}} قراءة من Health Connect من {{from}} إلى {{to}}.',
+      resultNone:
+        'لم يجد آخر استيراد أي قراءات في Health Connect للأنواع المختارة.',
+      resultSaved:
+        'حُفظ منها {{saved}} جديدة، و{{skipped}} كانت موجودة في دار.',
       again: 'استيراد السجل كاملاً',
       failed: 'تعذّر استيراد القراءات. حاول مجددًا عند الاتصال.',
       serverOld: 'يحتاج خادم العائلة إلى تحديث قبل أن يستقبل هذه القراءات.',
-      notAllowed: 'لا يمكنك إضافة قراءات لهذا الشخص. سجّل الدخول من جديد أو اختر شخصاً آخر.',
-      serverError: 'تعذّر على خادم العائلة حفظ القراءات (الخطأ {{code}}). حاول لاحقاً.',
+      notAllowed:
+        'لا يمكنك إضافة قراءات لهذا الشخص. سجّل الدخول من جديد أو اختر شخصاً آخر.',
+      serverError:
+        'تعذّر على خادم العائلة حفظ القراءات (الخطأ {{code}}). حاول لاحقاً.',
       settings: 'إعدادات Health Connect',
       stop: 'أوقف الاستيراد',
     },
@@ -717,10 +872,13 @@ const ar: typeof en = {
     },
     serverLabel: 'خادم العائلة',
     server: 'خارج المنزل',
-    serverHint: 'يُستخدم في أي مكان آخر. يحتاج الهاتف إلى تشغيل Tailscale للوصول إليه.',
+    serverHint:
+      'يُستخدم في أي مكان آخر. يحتاج الهاتف إلى تشغيل Tailscale للوصول إليه.',
     homeServer: 'في المنزل',
-    homeServerHint: 'يُستخدم عندما يكون الهاتف على شبكة المنزل، فيمكن إبقاء Tailscale مطفأ. اتركه فارغاً لاستخدام Tailscale دائماً.',
-    localNetwork: 'لاستخدام عنوان المنزل، يحتاج Android إلى موافقتك ليصل دار إلى الأجهزة على شبكة المنزل.',
+    homeServerHint:
+      'يُستخدم عندما يكون الهاتف على شبكة المنزل، فيمكن إبقاء Tailscale مطفأ. اتركه فارغاً لاستخدام Tailscale دائماً.',
+    localNetwork:
+      'لاستخدام عنوان المنزل، يحتاج Android إلى موافقتك ليصل دار إلى الأجهزة على شبكة المنزل.',
     allowLocalNetwork: 'السماح بشبكة المنزل',
     placeHome: 'في المنزل',
     placeAway: 'عبر Tailscale',
@@ -737,8 +895,10 @@ const ar: typeof en = {
     avg: { week: 'هذا الأسبوع', month: 'هذا الشهر', year: 'هذه السنة' },
     failed: 'تعذّر تحميل النشاط. حاول لاحقاً.',
     emptyHead: 'لا شيء هنا بعد',
-    emptyApp: 'النوم والخطوات والتمارين تأتي من Health Connect. اخترها في صفحة المزامنة ثم استورد.',
-    emptyWeb: 'النوم والخطوات والتمارين تأتي من Health Connect عبر تطبيق دار على أندرويد.',
+    emptyApp:
+      'النوم والخطوات والتمارين تأتي من Health Connect. اخترها في صفحة المزامنة ثم استورد.',
+    emptyWeb:
+      'النوم والخطوات والتمارين تأتي من Health Connect عبر تطبيق دار على أندرويد.',
     openSync: 'افتح المزامنة',
     sleep: 'النوم',
     night: '{{day}} · {{from}} إلى {{to}}',
@@ -759,13 +919,32 @@ const ar: typeof en = {
     bpm: '{{v}} ن/د',
     ms: '{{v}} م.ث',
     litres: '{{v}} ل',
-    food: { protein: 'بروتين {{v}} غ', carbs: 'كربوهيدرات {{v}} غ', fat: 'دهون {{v}} غ' },
+    food: {
+      protein: 'بروتين {{v}} غ',
+      carbs: 'كربوهيدرات {{v}} غ',
+      fat: 'دهون {{v}} غ',
+    },
     sport: {
-      walking: 'المشي', running: 'الجري', treadmill: 'جهاز المشي', cycling: 'ركوب الدراجة',
-      exercise_bike: 'الدراجة الثابتة', swimming: 'السباحة', hiking: 'المشي الجبلي', yoga: 'اليوغا',
-      pilates: 'البيلاتس', strength: 'تمارين القوة', elliptical: 'الإهليلجي', rowing: 'التجديف',
-      stairs: 'صعود الدرج', hiit: 'تمارين متقطعة', dancing: 'الرقص', football: 'كرة القدم',
-      tennis: 'التنس', badminton: 'الريشة', paddling: 'التجديف بالمجداف', other: 'تمرين',
+      walking: 'المشي',
+      running: 'الجري',
+      treadmill: 'جهاز المشي',
+      cycling: 'ركوب الدراجة',
+      exercise_bike: 'الدراجة الثابتة',
+      swimming: 'السباحة',
+      hiking: 'المشي الجبلي',
+      yoga: 'اليوغا',
+      pilates: 'البيلاتس',
+      strength: 'تمارين القوة',
+      elliptical: 'الإهليلجي',
+      rowing: 'التجديف',
+      stairs: 'صعود الدرج',
+      hiit: 'تمارين متقطعة',
+      dancing: 'الرقص',
+      football: 'كرة القدم',
+      tennis: 'التنس',
+      badminton: 'الريشة',
+      paddling: 'التجديف بالمجداف',
+      other: 'تمرين',
     },
   },
   health: {
@@ -806,7 +985,9 @@ const ar: typeof en = {
 
 // Arabic has six plural forms; the strings above give "_one" and "_other",
 // so the other forms use the "_other" wording.
-function withArabicPlurals(node: Record<string, unknown>): Record<string, unknown> {
+function withArabicPlurals(
+  node: Record<string, unknown>
+): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   Object.entries(node).forEach(([key, value]) => {
     out[key] =

@@ -122,7 +122,7 @@ const VitalViewModal = ({
           unit: vital.heart_rate ? t('vitals:units.bpm', 'BPM') : '',
         },
         {
-          label: t('vitals:stats.temperature', 'Temperature'),
+          label: t('family:vitals.temperature') /* FAMILY */,
           value: vital.temperature
             ? (convertForDisplay(
                 vital.temperature,
@@ -152,7 +152,7 @@ const VitalViewModal = ({
       icon: IconWeight,
       items: [
         {
-          label: t('vitals:stats.weight', 'Weight'),
+          label: t('family:vitals.weight') /* FAMILY */,
           value: vital.weight
             ? (convertForDisplay(vital.weight, 'weight', unitSystem)?.toFixed(
                 1

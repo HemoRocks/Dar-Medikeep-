@@ -55,13 +55,13 @@ const VitalCard = ({
     }
     if (vital.temperature) {
       badges.push({
-        label: t('vitals:stats.temperature', 'Temperature'),
+        label: t('family:vitals.temperature') /* FAMILY */,
         color: 'green',
       });
     }
     if (vital.weight) {
       badges.push({
-        label: t('vitals:stats.weight', 'Weight'),
+        label: t('family:vitals.weight') /* FAMILY */,
         color: 'violet',
       });
     }
@@ -93,7 +93,7 @@ const VitalCard = ({
             : t('vitals:card.notRecorded', 'Not recorded'),
       },
       {
-        label: t('vitals:stats.temperature', 'Temperature'),
+        label: t('family:vitals.temperature') /* FAMILY */,
         value: vital.temperature,
         render: value =>
           value
@@ -105,7 +105,7 @@ const VitalCard = ({
             : t('vitals:card.notRecorded', 'Not recorded'),
       },
       {
-        label: t('vitals:stats.weight', 'Weight'),
+        label: t('family:vitals.weight') /* FAMILY */,
         value: vital.weight,
         render: value =>
           value

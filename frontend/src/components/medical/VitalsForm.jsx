@@ -4,7 +4,7 @@
  */
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { notifySuccess, notifyError } from '../../utils/notifyTranslated';
+import { notifyError } from '../../utils/notifyTranslated';
 import {
   TextInput,
   NumberInput,
@@ -201,7 +201,7 @@ const VitalsForm = ({
         },
       },
       temperature: {
-        label: t('vitals:stats.temperature', 'Temperature'),
+        label: t('family:vitals.temperature'), // FAMILY: not "Last ..." in a form
         type: 'number',
         unit: labels.temperature,
         placeholder: example(unitSystem === 'imperial' ? '98.6' : '37.0'),
@@ -229,7 +229,7 @@ const VitalsForm = ({
         },
       },
       weight: {
-        label: t('vitals:stats.weight', 'Weight'),
+        label: t('family:vitals.weight'), // FAMILY
         type: 'number',
         unit: labels.weight,
         placeholder: example(unitSystem === 'imperial' ? '150' : '68'),
@@ -503,7 +503,7 @@ const VitalsForm = ({
   const [manualDateTimeText, setManualDateTimeText] = useState('');
   const [manualDateTimeError, setManualDateTimeError] = useState(null);
   const [datePickerOpened, setDatePickerOpened] = useState(false);
-  const [activeTab, setActiveTab] = useState('datetime');
+  const [activeTab, setActiveTab] = useState('vitals'); // FAMILY: readings first, the date is already now
 
   // Initialize manualDateTimeText with format-aware formatting once hook is ready
   // Re-format when date format preference changes (for new records only)
@@ -585,45 +585,48 @@ const VitalsForm = ({
   }, [formData.weight, patientHeight, unitSystem]);
 
   // Field validation
-  const validateField = useCallback((fieldName, value) => {
-    const config = FIELD_CONFIGS[fieldName];
-    if (!config || !config.validation) return null;
+  const validateField = useCallback(
+    (fieldName, value) => {
+      const config = FIELD_CONFIGS[fieldName];
+      if (!config || !config.validation) return null;
 
-    const validation = config.validation;
+      const validation = config.validation;
 
-    // Required validation
-    if (validation.required && (!value || value.toString().trim() === '')) {
-      return validation.required;
-    }
-
-    // Skip other validations if field is empty (and not required)
-    if (!value || value.toString().trim() === '') return null;
-
-    // Numeric validations
-    if (config.type === 'number') {
-      const numValue = parseFloat(value);
-      if (isNaN(numValue)) return t('errors:form.mustBeValidNumber');
-
-      if (validation.min && numValue < validation.min.value) {
-        return validation.min.message;
+      // Required validation
+      if (validation.required && (!value || value.toString().trim() === '')) {
+        return validation.required;
       }
-      if (validation.max && numValue > validation.max.value) {
-        return validation.max.message;
+
+      // Skip other validations if field is empty (and not required)
+      if (!value || value.toString().trim() === '') return null;
+
+      // Numeric validations
+      if (config.type === 'number') {
+        const numValue = parseFloat(value);
+        if (isNaN(numValue)) return t('errors:form.mustBeValidNumber');
+
+        if (validation.min && numValue < validation.min.value) {
+          return validation.min.message;
+        }
+        if (validation.max && numValue > validation.max.value) {
+          return validation.max.message;
+        }
       }
-    }
 
-    // Text length validations
-    if (validation.maxLength && value.length > validation.maxLength.value) {
-      return validation.maxLength.message;
-    }
+      // Text length validations
+      if (validation.maxLength && value.length > validation.maxLength.value) {
+        return validation.maxLength.message;
+      }
 
-    // Custom validation
-    if (validation.custom) {
-      return validation.custom(value);
-    }
+      // Custom validation
+      if (validation.custom) {
+        return validation.custom(value);
+      }
 
-    return null;
-  }, [FIELD_CONFIGS, t]);
+      return null;
+    },
+    [FIELD_CONFIGS, t]
+  );
 
   // Real-time validation
   const validateForm = useCallback(() => {
@@ -740,6 +743,24 @@ const VitalsForm = ({
       );
       return;
     }
+    // FAMILY: a record with only a date is empty; ask for a reading.
+    const readingFields = [
+      'systolic_bp',
+      'diastolic_bp',
+      'heart_rate',
+      'temperature',
+      'weight',
+      'respiratory_rate',
+      'oxygen_saturation',
+      'blood_glucose',
+      'a1c',
+      'pain_scale',
+    ];
+    if (!readingFields.some(f => formData[f] !== '' && formData[f] != null)) {
+      setCheckError(t('family:vitals.empty'));
+      setActiveTab('vitals');
+      return;
+    }
     setCheckError(null);
 
     setIsLoading(true);
@@ -807,10 +828,9 @@ const VitalsForm = ({
 
       const saved = await onSave(processedData);
       // false: the save failed and formError says why
+      // FAMILY: the page already shows a translated "saved" banner; this
+      // second toast repeated it with an English word inside in Arabic.
       if (saved === false) return;
-      notifySuccess('notifications:toasts.vitals.savedSuccess', {
-        interpolation: { action: isEdit ? 'updated' : 'recorded' },
-      });
     } catch (error) {
       logger.error('Error saving vitals:', error);
       notifyError('notifications:toasts.vitals.saveFailed', {
@@ -965,10 +985,16 @@ const VitalsForm = ({
           leftSection={<IconComponent size={16} />}
           rightSection={
             config.unit && (
-              <Text size="sm" c="dimmed">
+              <Text size="sm" c="dimmed" style={{ whiteSpace: 'nowrap' }}>
                 {config.unit}
               </Text>
             )
+          }
+          // FAMILY: room for long units such as mmol/L and (0-10)
+          rightSectionWidth={
+            config.unit
+              ? Math.max(36, String(config.unit).length * 9 + 14)
+              : undefined
           }
           min={config.min}
           max={config.max}
@@ -1091,16 +1117,15 @@ const VitalsForm = ({
             <Tabs.Panel value="vitals">
               <Box mt="md">
                 <Grid>
-                  <Grid.Col span={6}>{renderField('heart_rate')}</Grid.Col>
+                  {/* FAMILY: blood pressure pair first, then the common ones */}
                   <Grid.Col span={6}>{renderField('systolic_bp')}</Grid.Col>
                   <Grid.Col span={6}>{renderField('diastolic_bp')}</Grid.Col>
-                  <Grid.Col span={6}>{renderField('temperature')}</Grid.Col>
-                  <Grid.Col span={6}>
-                    {renderField('respiratory_rate')}
-                  </Grid.Col>
+                  <Grid.Col span={6}>{renderField('heart_rate')}</Grid.Col>
                   <Grid.Col span={6}>
                     {renderField('oxygen_saturation')}
                   </Grid.Col>
+                  <Grid.Col span={6}>{renderField('temperature')}</Grid.Col>
+                  <Grid.Col span={6}>{renderField('weight')}</Grid.Col>
                   <Grid.Col span={6}>
                     {renderField('blood_glucose')}
                     {/* FAMILY: unit the meter shows */}
@@ -1118,7 +1143,6 @@ const VitalsForm = ({
                       }}
                     />
                   </Grid.Col>
-                  <Grid.Col span={6}>{renderField('a1c')}</Grid.Col>
                   <Grid.Col span={6}>
                     <Select
                       label={t(
@@ -1162,8 +1186,11 @@ const VitalsForm = ({
                       disabled={!formData.blood_glucose}
                     />
                   </Grid.Col>
+                  <Grid.Col span={6}>{renderField('a1c')}</Grid.Col>
                   <Grid.Col span={6}>{renderField('pain_scale')}</Grid.Col>
-                  <Grid.Col span={6}>{renderField('weight')}</Grid.Col>
+                  <Grid.Col span={6}>
+                    {renderField('respiratory_rate')}
+                  </Grid.Col>
                 </Grid>
                 {patientHeight ? (
                   <Alert

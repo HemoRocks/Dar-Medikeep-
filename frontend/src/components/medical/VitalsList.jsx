@@ -874,14 +874,17 @@ const VitalsList = ({
         {vital.blood_glucose != null ? (
           <Group gap="xs" wrap="nowrap">
             <Text size="sm" fw={500}>
-              {vital.blood_glucose} {t('vitals:units.mgdl')}
+              {/* FAMILY: in the unit the family's meter shows */}
+              {glucoseDisplay(vital.blood_glucose).value}{' '}
+              {glucoseDisplay(vital.blood_glucose).unit}
             </Text>
             {glucoseRange &&
               glucoseRange.min != null &&
               glucoseRange.max != null &&
               glucoseRange.min !== glucoseRange.max && (
                 <Text size="xs" c="dimmed">
-                  ({glucoseRange.min}–{glucoseRange.max})
+                  ({glucoseDisplay(glucoseRange.min).value}–
+                  {glucoseDisplay(glucoseRange.max).value})
                 </Text>
               )}
             {vital.glucose_context && (
@@ -1483,7 +1486,7 @@ const VitalsList = ({
                     sorted="temperature"
                     onSort={() => handleSort('temperature')}
                   >
-                    {t('vitals:stats.temperature', 'Temperature')}
+                    {t('family:vitals.temperature') /* FAMILY */}
                   </ThComponent>
                 </Table.Th>
                 <Table.Th>
@@ -1491,7 +1494,7 @@ const VitalsList = ({
                     sorted="weight"
                     onSort={() => handleSort('weight')}
                   >
-                    {t('vitals:stats.weight', 'Weight')}
+                    {t('family:vitals.weight') /* FAMILY */}
                   </ThComponent>
                 </Table.Th>
                 <Table.Th>

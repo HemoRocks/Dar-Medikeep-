@@ -64,11 +64,10 @@ import {
   getActivityIcon,
   getActionBadgeColor,
   getActionIcon,
-  formatActivityDescription,
   isActivityClickable,
-  getActivityTooltip,
 } from '../utils/activityNavigation';
 import AppName from '../family/AppName'; // FAMILY
+import { activityAction, activityText, utcTime } from '../family/activityText'; // FAMILY
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -522,12 +521,10 @@ const Dashboard = () => {
     const ActivityIcon = getActivityIcon(activity.model_name);
     const ActionIcon = getActionIcon(activity.action);
     const actionColor = getActionBadgeColor(activity.action);
-    const tooltip = getActivityTooltip(activity);
-    const formattedDescription = formatActivityDescription(activity);
-    const actionDisplayName = t(
-      `activity.actions.${activity.action?.toLowerCase()}`,
-      activity.action
-    );
+    // FAMILY: translated text and UTC-aware times (family/activityText.js)
+    const formattedDescription = activityText(activity, formatDateTime);
+    const tooltip = formattedDescription;
+    const actionDisplayName = activityAction(activity.action);
 
     const handleClick = _e => {
       if (isClickable && navigationUrl) {
@@ -621,7 +618,7 @@ const Dashboard = () => {
               </Text>
 
               <Text size="xs" c="dimmed">
-                {formatDateTime(activity.timestamp)}
+                {formatDateTime(utcTime(activity.timestamp))}
               </Text>
             </Stack>
           </Group>
