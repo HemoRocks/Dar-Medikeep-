@@ -13,7 +13,7 @@ import {
   Textarea,
   NumberInput,
 } from '@mantine/core';
-import { TimeInput } from '@mantine/dates';
+import DarTimeInput from '../../family/DarTimeInput'; // FAMILY
 import { DateInput } from '../adapters/DateInput';
 import {
   IconBell,
@@ -81,9 +81,7 @@ const MantineVisitForm = ({
   // Reset tab when modal opens/closes
   useEffect(() => {
     if (isOpen) {
-      setActiveTab(
-        subDialog ? 'info' : getRememberedEditTab('visits', 'info')
-      );
+      setActiveTab(subDialog ? 'info' : getRememberedEditTab('visits', 'info'));
     }
     if (!isOpen) {
       setIsSubmitting(false);
@@ -135,7 +133,9 @@ const MantineVisitForm = ({
     if (translatedField.name === 'practitioner_id') {
       return (
         <PractitionerSelectWithCreate
-          value={formData.practitioner_id ? String(formData.practitioner_id) : null}
+          value={
+            formData.practitioner_id ? String(formData.practitioner_id) : null
+          }
           onChange={value =>
             onInputChange({
               target: { name: 'practitioner_id', value: value || '' },
@@ -209,10 +209,13 @@ const MantineVisitForm = ({
 
       case 'time':
         return (
-          <TimeInput
+          // FAMILY: no native time control (family/DarTimeInput.jsx)
+          <DarTimeInput
             {...commonProps}
             value={formData[translatedField.name] || ''}
-            onChange={handleTextInputChange(translatedField.name)}
+            onValueChange={value =>
+              onInputChange({ target: { name: translatedField.name, value } })
+            }
           />
         );
 

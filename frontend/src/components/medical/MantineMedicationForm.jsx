@@ -18,7 +18,7 @@ import {
   ActionIcon,
   Chip,
 } from '@mantine/core';
-import { TimeInput } from '@mantine/dates';
+import DarTimeInput from '../../family/DarTimeInput'; // FAMILY
 import { DateInput } from '../adapters/DateInput';
 import {
   IconInfoCircle,
@@ -35,7 +35,10 @@ import { useTranslation } from 'react-i18next';
 import { useLinkPanelDescription } from '../../hooks/useLinkPanelDescription';
 import NotificationSettingsLink from '../shared/NotificationSettingsLink';
 import { medicationFormFields } from '../../utils/medicalFormFields';
-import { getReminderBlockerDescriptors, REMINDER_BLOCKERS } from '../../utils/medicationReminders';
+import {
+  getReminderBlockerDescriptors,
+  REMINDER_BLOCKERS,
+} from '../../utils/medicationReminders';
 import { useFormHandlers } from '../../hooks/useFormHandlers';
 import { formatDateInputChange, parseDateInput } from '../../utils/dateUtils';
 import { useDateFormat } from '../../hooks/useDateFormat';
@@ -125,10 +128,7 @@ const MantineMedicationForm = ({
         setHasReminderChannel(false);
       } else {
         notifyError(
-          t(
-            'medications.reminders.testError',
-            'Failed to send test reminder'
-          )
+          t('medications.reminders.testError', 'Failed to send test reminder')
         );
       }
       logger.error('medication_reminder_test_failed', {
@@ -336,9 +336,7 @@ const MantineMedicationForm = ({
             key={field.name}
             label={field.labelKey ? t(field.labelKey) : field.label}
             description={
-              field.descriptionKey
-                ? t(field.descriptionKey)
-                : field.description
+              field.descriptionKey ? t(field.descriptionKey) : field.description
             }
             checked={Boolean(formData[field.name])}
             onChange={event =>
@@ -374,8 +372,7 @@ const MantineMedicationForm = ({
                 </Text>
               )}
               {times.map((entry, index) => {
-                const isInvalid =
-                  entry !== '' && !REMINDER_TIME_RE.test(entry);
+                const isInvalid = entry !== '' && !REMINDER_TIME_RE.test(entry);
                 const isDuplicate =
                   entry !== '' &&
                   times.findIndex(other => other === entry) !== index;
@@ -393,10 +390,9 @@ const MantineMedicationForm = ({
                 }
                 return (
                   <Group key={index} gap="xs" align="flex-end" wrap="nowrap">
-                    <TimeInput
+                    <DarTimeInput
                       value={entry}
-                      onChange={event => {
-                        const newValue = event.currentTarget.value;
+                      onValueChange={newValue => {
                         setTimes(
                           times.map((other, i) =>
                             i === index ? newValue : other
@@ -413,7 +409,9 @@ const MantineMedicationForm = ({
                     <ActionIcon
                       variant="subtle"
                       color="red"
-                      onClick={() => setTimes(times.filter((_, i) => i !== index))}
+                      onClick={() =>
+                        setTimes(times.filter((_, i) => i !== index))
+                      }
                       aria-label={t(
                         'medications.reminders.times.removeAriaLabel',
                         'Remove time'
@@ -521,7 +519,9 @@ const MantineMedicationForm = ({
   const remindersEnabled = Boolean(formData.reminder_enabled);
   const showNoChannelWarning = remindersEnabled && !hasReminderChannel;
   const reminderBlockerDescriptors = remindersEnabled
-    ? getReminderBlockerDescriptors(formData).filter(d => d.blocker !== REMINDER_BLOCKERS.DAY_NOT_ACTIVE)
+    ? getReminderBlockerDescriptors(formData).filter(
+        d => d.blocker !== REMINDER_BLOCKERS.DAY_NOT_ACTIVE
+      )
     : [];
 
   return (
@@ -711,7 +711,10 @@ const MantineMedicationForm = ({
                       <Stack gap={4}>
                         {reminderBlockerDescriptors.map(d => (
                           <Text size="sm" key={d.blocker}>
-                            {t(d.key, { ...d.params, defaultValue: d.defaultValue })}
+                            {t(d.key, {
+                              ...d.params,
+                              defaultValue: d.defaultValue,
+                            })}
                           </Text>
                         ))}
                       </Stack>
@@ -789,7 +792,10 @@ const MantineMedicationForm = ({
                       kind="labResults"
                       recordPath="medications"
                       recordId={editingMedication?.id}
-                      description={linkPanelDescription('labResults', 'medication')}
+                      description={linkPanelDescription(
+                        'labResults',
+                        'medication'
+                      )}
                       patientId={patientId}
                       pendingLinks={formData.pending_lab_result_links}
                       onPendingChange={next =>

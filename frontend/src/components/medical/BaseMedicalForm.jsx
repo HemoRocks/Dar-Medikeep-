@@ -1,10 +1,4 @@
-import {
-  memo,
-  useMemo,
-  useCallback,
-  useState,
-  useEffect,
-} from 'react';
+import { memo, useMemo, useCallback, useState, useEffect } from 'react';
 import {
   TextInput,
   Select,
@@ -23,7 +17,7 @@ import {
   Checkbox,
   Divider,
 } from '@mantine/core';
-import { TimeInput } from '@mantine/dates';
+import DarTimeInput from '../../family/DarTimeInput'; // FAMILY
 import { DateInput } from '../adapters/DateInput';
 import { useTranslation } from 'react-i18next';
 import { useFormHandlers } from '../../hooks/useFormHandlers';
@@ -397,12 +391,11 @@ const BaseMedicalForm = ({
       const { name } = fieldConfig;
 
       return (
-        <TimeInput
+        // FAMILY: no native time control (family/DarTimeInput.jsx)
+        <DarTimeInput
           {...baseProps}
           value={formData[name] || ''}
-          onChange={event => {
-            onInputChange({ target: { name, value: event.target.value } });
-          }}
+          onValueChange={value => onInputChange({ target: { name, value } })}
           clearable
         />
       );
