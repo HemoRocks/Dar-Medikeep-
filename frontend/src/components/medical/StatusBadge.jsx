@@ -72,9 +72,7 @@ const StatusBadge = ({
   const baseConfig = getStatusConfig(status);
   const statusConfig = {
     ...baseConfig,
-    label: t(`badge.${status?.toLowerCase()}`, {
-      defaultValue: baseConfig.label,
-    }),
+    label: t(`badge.${status?.toLowerCase()}`, baseConfig.label),
   };
 
   // Use legacy color prop if provided, otherwise use status-based color

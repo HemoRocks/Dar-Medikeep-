@@ -36,12 +36,14 @@ export function utcTime(value) {
 }
 
 export function activityAction(action) {
+  if (!i18n.isInitialized) return action;
   const key = String(action || '').toLowerCase();
   return i18n.t(`family:recent.action.${key}`, { defaultValue: action });
 }
 
 export function activityText(activity, formatDateTime) {
   const { model_name: model, description = '' } = activity || {};
+  if (!i18n.isInitialized) return description; // tests, early renders
   const kindKey = KIND_KEYS[model];
   const kind = kindKey ? i18n.t(`family:recent.kind.${kindKey}`) : model || '';
 
