@@ -48,8 +48,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     LOG_ROTATION_METHOD=logrotate \
-    OCR_LANGUAGES=eng+ara
-# FAMILY: Arabic OCR (tesseract-ocr-ara) for bilingual UAE lab reports
+    OCR_LANGUAGES=eng+ara \
+    WHATS_NEW_POPUP_ENABLED=false
+# FAMILY: Arabic OCR (tesseract-ocr-ara) for bilingual UAE lab reports.
+# FAMILY: no upstream "What's New" changelog popup for family members
+# (an admin can still turn it on in Admin > Settings).
 
 # Install system dependencies in a single layer
 # PGDG repo: Debian's own postgresql-client is 15, which cannot dump newer servers
