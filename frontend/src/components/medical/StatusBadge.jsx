@@ -4,6 +4,7 @@
  */
 
 import { Badge } from '@mantine/core';
+import { useTranslation } from 'react-i18next'; // FAMILY
 
 const StatusBadge = ({
   status,
@@ -14,6 +15,7 @@ const StatusBadge = ({
   variant = 'light',
   ...props
 }) => {
+  const { t } = useTranslation('family'); // FAMILY: labels were English only
   if (!status) return null;
 
   const getStatusConfig = status => {
@@ -67,7 +69,13 @@ const StatusBadge = ({
     );
   };
 
-  const statusConfig = getStatusConfig(status);
+  const baseConfig = getStatusConfig(status);
+  const statusConfig = {
+    ...baseConfig,
+    label: t(`badge.${status?.toLowerCase()}`, {
+      defaultValue: baseConfig.label,
+    }),
+  };
 
   // Use legacy color prop if provided, otherwise use status-based color
   const badgeColor = color || statusConfig.color;

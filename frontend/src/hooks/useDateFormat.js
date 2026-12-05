@@ -38,7 +38,15 @@ export const useDateFormat = () => {
   const { i18n } = useTranslation(undefined, { useSuspense: false });
   const effectiveFormat = dateFormat || DEFAULT_DATE_FORMAT;
 
-  const displayLocale = getIntlLocale(i18n.language);
+  // FAMILY: Arabic had no entry (fell back to US English), and English
+  // spelled dates US-style even for day-first users.
+  const language = (i18n.language || 'en').split('-')[0];
+  const displayLocale =
+    language === 'ar'
+      ? 'ar-AE-u-nu-latn'
+      : language === 'en' && effectiveFormat === 'dmy'
+        ? 'en-GB'
+        : getIntlLocale(i18n.language);
 
   const formatDate = useCallback(
     (dateValue, options = {}) => {
@@ -122,7 +130,7 @@ export const useDateFormat = () => {
   // Custom parser for Mantine DateInput: slash separators for mdy/dmy, dash for ymd.
   // Accepts single-digit day/month variants (e.g. 5/1/2026) in addition to zero-padded.
   const dateParser = useCallback(
-    (value) => {
+    value => {
       if (!value) return undefined;
       const formats = getDateParseFormats(effectiveFormat);
       for (const fmt of formats) {
