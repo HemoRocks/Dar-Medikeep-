@@ -120,7 +120,15 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     [selectedLanguage, i18n, t, updatePreferences]
   );
 
-  const selectData = LANGUAGES.map(lang => ({
+  // FAMILY: the family's two languages first, so Arabic isn't 14th of 14
+  const familyFirst = ['en', 'ar'];
+  const ordered = [
+    ...familyFirst
+      .map(code => LANGUAGES.find(l => l.value === code))
+      .filter((l): l is (typeof LANGUAGES)[number] => Boolean(l)),
+    ...LANGUAGES.filter(l => !familyFirst.includes(l.value)),
+  ];
+  const selectData = ordered.map(lang => ({
     value: lang.value,
     label: compact ? lang.shortLabel : lang.label,
   }));
