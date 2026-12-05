@@ -93,7 +93,9 @@ function FingerprintSignIn({ onSignedIn }) {
     } catch (err) {
       if (err?.code === 'CANCELLED') return;
       notifyError(
-        err?.code === 'DEVICE_KEY_UNKNOWN' || err?.code === 'KEY_INVALIDATED' || err?.code === 'NO_KEY'
+        err?.code === 'DEVICE_KEY_UNKNOWN' ||
+          err?.code === 'KEY_INVALIDATED' ||
+          err?.code === 'NO_KEY'
           ? 'family:fingerprint.gone'
           : !navigator.onLine || err instanceof TypeError
             ? 'family:fingerprint.offline'
@@ -225,7 +227,10 @@ function BrowserPasskeySignIn({ onSignedIn, formVisible }) {
       if (!ok || stopped) return;
       signInWithPasskey({ autofill: true })
         .then(response => !stopped && finish(response))
-        .catch(err => !stopped && report(err));
+        // Background suggestions: stay quiet when they can't start (for
+        // example on an address the server has no passkeys for). The
+        // button reports problems when the person actually taps it.
+        .catch(() => {});
     });
     return () => {
       stopped = true;
