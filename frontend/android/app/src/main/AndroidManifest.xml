@@ -80,6 +80,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- FAMILY: medicine reminders ring on time (an alarm-and-reminder app may use exact alarms) -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- Android 17: needed to reach the NAS on the home network (192.168.1.168) -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 

@@ -47,6 +47,7 @@ import {
   setHomeOrigin,
   setServerOrigin,
 } from './platform';
+import RemindersCard from './RemindersCard';
 import { fingerprintStatus, turnOffFingerprint, turnOnFingerprint } from './deviceKey';
 import { useAuth } from '../../contexts/AuthContext';
 import { confirmDialog } from '../confirmDialog';
@@ -321,6 +322,8 @@ export default function SyncPage() {
           </section>
         );
       })}
+
+      <RemindersCard /> {/* FAMILY: medicine reminders on this phone */}
 
       <h2 className="dar-sync-label">Health Connect</h2>
       <section className="dar-sync-card">

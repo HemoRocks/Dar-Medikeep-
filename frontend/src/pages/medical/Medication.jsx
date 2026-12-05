@@ -6,6 +6,8 @@ import {
   useMemo,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
+// FAMILY: keep the phone's medicine reminders in step
+import useReminderResync from '../../family/native/useReminderResync';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { notifications } from '@mantine/notifications';
@@ -150,6 +152,7 @@ const Medication = () => {
     },
     requiresPatient: true,
   });
+  useReminderResync(medications); // FAMILY
 
   // Get standardized configuration
   const config = getMedicalPageConfig('medications');

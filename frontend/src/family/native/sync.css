@@ -314,3 +314,25 @@
   color: var(--dar-ink);
   font-variant-numeric: tabular-nums;
 }
+
+/* FAMILY: medicine reminders card (RemindersCard.jsx) */
+.dar-sync-icon.dar-reminders-icon {
+  background: var(--dar-due-bg);
+  color: var(--dar-due-fg);
+}
+
+.dar-reminders-next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--dar-r-sm);
+  background: var(--dar-later-bg);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.dar-reminders-next svg {
+  flex: none;
+  color: var(--dar-ink-2);
+}
