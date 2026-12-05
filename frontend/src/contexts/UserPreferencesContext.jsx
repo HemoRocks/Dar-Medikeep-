@@ -22,6 +22,7 @@ import {
   extractPrimaryLanguage,
   normalizeLanguage,
 } from '../constants/languages';
+import { setUnitSystem } from '../family/unitSystem'; // FAMILY
 
 /**
  * User Preferences Context
@@ -134,11 +135,14 @@ export const UserPreferencesProvider = ({ children }) => {
             .then(saved => {
               if (cancelled) return;
               setPreferences(prev => (prev ? { ...prev, ...saved } : prev));
-              frontendLogger.logInfo('Auto-detected language saved to backend', {
-                language: detected,
-                userId: user?.id,
-                component: 'UserPreferencesContext',
-              });
+              frontendLogger.logInfo(
+                'Auto-detected language saved to backend',
+                {
+                  language: detected,
+                  userId: user?.id,
+                  component: 'UserPreferencesContext',
+                }
+              );
             })
             .catch(langErr => {
               frontendLogger.logError('Failed to save auto-detected language', {
@@ -288,6 +292,8 @@ export const UserPreferencesProvider = ({ children }) => {
       setLoading(false);
     }
   };
+
+  setUnitSystem(preferences?.unit_system); // FAMILY: for non-React helpers
 
   const value = {
     preferences,

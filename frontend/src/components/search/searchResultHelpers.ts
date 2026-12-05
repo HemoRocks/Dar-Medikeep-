@@ -13,6 +13,8 @@ import {
   RECORD_TYPE_BY_ITEM_TYPE,
   getRecordRoute,
 } from '../../constants/searchRecordTypes';
+import { convertForDisplay, unitLabels } from '../../utils/unitConversion'; // FAMILY
+import { getUnitSystem } from '../../family/unitSystem'; // FAMILY
 
 // ---------------------------------------------------------------------------
 // Types
@@ -80,8 +82,21 @@ function formatVitalSigns(item: Record<string, unknown>): string {
     signs.push(`BP: ${item.systolic_bp}/${item.diastolic_bp}`);
   }
   if (item.heart_rate) signs.push(`HR: ${item.heart_rate}`);
-  if (item.temperature) signs.push(`Temp: ${item.temperature}°F`);
-  if (item.weight) signs.push(`Weight: ${item.weight} lbs`);
+  // FAMILY: stored values are imperial; show them in the person's units
+  const units = getUnitSystem();
+  const labels = unitLabels[units as 'metric' | 'imperial'];
+  if (item.temperature) {
+    const temp = convertForDisplay(
+      Number(item.temperature),
+      'temperature',
+      units
+    );
+    signs.push(`Temp: ${temp}${labels.temperature}`);
+  }
+  if (item.weight) {
+    const weight = convertForDisplay(Number(item.weight), 'weight', units);
+    signs.push(`Weight: ${weight} ${labels.weight}`);
+  }
   return signs.join(', ');
 }
 
