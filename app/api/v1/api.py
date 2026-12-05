@@ -209,6 +209,20 @@ api_router.include_router(
     family_passkeys.router, prefix="/family/passkeys", tags=["family"]
 )
 
+# FAMILY: Android app sign-in through the browser (app/family/app_link.py)
+from app.family import app_link as family_app_link  # noqa: E402
+
+api_router.include_router(
+    family_app_link.router, prefix="/family/app-link", tags=["family"]
+)
+
+# FAMILY: fingerprint sign-in for the Android app (app/family/device_keys.py)
+from app.family import device_keys as family_device_keys  # noqa: E402
+
+api_router.include_router(
+    family_device_keys.router, prefix="/family/device-keys", tags=["family"]
+)
+
 # FAMILY: import many lab reports at once, and read them (app/family/lab_import.py)
 from app.family import lab_import as family_lab_import  # noqa: E402
 
@@ -221,4 +235,11 @@ from app.family import health_import_api as family_health_import  # noqa: E402
 
 api_router.include_router(
     family_health_import.router, prefix="/family/health-import", tags=["family"]
+)
+
+# FAMILY: sleep, steps, exercise and more from Health Connect (app/family/health_metrics.py)
+from app.family import health_metrics as family_health_metrics  # noqa: E402
+
+api_router.include_router(
+    family_health_metrics.router, prefix="/family/health-metrics", tags=["family"]
 )

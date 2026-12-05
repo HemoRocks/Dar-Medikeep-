@@ -15,6 +15,11 @@ import { installFamilyBrand } from './family/brand';
 import './family/dar';
 installFamilyBrand();
 
+// FAMILY: Android app: requests go to the family server, and work offline
+import { installOffline } from './family/native/offline';
+import { isNativeApp } from './family/native/platform';
+installOffline();
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
 
@@ -24,7 +29,7 @@ root.render(<App />);
 reportWebVitals();
 
 // PWA service worker
-if (isProduction()) {
+if (isProduction() && !isNativeApp()) { // FAMILY: the app has its pages built in
   import('./serviceWorkerRegistration').then(({ register }) => {
     register({
       onSuccess: () => {

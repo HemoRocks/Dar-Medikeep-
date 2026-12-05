@@ -1,6 +1,7 @@
 
 import { ENTITY_TYPES } from '../utils/entityRelationships';
 import { buildEntityUrl } from '../utils/entityNavigation';
+import { isNativeApp } from '../family/native/platform'; // FAMILY
 
 // Breakpoint definitions
 export const BREAKPOINTS = {
@@ -132,6 +133,14 @@ export const NAVIGATION_SECTIONS = {
         path: '/calendar',
         icon: '🗓️',
         id: 'calendar',
+      },
+      // FAMILY: sleep, steps and exercise from Health Connect
+      {
+        nameKey: 'family:nav.activity',
+        name: 'Activity and sleep',
+        path: '/activity',
+        icon: '🌙',
+        id: 'activity',
       },
       {
         nameKey: 'sidebarNav.items.visitHistory',
@@ -308,6 +317,24 @@ export const getNavigationSections = (viewport, isAdmin = false) => {
   // Removed frequent navigation logging for performance
 
   const sections = { ...NAVIGATION_SECTIONS };
+
+  // FAMILY: the Android app's Sync page (offline queue, Health Connect, server)
+  if (isNativeApp()) {
+    sections.tools = {
+      ...sections.tools,
+      items: [
+        {
+          nameKey: 'family:nav.sync',
+          name: 'Sync',
+          path: '/sync',
+          icon: '🔄',
+          id: 'sync',
+          alwaysVisible: true,
+        },
+        ...sections.tools.items,
+      ],
+    };
+  }
 
   // Add admin section if user is admin
   if (isAdmin) {

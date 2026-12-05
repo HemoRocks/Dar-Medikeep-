@@ -48,6 +48,10 @@ import LabImport from './family/labs/LabImport'; // FAMILY
 import LabInsights from './family/labs/LabInsights'; // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
+import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
+import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
+import ActivityPage from './family/activity/ActivityPage'; // FAMILY: Health Connect activity and sleep
+import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
 import { ResponsiveProvider } from './providers/ResponsiveProvider';
@@ -445,6 +449,7 @@ function App() {
                     <WhatsNewTrigger />
                     <BottomTabBar /> {/* FAMILY */}
                     <InstallPrompt /> {/* FAMILY */}
+                    <NativeShell /> {/* FAMILY: Android app */}
                     {/* <ActivityTracker /> */}
                     <div className="App">
                       <div style={{ flex: 1 }}>
@@ -517,6 +522,40 @@ function App() {
                             element={
                               <ProtectedRoute>
                                 <LabImport />
+                              </ProtectedRoute>
+                            }
+                          />
+                          <Route
+                            path="/vitals/import"
+                            element={
+                              <ProtectedRoute>
+                                <LabImport forVitals />
+                              </ProtectedRoute>
+                            }
+                          />
+                          {/* FAMILY: sleep, steps and exercise from Health Connect */}
+                          <Route
+                            path="/activity"
+                            element={
+                              <ProtectedRoute>
+                                <ActivityPage />
+                              </ProtectedRoute>
+                            }
+                          />
+                          {/* FAMILY: Android app sync and Health Connect */}
+                          <Route
+                            path="/sync"
+                            element={
+                              <ProtectedRoute>
+                                <SyncPage />
+                              </ProtectedRoute>
+                            }
+                          />
+                          <Route
+                            path="/app-sign-in"
+                            element={
+                              <ProtectedRoute>
+                                <AppSignInPage />
                               </ProtectedRoute>
                             }
                           />
