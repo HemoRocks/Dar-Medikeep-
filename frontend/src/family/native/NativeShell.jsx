@@ -6,6 +6,7 @@
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import { App } from '@capacitor/app';
 import { useAuth } from '../../contexts/AuthContext';
@@ -61,7 +62,7 @@ export default function NativeShell() {
           }
         }
       }
-      if (!stopped) await offerReminders(t);
+      if (!stopped) await offerReminders();
     }, 1500);
     return () => {
       stopped = true;
@@ -131,7 +132,9 @@ export default function NativeShell() {
  * Once per phone: when any medicine has reminder times and reminders are
  * not set up here yet, offer to ring them on this phone.
  */
-async function offerReminders(t) {
+async function offerReminders() {
+  // the language may have changed since sign-in started: read it now
+  const t = key => i18n.t(`family:${key}`);
   try {
     if (localStorage.getItem('dar.reminders')) return; // asked or set before
     const people = await reminderPeople();
