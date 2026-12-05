@@ -1935,3 +1935,23 @@ img[src$='medikeep.svg'] {
   color: var(--dar-on-accent, #fff);
   box-shadow: none;
 }
+
+/* Page action buttons on phones: long labels such as "From Apple Health,
+   Samsung Health or Beurer" wrap inside the screen instead of running off
+   its edge, and the view toggles move to their own line. */
+@media (max-width: 600px) {
+  .dar-page-actions > .mantine-Group-root > span {
+    max-width: 100%;
+  }
+  .dar-page-actions .mantine-Button-root {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--button-height);
+    padding-block: 6px;
+  }
+  .dar-page-actions .mantine-Button-label {
+    white-space: normal;
+    text-align: start;
+    line-height: 1.3;
+  }
+}

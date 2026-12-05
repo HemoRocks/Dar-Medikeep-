@@ -85,7 +85,13 @@ function MedicalPageActions({
   }
 
   return (
-    <Group justify="space-between" align={align} mb={mb}>
+    // FAMILY: dar-page-actions lets long labels wrap on phones (dar.css)
+    <Group
+      className="dar-page-actions"
+      justify="space-between"
+      align={align}
+      mb={mb}
+    >
       <Group gap={buttonGap}>
         {primaryVisible && primaryAction && (
           <Tooltip
@@ -132,7 +138,7 @@ function MedicalPageActions({
       </Group>
 
       {(rightChildren || shouldShowViewToggle) && (
-        <Group gap="md" align="center" wrap="nowrap">
+        <Group gap="md" align="center" wrap="wrap">
           {shouldShowViewToggle && (
             <ViewToggle
               viewMode={viewMode}

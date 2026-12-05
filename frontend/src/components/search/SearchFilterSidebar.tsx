@@ -143,9 +143,12 @@ export function SearchFilterSidebar({
       sortRecordTypesByLabel(SEARCH_RECORD_TYPES, key => t(key), i18n.language),
     [t, i18n.language]
   );
+  // FAMILY: start folded on phones, where the open panel filled the screen
+  // and pushed the results off its edge.
   const [collapsed, setCollapsed] = usePersistedToggle(
     'search_sidebar_collapsed',
-    false
+    typeof window !== 'undefined' &&
+      window.matchMedia?.('(max-width: 768px)').matches === true
   );
 
   const activeFilterCount =
