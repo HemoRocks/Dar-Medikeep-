@@ -1955,3 +1955,268 @@ img[src$='medikeep.svg'] {
     line-height: 1.3;
   }
 }
+
+/* FAMILY: whose records the page shows (family/WhoseRecords.jsx) */
+.dar-whose-wrap {
+  max-width: 560px;
+  margin: 12px 0 4px;
+}
+
+.dar-whose {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 10px 8px 8px;
+  padding-inline: 8px 10px;
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-r-pill);
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dar-whose.is-other {
+  border-color: transparent;
+}
+
+.dar-whose:focus-visible {
+  outline: 2px solid var(--dar-accent);
+  outline-offset: 2px;
+}
+
+.dar-whose-avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dar-glass);
+  color: var(--dar-ink);
+  font-family: var(--dar-font-display);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.dar-whose-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.dar-whose-sub {
+  font-size: 14px;
+  color: var(--dar-ink-2);
+}
+
+.dar-whose-name {
+  font-size: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dar-whose-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--dar-r-pill);
+  background: var(--dar-surface);
+  color: var(--dar-accent);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.dar-whose:not(.is-other) .dar-whose-switch {
+  background: var(--dar-accent-soft);
+}
+
+.dar-whose-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.dar-whose-menu .mantine-Menu-item {
+  min-height: 56px;
+  border-radius: var(--dar-r-sm);
+}
+
+.dar-whose-menu .mantine-Menu-item.is-on {
+  background: var(--dar-accent-soft);
+}
+
+.dar-whose-menu .dar-whose-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+.dar-whose-check {
+  color: var(--dar-accent);
+  flex: none;
+}
+
+.dar-whose-sheet {
+  height: auto !important;
+  max-height: 88vh;
+  border-radius: var(--dar-r-lg) var(--dar-r-lg) 0 0 !important;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dar-whose-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.dar-whose-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 72px;
+  padding-inline: 10px 16px;
+  border: 0;
+  border-radius: var(--dar-r-lg);
+  color: var(--dar-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dar-whose-item.is-on {
+  box-shadow: inset 0 0 0 2px var(--dar-accent);
+}
+
+.dar-whose-item .dar-whose-avatar {
+  width: 52px;
+  height: 52px;
+  background: var(--dar-glass) !important;
+  font-size: 26px;
+}
+
+.dar-whose-item .dar-whose-name {
+  font-family: var(--dar-font-display);
+  font-weight: 400;
+  font-size: 24px;
+}
+
+[dir='rtl'] .dar-whose-item .dar-whose-name {
+  font-weight: 500;
+}
+
+.dar-whose-item .dar-whose-check {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent);
+}
+
+/* FAMILY: "Tell us about you" (family/AboutYouPrompt.jsx) */
+.dar-about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.dar-about-sub {
+  margin: 0;
+  color: var(--dar-ink-2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.dar-about-names {
+  display: flex;
+  gap: 12px;
+}
+
+.dar-about-names > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.dar-about-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dar-about-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dar-about-error {
+  color: var(--dar-alert-fg);
+  font-size: 14px;
+}
+
+.dar-about-seg {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--dar-r-pill);
+  background: var(--dar-chip);
+}
+
+.dar-about-seg button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--dar-r-pill);
+  background: transparent;
+  color: var(--dar-ink-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.dar-about-seg button.is-on {
+  background: var(--dar-surface);
+  color: var(--dar-accent);
+  box-shadow: 0 1px 3px rgba(30, 35, 33, 0.15);
+}
+
+.dar-about-save,
+.dar-about-later {
+  min-height: var(--dar-tap);
+  border-radius: var(--dar-r-pill);
+  font: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.dar-about-save {
+  margin-top: 4px;
+  border: 0;
+  background: var(--dar-accent);
+  color: var(--dar-on-accent);
+}
+
+.dar-about-save:disabled {
+  opacity: 0.6;
+}
+
+.dar-about-later {
+  border: 0;
+  background: transparent;
+  color: var(--dar-ink);
+}

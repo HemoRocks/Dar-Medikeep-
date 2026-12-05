@@ -48,6 +48,8 @@ import {
 } from '@tabler/icons-react';
 import { PageHeader } from '../components';
 import { PatientSelector } from '../components/medical';
+// FAMILY: ask for real details while registration's placeholders remain
+import AboutYouPrompt from '../family/AboutYouPrompt';
 import { GlobalSearch } from '../components/common';
 import { InvitationNotifications } from '../components/dashboard';
 import { apiService } from '../services/api';
@@ -708,6 +710,7 @@ const Dashboard = () => {
 
   return (
     <Container size={1400} py="md" px={{ base: 12, sm: 16, md: 'md' }}>
+      <AboutYouPrompt /> {/* FAMILY */}
       <PageHeader
         title={<AppName />} /* FAMILY */
         icon={

@@ -1,11 +1,13 @@
 import { useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { isUserAdmin } from '../../utils/authUtils';
 import { NavigationWrapper } from '../navigation';
 import { useViewport } from '../../hooks/useViewport';
 import './PageHeader.css';
+// FAMILY: whose records the page shows, with a quick switch
+import WhoseRecords, { isRecordsPage } from '../../family/WhoseRecords';
 
 /**
  * Simplified PageHeader component using the new modular navigation system
@@ -24,6 +26,7 @@ const PageHeader = ({
   showTitle = true,
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t, i18n } = useTranslation('navigation');
   // The back arrow points toward the start of the line: left, or right in RTL
   const backArrow = i18n?.dir?.() === 'rtl' ? '→' : '←';
@@ -114,6 +117,9 @@ const PageHeader = ({
           onMobileNavClose={() => setIsMobileNavOpen(false)}
         />
       )}
+
+      {/* FAMILY */}
+      {isRecordsPage(location.pathname) && <WhoseRecords />}
     </>
   );
 };
