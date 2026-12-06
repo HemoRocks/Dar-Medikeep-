@@ -52,6 +52,7 @@ import { PatientSelector } from '../components/medical';
 import AboutYouPrompt from '../family/AboutYouPrompt';
 import { GlobalSearch } from '../components/common';
 import { InvitationNotifications } from '../components/dashboard';
+import AgentLabel from '../components/shared/AgentLabel';
 import { apiService } from '../services/api';
 import frontendLogger from '../services/frontendLogger';
 import logger from '../services/logger';
@@ -622,6 +623,8 @@ const Dashboard = () => {
               <Text size="xs" c="dimmed">
                 {formatDateTime(utcTime(activity.timestamp))}
               </Text>
+
+              <AgentLabel entry={activity} />
             </Stack>
           </Group>
         </Paper>

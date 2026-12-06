@@ -15,6 +15,8 @@ from app.core.logging.request_id_middleware import RequestIDMiddleware
 from app.core.logging.uvicorn_logging import configure_uvicorn_logging
 from app.core.startup import startup_event
 from app.family import regional_defaults as _family_defaults  # noqa: F401  FAMILY: UAE units and dates
+from app.mcp.routes import register_mcp_routes
+from app.mcp.server import mcp_lifespan
 
 # Initialize logging configuration
 logging_config = LoggingConfig()
@@ -30,7 +32,8 @@ logger = get_logger(__name__, "app")
 async def lifespan(app: FastAPI):
     await startup_event()
     try:
-        yield
+        async with mcp_lifespan():
+            yield
     finally:
         try:
             from app.services.backup_scheduler_service import BackupSchedulerService
@@ -67,6 +70,13 @@ async def lifespan(app: FastAPI):
             await DataRetentionSchedulerService.get_instance().shutdown()
         except Exception as e:
             logger.warning(f"Error shutting down data retention scheduler: {e}")
+
+        try:
+            from app.services.lockout_watch import LockoutWatchService
+
+            await LockoutWatchService.get_instance().shutdown()
+        except Exception as e:
+            logger.warning(f"Error shutting down sign-in lockout watch: {e}")
 
         try:
             from app.services.imaging_import_jobs import import_jobs
@@ -136,5 +146,7 @@ def health():
     )
     return {"status": "ok", "app": settings.APP_NAME, "version": settings.VERSION}
 
+
+register_mcp_routes(app)
 
 setup_static_files(app)

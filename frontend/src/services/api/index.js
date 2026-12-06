@@ -61,6 +61,7 @@ class ApiService {
     this.fallbackURL = isDevelopment()
       ? baseURL // In development, use same URL for fallback
       : '/api/v1'; // In production, use relative path
+    this.reachableBaseURL = baseURL;
   }
 
   getAuthHeaders() {
@@ -94,7 +95,8 @@ class ApiService {
       // Use the error utility to extract a user-friendly message
       errorMessage = extractErrorMessage(fullErrorData, status);
     } catch {
-      errorMessage = errorData || `HTTP error! status: ${status} - ${statusText}`;
+      errorMessage =
+        errorData || `HTTP error! status: ${status} - ${statusText}`;
     }
 
     // Outside the JSON parse, deliberately: an expired session is just as
@@ -216,6 +218,7 @@ class ApiService {
         );
 
         const response = await fetch(fullUrl, config);
+        this.reachableBaseURL = i === 0 ? this.baseURL : this.fallbackURL;
 
         // Handle blob responses specially
         if (responseType === 'blob' && response.ok) {
@@ -1515,7 +1518,7 @@ class ApiService {
   }
 
   // Generic link methods (record side). recordPath is the record's URL segment:
-  // procedures, symptoms, injuries, medications, conditions
+  // procedures, symptoms, injuries, medications, conditions, imaging-studies
   getRecordEncounterLinks(recordPath, recordId, signal) {
     return this.get(`/${recordPath}/${recordId}/encounters`, { signal });
   }
@@ -1524,7 +1527,13 @@ class ApiService {
       signal,
     });
   }
-  updateRecordEncounterLink(recordPath, recordId, relationshipId, data, signal) {
+  updateRecordEncounterLink(
+    recordPath,
+    recordId,
+    relationshipId,
+    data,
+    signal
+  ) {
     return this.put(
       `/${recordPath}/${recordId}/encounters/${relationshipId}`,
       data,
@@ -1563,6 +1572,58 @@ class ApiService {
   deleteRecordLabResultLink(recordPath, recordId, relationshipId, signal) {
     return this.delete(
       `/${recordPath}/${recordId}/lab-results/${relationshipId}`,
+      { signal }
+    );
+  }
+
+  // Imaging study links (record side). recordPath is procedures or conditions
+  getRecordImagingStudyLinks(recordPath, recordId, signal) {
+    return this.get(`/${recordPath}/${recordId}/imaging-studies`, { signal });
+  }
+  createRecordImagingStudyLinksBulk(recordPath, recordId, data, signal) {
+    return this.post(`/${recordPath}/${recordId}/imaging-studies/bulk`, data, {
+      signal,
+    });
+  }
+  updateRecordImagingStudyLink(
+    recordPath,
+    recordId,
+    relationshipId,
+    data,
+    signal
+  ) {
+    return this.put(
+      `/${recordPath}/${recordId}/imaging-studies/${relationshipId}`,
+      data,
+      { signal }
+    );
+  }
+  deleteRecordImagingStudyLink(recordPath, recordId, relationshipId, signal) {
+    return this.delete(
+      `/${recordPath}/${recordId}/imaging-studies/${relationshipId}`,
+      { signal }
+    );
+  }
+
+  // Imaging study links (study side). linkType is procedures or conditions
+  getImagingStudyLinks(studyId, linkType, signal) {
+    return this.get(`/imaging-studies/${studyId}/${linkType}`, { signal });
+  }
+  createImagingStudyLinksBulk(studyId, linkType, data, signal) {
+    return this.post(`/imaging-studies/${studyId}/${linkType}/bulk`, data, {
+      signal,
+    });
+  }
+  updateImagingStudyLink(studyId, linkType, relationshipId, data, signal) {
+    return this.put(
+      `/imaging-studies/${studyId}/${linkType}/${relationshipId}`,
+      data,
+      { signal }
+    );
+  }
+  deleteImagingStudyLink(studyId, linkType, relationshipId, signal) {
+    return this.delete(
+      `/imaging-studies/${studyId}/${linkType}/${relationshipId}`,
       { signal }
     );
   }
@@ -1710,11 +1771,9 @@ class ApiService {
   }
 
   sendMedicationTestReminder(medicationId, signal) {
-    return this.post(
-      `/medications/${medicationId}/reminders/test`,
-      null,
-      { signal }
-    );
+    return this.post(`/medications/${medicationId}/reminders/test`, null, {
+      signal,
+    });
   }
 
   sendVisitTestReminder(encounterId, signal) {
@@ -2396,8 +2455,20 @@ class ApiService {
     );
   }
 
+  getImagingStudy(studyId, signal) {
+    return this.get(`/imaging-studies/${studyId}`, { signal });
+  }
+
   getImagingStudySeries(studyId, signal) {
     return this.get(`/imaging-studies/${studyId}/series`, { signal });
+  }
+
+  /**
+   * URL of one image's DICOM bytes, on whichever API base last answered a request.
+   * The request must carry the session cookie.
+   */
+  getImagingInstanceFileUrl(studyId, instanceId) {
+    return `${this.reachableBaseURL}/imaging-studies/${studyId}/instances/${instanceId}/file`;
   }
 
   /**
@@ -2481,7 +2552,10 @@ class ApiService {
         } catch {
           // Not JSON, e.g. a proxy's HTML page; rejected below
         }
-        if (typeof body?.job_id !== 'string' || typeof body?.status !== 'string') {
+        if (
+          typeof body?.job_id !== 'string' ||
+          typeof body?.status !== 'string'
+        ) {
           const error = new Error('The import response had no job');
           error.status = xhr.status;
           error.malformed = true;

@@ -22,17 +22,53 @@
     "images": "Images",
     "size": "Taille",
     "report": "Compte rendu",
-    "procedure": "Procédure",
-    "visit": "Visite",
     "practitioner": "Médecin"
   },
   "view": {
     "title": "Détails de l'examen d'imagerie",
     "fromFiles": "Issu des fichiers importés",
-    "linkedRecords": "Dossiers liés",
     "seriesList": "Séries",
     "seriesLoading": "Chargement des séries...",
     "seriesError": "La liste des séries n'a pas pu être chargée."
+  },
+  "viewer": {
+    "open": "Ouvrir la visionneuse",
+    "title": "Visionneuse d'imagerie",
+    "back": "Retour aux examens d'imagerie",
+    "loading": "Chargement de l'examen...",
+    "notFound": "Cet examen est introuvable ou vous n'y avez pas accès.",
+    "loadError": "L'examen n'a pas pu être chargé. Réessayez plus tard.",
+    "seriesNumber": "Série {{number}}",
+    "imageCount": "Images : {{total}}",
+    "window": "Fenêtre",
+    "reset": "Réinitialiser la vue",
+    "unavailable": "La visionneuse n'a pas pu démarrer dans ce navigateur.",
+    "noImages": "Cette série ne contient aucune image.",
+    "imageError": "Cette image n'a pas pu être affichée.",
+    "position": "Image {{current}} sur {{total}}",
+    "slider": "Image",
+    "controls": "Faites glisser pour régler la luminosité et le contraste, glisser avec le bouton droit pour zoomer, avec le bouton du milieu pour déplacer ; faites défiler ou utilisez les flèches pour parcourir les images.",
+    "presets": {
+      "file": "Du fichier",
+      "softTissue": "Tissus mous",
+      "lung": "Poumon",
+      "bone": "Os",
+      "brain": "Cerveau"
+    },
+    "tools": {
+      "label": "Outils d'image",
+      "rotate": "Pivoter",
+      "flipHorizontal": "Retourner horizontalement",
+      "flipVertical": "Retourner verticalement",
+      "invert": "Inverser",
+      "play": "Lire",
+      "pause": "Pause",
+      "speed": "Vitesse de lecture",
+      "fps": "{{fps}} img/s",
+      "fullscreen": "Plein écran",
+      "exitFullscreen": "Quitter le plein écran",
+      "space": "Espace"
+    }
   },
   "form": {
     "title": "Modifier l'examen d'imagerie",
@@ -42,12 +78,7 @@
     "nameHint": "Laissez vide pour utiliser le nom des fichiers importés.",
     "notesPlaceholder": "Vos notes sur cet examen",
     "reportPlaceholder": "Collez ici le compte rendu radiologique",
-    "selectProcedure": "Sélectionnez une procédure",
-    "selectVisit": "Sélectionnez une visite",
-    "selectPractitioner": "Sélectionnez un médecin",
-    "noMatches": "Aucun résultat",
-    "loadingOptions": "Chargement...",
-    "linksError": "Vos procédures et visites n'ont pas pu être chargées. Fermez puis rouvrez l'examen pour réessayer."
+    "selectPractitioner": "Sélectionnez un médecin"
   },
   "modalities": {
     "CT": "Scanner",

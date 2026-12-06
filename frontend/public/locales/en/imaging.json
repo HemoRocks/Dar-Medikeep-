@@ -22,17 +22,53 @@
     "images": "Images",
     "size": "Size",
     "report": "Report",
-    "procedure": "Procedure",
-    "visit": "Visit",
     "practitioner": "Practitioner"
   },
   "view": {
     "title": "Imaging Study Details",
     "fromFiles": "From the Imported Files",
-    "linkedRecords": "Linked Records",
     "seriesList": "Series",
     "seriesLoading": "Loading series...",
     "seriesError": "The series list could not be loaded."
+  },
+  "viewer": {
+    "open": "Open Viewer",
+    "title": "Imaging Viewer",
+    "back": "Back to Imaging Studies",
+    "loading": "Loading study...",
+    "notFound": "This study couldn't be found, or you don't have access to it.",
+    "loadError": "The study couldn't be loaded. Try again later.",
+    "seriesNumber": "Series {{number}}",
+    "imageCount": "Images: {{total}}",
+    "window": "Window",
+    "reset": "Reset View",
+    "unavailable": "The viewer couldn't start in this browser.",
+    "noImages": "This series has no images.",
+    "imageError": "This image couldn't be displayed.",
+    "position": "Image {{current}} of {{total}}",
+    "slider": "Image",
+    "controls": "Drag to adjust brightness and contrast, right-drag to zoom, middle-drag to pan, scroll or use the arrow keys to move through images.",
+    "presets": {
+      "file": "From file",
+      "softTissue": "Soft tissue",
+      "lung": "Lung",
+      "bone": "Bone",
+      "brain": "Brain"
+    },
+    "tools": {
+      "label": "Image tools",
+      "rotate": "Rotate",
+      "flipHorizontal": "Flip horizontally",
+      "flipVertical": "Flip vertically",
+      "invert": "Invert",
+      "play": "Play",
+      "pause": "Pause",
+      "speed": "Playback speed",
+      "fps": "{{fps}} fps",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "space": "Space"
+    }
   },
   "form": {
     "title": "Edit Imaging Study",
@@ -42,12 +78,7 @@
     "nameHint": "Leave blank to use the name from the imported files.",
     "notesPlaceholder": "Your notes about this study",
     "reportPlaceholder": "Paste the radiology report here",
-    "selectProcedure": "Select a procedure",
-    "selectVisit": "Select a visit",
-    "selectPractitioner": "Select a practitioner",
-    "noMatches": "No matches",
-    "loadingOptions": "Loading...",
-    "linksError": "Your procedures and visits could not be loaded. Close and reopen the study to try again."
+    "selectPractitioner": "Select a practitioner"
   },
   "modalities": {
     "CT": "CT",
