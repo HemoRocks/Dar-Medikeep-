@@ -520,8 +520,8 @@ img[src$='medikeep.svg'] {
 
 /* ---------- Light / dark toggle: line icons instead of emoji ---------- */
 .theme-toggle-btn {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   background: var(--dar-surface) !important;
   border: 1px solid var(--dar-line) !important;
   color: var(--dar-ink);
@@ -653,8 +653,8 @@ img[src$='medikeep.svg'] {
   /* Back button becomes a round chevron; its label stays for screen readers */
   .page-header .back-button {
     font-size: 0 !important;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     padding: 0 !important;
     display: inline-flex !important;
     align-items: center;
@@ -692,7 +692,7 @@ img[src$='medikeep.svg'] {
   }
 
   .mantine-Button-root {
-    min-height: 44px;
+    min-height: 48px;
   }
 
   .mantine-TextInput-input,
@@ -801,7 +801,7 @@ img[src$='medikeep.svg'] {
   .dar-tab {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 44px;
+    min-height: 48px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1138,7 +1138,7 @@ img[src$='medikeep.svg'] {
   .mantine-MultiSelect-option,
   .mantine-Autocomplete-option {
     font-size: 17px !important;
-    min-height: 44px;
+    min-height: 48px;
     display: flex;
     align-items: center;
   }
@@ -1179,7 +1179,7 @@ img[src$='medikeep.svg'] {
 
   .mantine-Modal-content .mantine-Tabs-tab {
     flex: 0 0 auto;
-    min-height: 44px;
+    min-height: 48px;
     font-size: 15px !important;
     white-space: nowrap;
   }
@@ -1238,7 +1238,7 @@ img[src$='medikeep.svg'] {
 
   .settings-radio-option {
     padding: 10px 8px;
-    min-height: 44px;
+    min-height: 48px;
   }
 
   .settings-radio-option input[type='radio'] {
@@ -1351,7 +1351,7 @@ img[src$='medikeep.svg'] {
   }
   .dar-passkeys .mantine-Button-root {
     height: auto;
-    min-height: 44px;
+    min-height: 48px;
     white-space: normal;
   }
   .dar-passkeys .mantine-Button-label {
@@ -1466,7 +1466,7 @@ img[src$='medikeep.svg'] {
 /* Back pill: centred with the title, readable, easy to hit. */
 .page-header .back-button {
   margin: 0 !important;
-  min-height: 40px;
+  min-height: 48px;
   padding: 0 16px;
   font-size: 15px;
   display: inline-flex;
@@ -1563,7 +1563,7 @@ img[src$='medikeep.svg'] {
 
 .mantine-Group-root:has(> p[role='link']) > p[role='link'] {
   margin: 0 !important;
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   padding-inline: 4px;
@@ -1713,23 +1713,23 @@ img[src$='medikeep.svg'] {
   }
 
   .header-mobile-nav-toggle {
-    width: 44px !important;
-    height: 44px !important;
+    width: 48px !important;
+    height: 48px !important;
     border-radius: var(--dar-r-pill) !important;
   }
 
-  /* Icon buttons (filters, patient switcher, page arrows): 40px or more,
+  /* Icon buttons (filters, patient switcher, page arrows): 48px or more,
      except the small ones inside fields and tags. */
   .mantine-ActionIcon-root:not(.mantine-Input-section *):not(.mantine-Badge-root *):not(
       .mantine-Pill-root *
     ):not(.mantine-Modal-close) {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 48px;
+    min-height: 48px;
   }
 
   .mantine-Pagination-control {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 48px;
+    min-height: 48px;
   }
 }
 
@@ -1744,7 +1744,7 @@ img[src$='medikeep.svg'] {
 
 @media (max-width: 768px) {
   .mantine-Tabs-tab {
-    min-height: 44px;
+    min-height: 48px;
   }
 }
 
@@ -1793,7 +1793,7 @@ img[src$='medikeep.svg'] {
 
   .settings-tab {
     flex: 0 0 auto;
-    min-height: 44px;
+    min-height: 48px;
     padding-inline: 1rem !important;
     white-space: nowrap;
   }
@@ -1808,10 +1808,10 @@ img[src$='medikeep.svg'] {
   font-size: inherit !important;
 }
 
-/* Show-password eye: a 40px target. */
+/* Show-password eye: a 48px target. */
 [class*='loginContainer'] [class*='inputIconSuffix'] {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 48px;
+  min-height: 48px;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -1946,7 +1946,7 @@ img[src$='medikeep.svg'] {
   .dar-page-actions .mantine-Button-root {
     max-width: 100%;
     height: auto;
-    min-height: var(--button-height);
+    min-height: max(var(--button-height), 48px);
     padding-block: 6px;
   }
   .dar-page-actions .mantine-Button-label {
@@ -2028,7 +2028,7 @@ img[src$='medikeep.svg'] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 16px;
   border-radius: var(--dar-r-pill);
   background: var(--dar-surface);
@@ -2219,4 +2219,94 @@ img[src$='medikeep.svg'] {
   border: 0;
   background: transparent;
   color: var(--dar-ink);
+}
+
+/* ---------- Touch screens of every width (G4) ----------
+   The phone rules above stop at 768px, so tablets and unfolded foldables
+   got desktop-sized controls (22-36px). Key off the pointer instead of the
+   width: any touch screen gets 48px targets (Material / WCAG 2.5.5). */
+@media (pointer: coarse) {
+  .mantine-Button-root,
+  .mantine-ActionIcon-root,
+  .mantine-CloseButton-root,
+  .mantine-Burger-root,
+  .mantine-Tabs-tab,
+  .mantine-SegmentedControl-label,
+  .mantine-Chip-label,
+  .mantine-NavLink-root,
+  .mantine-Menu-item,
+  .mantine-Combobox-option,
+  .mantine-Pagination-control,
+  .back-button,
+  .view-toggle-btn,
+  .settings-tab,
+  .settings-timeout-input,
+  .mantine-Calendar-calendarHeaderControl,
+  .mantine-Calendar-calendarHeaderLevel,
+  .header-mobile-nav-toggle {
+    min-height: 48px;
+  }
+  .mantine-ActionIcon-root,
+  .mantine-CloseButton-root,
+  .mantine-Burger-root,
+  .mantine-Pagination-control,
+  .mantine-Calendar-calendarHeaderControl,
+  .header-mobile-nav-toggle {
+    min-width: 48px;
+  }
+  .mantine-Input-input:not(textarea):not(.mantine-PillsInput-input *) {
+    --input-height: max(var(--input-height, 0px), 48px);
+    min-height: 48px;
+  }
+  /* Steppers are 17px tall and fiddly by finger; the number keyboard is easier. */
+  .mantine-NumberInput-controls {
+    display: none;
+  }
+  /* Links that act as buttons (e.g. "Advanced search"). */
+  a.mantine-focus-auto.mantine-Text-root {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+}
+
+/* Mouse: WCAG 2.5.8 minimum of 24px for small icon buttons. */
+@media (pointer: fine) {
+  .mantine-ActionIcon-root {
+    min-width: 24px;
+    min-height: 24px;
+  }
+}
+
+/* Keyboard: many upstream styles remove the outline on :focus. Give every
+   control a visible ring when reached by keyboard (WCAG 2.4.7). */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role='button'],
+  [role='tab'],
+  [tabindex]
+):focus-visible {
+  outline: 2px solid var(--dar-accent) !important;
+  outline-offset: 2px;
+}
+
+/* Landscape phones and notched / edge-to-edge screens: keep content out of
+   the cut-out now that the page draws under the system bars. */
+body {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+/* Foldables held like a book (two screens side by side): keep dialogs off
+   the hinge by holding them on the right-hand screen. */
+@media (horizontal-viewport-segments: 2) {
+  .mantine-Modal-inner {
+    padding-inline-start: calc(
+      env(viewport-segment-right 0 0, 50vw) + 16px
+    ) !important;
+  }
 }
