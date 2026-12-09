@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 // Mantine
 import {
   DirectionProvider,
+  Loader,
   MantineProvider,
   useDirection,
 } from '@mantine/core';
@@ -43,14 +44,14 @@ import 'dayjs/locale/ar';
 import 'dayjs/locale/zh';
 
 import { theme, cssVariablesResolver } from './family/theme'; // FAMILY
-import FamilyCalendar from './family/calendar/FamilyCalendar'; // FAMILY
-import LabImport from './family/labs/LabImport'; // FAMILY
-import LabInsights from './family/labs/LabInsights'; // FAMILY
+const FamilyCalendar = lazy(() => import('./family/calendar/FamilyCalendar')); // FAMILY
+const LabImport = lazy(() => import('./family/labs/LabImport')); // FAMILY
+const LabInsights = lazy(() => import('./family/labs/LabInsights')); // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
-import SyncPage from './family/native/SyncPage'; // FAMILY: Android app
-import ActivityPage from './family/activity/ActivityPage'; // FAMILY: Health Connect activity and sleep
+const SyncPage = lazy(() => import('./family/native/SyncPage')); // FAMILY: Android app
+const ActivityPage = lazy(() => import('./family/activity/ActivityPage')); // FAMILY: Health Connect activity and sleep
 import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
@@ -68,56 +69,63 @@ import ProtectedRoute, {
 } from './components/auth/ProtectedRoute';
 
 // Pages
+// FAMILY: pages load on first visit (lazy) so startup only parses what the first screen needs
 import Login from './pages/auth/Login';
 import UserCreation from './pages/auth/UserCreation';
 import SSOCallbackRoute from './components/auth/SSOCallbackRoute';
 import ForceChangePassword from './pages/auth/ForceChangePassword';
 import Dashboard from './pages/Dashboard';
-import ExportPage from './pages/ExportPage';
-import PatientInfo from './pages/medical/Patient-Info';
-import Medication from './pages/medical/Medication';
-import LabResults from './pages/medical/LabResults';
-import Immunization from './pages/medical/Immunization';
-import Insurance from './pages/medical/Insurance';
-import Allergies from './pages/medical/Allergies';
-import Treatments from './pages/medical/Treatments';
-import Procedures from './pages/medical/Procedures';
-import Conditions from './pages/medical/Conditions';
-import Visits from './pages/medical/Visits';
-import Vitals from './pages/medical/Vitals';
-import Symptoms from './pages/medical/Symptoms';
-import Injuries from './pages/medical/Injuries';
-import BloodDonations from './pages/medical/BloodDonations';
-import ImagingStudies from './pages/medical/ImagingStudies';
-import MedicalEquipment from './pages/medical/MedicalEquipment';
-import Practitioners from './pages/medical/Practitioners';
-import Pharmacies from './pages/medical/Pharmacies';
-import EmergencyContacts from './pages/medical/EmergencyContacts';
-import FamilyHistory from './pages/medical/FamilyHistory';
-import PlaceholderPage from './pages/PlaceholderPage';
-import Settings from './pages/Settings';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import ModelManagement from './pages/admin/ModelManagement';
-import ModelView from './pages/admin/ModelView';
-import ModelEdit from './pages/admin/ModelEdit';
-import ModelCreate from './pages/admin/ModelCreate';
-import AdminUserCreate from './pages/admin/AdminUserCreate';
-import SystemHealth from './pages/admin/SystemHealth';
-import BackupManagement from './pages/admin/BackupManagement';
-import AdminSettingsPage from './pages/admin/settings/AdminSettingsPage';
-import McpAdmin from './pages/admin/McpAdmin';
-import AuditLog from './pages/admin/AuditLog';
-import TrashManagement from './pages/admin/TrashManagement';
-import DataModels from './pages/admin/DataModels';
-import PracticesAdmin from './pages/admin/PracticesAdmin';
-import UserManagement from './pages/admin/UserManagement';
-import ToolsMaintenance from './pages/admin/ToolsMaintenance';
-import Analytics from './pages/admin/Analytics';
-import ReportBuilder from './pages/reports/ReportBuilder';
-import TagManagement from './pages/tools/TagManagement';
-import SearchResults from './pages/SearchResults';
-import TestMedicationForm from './pages/TestMedicationForm';
-import ResponsiveNavigationTest from './pages/test/ResponsiveNavigationTest';
+const ExportPage = lazy(() => import('./pages/ExportPage'));
+const PatientInfo = lazy(() => import('./pages/medical/Patient-Info'));
+const Medication = lazy(() => import('./pages/medical/Medication'));
+const LabResults = lazy(() => import('./pages/medical/LabResults'));
+const Immunization = lazy(() => import('./pages/medical/Immunization'));
+const Insurance = lazy(() => import('./pages/medical/Insurance'));
+const Allergies = lazy(() => import('./pages/medical/Allergies'));
+const Treatments = lazy(() => import('./pages/medical/Treatments'));
+const Procedures = lazy(() => import('./pages/medical/Procedures'));
+const Conditions = lazy(() => import('./pages/medical/Conditions'));
+const Visits = lazy(() => import('./pages/medical/Visits'));
+const Vitals = lazy(() => import('./pages/medical/Vitals'));
+const Symptoms = lazy(() => import('./pages/medical/Symptoms'));
+const Injuries = lazy(() => import('./pages/medical/Injuries'));
+const BloodDonations = lazy(() => import('./pages/medical/BloodDonations'));
+const ImagingStudies = lazy(() => import('./pages/medical/ImagingStudies'));
+const MedicalEquipment = lazy(() => import('./pages/medical/MedicalEquipment'));
+const Practitioners = lazy(() => import('./pages/medical/Practitioners'));
+const Pharmacies = lazy(() => import('./pages/medical/Pharmacies'));
+const EmergencyContacts = lazy(
+  () => import('./pages/medical/EmergencyContacts')
+);
+const FamilyHistory = lazy(() => import('./pages/medical/FamilyHistory'));
+const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'));
+const Settings = lazy(() => import('./pages/Settings'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const ModelManagement = lazy(() => import('./pages/admin/ModelManagement'));
+const ModelView = lazy(() => import('./pages/admin/ModelView'));
+const ModelEdit = lazy(() => import('./pages/admin/ModelEdit'));
+const ModelCreate = lazy(() => import('./pages/admin/ModelCreate'));
+const AdminUserCreate = lazy(() => import('./pages/admin/AdminUserCreate'));
+const SystemHealth = lazy(() => import('./pages/admin/SystemHealth'));
+const BackupManagement = lazy(() => import('./pages/admin/BackupManagement'));
+const AdminSettingsPage = lazy(
+  () => import('./pages/admin/settings/AdminSettingsPage')
+);
+const McpAdmin = lazy(() => import('./pages/admin/McpAdmin'));
+const AuditLog = lazy(() => import('./pages/admin/AuditLog'));
+const TrashManagement = lazy(() => import('./pages/admin/TrashManagement'));
+const DataModels = lazy(() => import('./pages/admin/DataModels'));
+const PracticesAdmin = lazy(() => import('./pages/admin/PracticesAdmin'));
+const UserManagement = lazy(() => import('./pages/admin/UserManagement'));
+const ToolsMaintenance = lazy(() => import('./pages/admin/ToolsMaintenance'));
+const Analytics = lazy(() => import('./pages/admin/Analytics'));
+const ReportBuilder = lazy(() => import('./pages/reports/ReportBuilder'));
+const TagManagement = lazy(() => import('./pages/tools/TagManagement'));
+const SearchResults = lazy(() => import('./pages/SearchResults'));
+const TestMedicationForm = lazy(() => import('./pages/TestMedicationForm'));
+const ResponsiveNavigationTest = lazy(
+  () => import('./pages/test/ResponsiveNavigationTest')
+);
 
 // Components
 import { ErrorBoundary } from './components';
@@ -138,6 +146,17 @@ import './App.css';
 
 // Cornerstone and its decoders are several MB; only the viewer route loads them
 const ImagingViewer = lazy(() => import('./pages/medical/ImagingViewer'));
+
+// FAMILY: small, centered spinner shown while a page's code loads
+const PageLoading = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    style={{ display: 'flex', justifyContent: 'center', padding: '48px 0' }}
+  >
+    <Loader size="md" />
+  </div>
+);
 
 // Entity to component mapping for dynamic route generation
 const ENTITY_COMPONENT_MAP = {
@@ -457,392 +476,397 @@ function App() {
                     {/* <ActivityTracker /> */}
                     <div className="App">
                       <div style={{ flex: 1 }}>
-                        <Routes>
-                          {/* Public Routes */}
-                          <Route
-                            path="/login"
-                            element={
-                              <PublicRoute>
-                                <Login />
-                              </PublicRoute>
-                            }
-                          />
-                          <Route
-                            path="/user-creation"
-                            element={
-                              <PublicRoute requiresRegistration>
-                                <UserCreation />
-                              </PublicRoute>
-                            }
-                          />
-                          <Route
-                            path="/auth/sso/callback"
-                            element={<SSOCallbackRoute />}
-                          />
-                          {/* Forced password change — requires authentication but not full access */}
-                          <Route
-                            path="/change-password"
-                            element={
-                              <ProtectedRoute>
-                                <ForceChangePassword />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Protected Routes */}
-                          <Route
-                            path="/dashboard"
-                            element={
-                              <ProtectedRoute>
-                                <Dashboard />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Medical Records Routes */}
-                          <Route
-                            path="/patients/me"
-                            element={
-                              <ProtectedRoute>
-                                <PatientInfo />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/patients/:section?"
-                            element={
-                              <ProtectedRoute>
-                                <PlaceholderPage />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Generated entity routes */}
-                          {generateEntityRoutes()}
-                          {/* FAMILY: many lab reports at once, and lab trends */}
-                          <Route
-                            path="/lab-results/import"
-                            element={
-                              <ProtectedRoute>
-                                <LabImport />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/vitals/import"
-                            element={
-                              <ProtectedRoute>
-                                <LabImport forVitals />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* FAMILY: sleep, steps and exercise from Health Connect */}
-                          <Route
-                            path="/activity"
-                            element={
-                              <ProtectedRoute>
-                                <ActivityPage />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* FAMILY: Android app sync and Health Connect */}
-                          <Route
-                            path="/sync"
-                            element={
-                              <ProtectedRoute>
-                                <SyncPage />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/app-sign-in"
-                            element={
-                              <ProtectedRoute>
-                                <AppSignInPage />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/lab-results/insights"
-                            element={
-                              <ProtectedRoute>
-                                <LabInsights />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* FAMILY: family calendar */}
-                          <Route
-                            path="/calendar"
-                            element={
-                              <ProtectedRoute>
-                                <FamilyCalendar />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/imaging-studies/:studyId/viewer"
-                            element={
-                              <ProtectedRoute>
-                                <ImagingViewer />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Symptom Diary Route */}
-                          <Route
-                            path="/symptoms"
-                            element={
-                              <ProtectedRoute>
-                                <Symptoms />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Medical Equipment Route */}
-                          <Route
-                            path="/medical-equipment"
-                            element={
-                              <ProtectedRoute>
-                                <MedicalEquipment />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/reports/builder"
-                            element={
-                              <ProtectedRoute>
-                                <ReportBuilder />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/tools/tags"
-                            element={
-                              <ProtectedRoute>
-                                <TagManagement />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/tag-search"
-                            element={<Navigate to="/search" replace />}
-                          />
-                          <Route
-                            path="/search"
-                            element={
-                              <ProtectedRoute>
-                                <SearchResults />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/export"
-                            element={
-                              <ProtectedRoute>
-                                <ExportPage />
-                              </ProtectedRoute>
-                            }
-                          />
-                          <Route
-                            path="/settings"
-                            element={
-                              <ProtectedRoute>
-                                <Settings />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Admin Routes - Require Admin Role */}
-                          <Route
-                            path="/admin"
-                            element={
-                              <AdminRoute>
-                                <AdminDashboard />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/analytics"
-                            element={
-                              <AdminRoute>
-                                <Analytics />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/data-models"
-                            element={
-                              <AdminRoute>
-                                <DataModels />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/create-user"
-                            element={
-                              <AdminRoute>
-                                <AdminUserCreate />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/backup"
-                            element={
-                              <AdminRoute>
-                                <BackupManagement />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/users"
-                            element={
-                              <AdminRoute>
-                                <UserManagement />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/practices"
-                            element={
-                              <AdminRoute>
-                                <PracticesAdmin />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/models/:modelName"
-                            element={
-                              <AdminRoute>
-                                <ModelManagement />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/models/:modelName/:recordId"
-                            element={
-                              <AdminRoute>
-                                <ModelView />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/models/:modelName/:recordId/edit"
-                            element={
-                              <AdminRoute>
-                                <ModelEdit />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/models/:modelName/create"
-                            element={
-                              <AdminRoute>
-                                <ModelCreate />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/system-health"
-                            element={
-                              <AdminRoute>
-                                <SystemHealth />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/settings/:section?"
-                            element={
-                              <AdminRoute>
-                                <AdminSettingsPage />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/audit-log"
-                            element={
-                              <AdminRoute>
-                                <AuditLog />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/trash"
-                            element={
-                              <AdminRoute>
-                                <TrashManagement />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/tools"
-                            element={
-                              <AdminRoute>
-                                <ToolsMaintenance />
-                              </AdminRoute>
-                            }
-                          />
-                          <Route
-                            path="/admin/mcp"
-                            element={
-                              <AdminRoute>
-                                <McpAdmin />
-                              </AdminRoute>
-                            }
-                          />
-                          {/* Development/Testing Routes */}
-                          <Route
-                            path="/test/medication-form"
-                            element={
-                              <ProtectedRoute>
-                                <TestMedicationForm />
-                              </ProtectedRoute>
-                            }
-                          />
+                        {/* FAMILY: inner Suspense keeps the tab bar on screen while a lazy page loads */}
+                        <Suspense fallback={<PageLoading />}>
+                          <Routes>
+                            {/* Public Routes */}
+                            <Route
+                              path="/login"
+                              element={
+                                <PublicRoute>
+                                  <Login />
+                                </PublicRoute>
+                              }
+                            />
+                            <Route
+                              path="/user-creation"
+                              element={
+                                <PublicRoute requiresRegistration>
+                                  <UserCreation />
+                                </PublicRoute>
+                              }
+                            />
+                            <Route
+                              path="/auth/sso/callback"
+                              element={<SSOCallbackRoute />}
+                            />
+                            {/* Forced password change — requires authentication but not full access */}
+                            <Route
+                              path="/change-password"
+                              element={
+                                <ProtectedRoute>
+                                  <ForceChangePassword />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Protected Routes */}
+                            <Route
+                              path="/dashboard"
+                              element={
+                                <ProtectedRoute>
+                                  <Dashboard />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Medical Records Routes */}
+                            <Route
+                              path="/patients/me"
+                              element={
+                                <ProtectedRoute>
+                                  <PatientInfo />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/patients/:section?"
+                              element={
+                                <ProtectedRoute>
+                                  <PlaceholderPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Generated entity routes */}
+                            {generateEntityRoutes()}
+                            {/* FAMILY: many lab reports at once, and lab trends */}
+                            <Route
+                              path="/lab-results/import"
+                              element={
+                                <ProtectedRoute>
+                                  <LabImport />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/vitals/import"
+                              element={
+                                <ProtectedRoute>
+                                  <LabImport forVitals />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* FAMILY: sleep, steps and exercise from Health Connect */}
+                            <Route
+                              path="/activity"
+                              element={
+                                <ProtectedRoute>
+                                  <ActivityPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* FAMILY: Android app sync and Health Connect */}
+                            <Route
+                              path="/sync"
+                              element={
+                                <ProtectedRoute>
+                                  <SyncPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/app-sign-in"
+                              element={
+                                <ProtectedRoute>
+                                  <AppSignInPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/lab-results/insights"
+                              element={
+                                <ProtectedRoute>
+                                  <LabInsights />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* FAMILY: family calendar */}
+                            <Route
+                              path="/calendar"
+                              element={
+                                <ProtectedRoute>
+                                  <FamilyCalendar />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/imaging-studies/:studyId/viewer"
+                              element={
+                                <ProtectedRoute>
+                                  <ImagingViewer />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Symptom Diary Route */}
+                            <Route
+                              path="/symptoms"
+                              element={
+                                <ProtectedRoute>
+                                  <Symptoms />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Medical Equipment Route */}
+                            <Route
+                              path="/medical-equipment"
+                              element={
+                                <ProtectedRoute>
+                                  <MedicalEquipment />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/reports/builder"
+                              element={
+                                <ProtectedRoute>
+                                  <ReportBuilder />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/tools/tags"
+                              element={
+                                <ProtectedRoute>
+                                  <TagManagement />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/tag-search"
+                              element={<Navigate to="/search" replace />}
+                            />
+                            <Route
+                              path="/search"
+                              element={
+                                <ProtectedRoute>
+                                  <SearchResults />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/export"
+                              element={
+                                <ProtectedRoute>
+                                  <ExportPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            <Route
+                              path="/settings"
+                              element={
+                                <ProtectedRoute>
+                                  <Settings />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Admin Routes - Require Admin Role */}
+                            <Route
+                              path="/admin"
+                              element={
+                                <AdminRoute>
+                                  <AdminDashboard />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/analytics"
+                              element={
+                                <AdminRoute>
+                                  <Analytics />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/data-models"
+                              element={
+                                <AdminRoute>
+                                  <DataModels />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/create-user"
+                              element={
+                                <AdminRoute>
+                                  <AdminUserCreate />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/backup"
+                              element={
+                                <AdminRoute>
+                                  <BackupManagement />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/users"
+                              element={
+                                <AdminRoute>
+                                  <UserManagement />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/practices"
+                              element={
+                                <AdminRoute>
+                                  <PracticesAdmin />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/models/:modelName"
+                              element={
+                                <AdminRoute>
+                                  <ModelManagement />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/models/:modelName/:recordId"
+                              element={
+                                <AdminRoute>
+                                  <ModelView />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/models/:modelName/:recordId/edit"
+                              element={
+                                <AdminRoute>
+                                  <ModelEdit />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/models/:modelName/create"
+                              element={
+                                <AdminRoute>
+                                  <ModelCreate />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/system-health"
+                              element={
+                                <AdminRoute>
+                                  <SystemHealth />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/settings/:section?"
+                              element={
+                                <AdminRoute>
+                                  <AdminSettingsPage />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/audit-log"
+                              element={
+                                <AdminRoute>
+                                  <AuditLog />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/trash"
+                              element={
+                                <AdminRoute>
+                                  <TrashManagement />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/tools"
+                              element={
+                                <AdminRoute>
+                                  <ToolsMaintenance />
+                                </AdminRoute>
+                              }
+                            />
+                            <Route
+                              path="/admin/mcp"
+                              element={
+                                <AdminRoute>
+                                  <McpAdmin />
+                                </AdminRoute>
+                              }
+                            />
+                            {/* Development/Testing Routes */}
+                            <Route
+                              path="/test/medication-form"
+                              element={
+                                <ProtectedRoute>
+                                  <TestMedicationForm />
+                                </ProtectedRoute>
+                              }
+                            />
 
-                          {/* Navigation Test Page */}
-                          <Route
-                            path="/test/navigation"
-                            element={
-                              <ProtectedRoute>
-                                <ResponsiveNavigationTest />
-                              </ProtectedRoute>
-                            }
-                          />
-                          {/* Emergency service worker cleanup route */}
-                          <Route
-                            path="/kill-sw"
-                            /* eslint-disable i18next/no-literal-string -- emergency developer route */
-                            element={
-                              <div
-                                style={{ padding: '20px', textAlign: 'center' }}
-                              >
-                                <h1>Service Worker Cleanup</h1>
-                                <p>
-                                  All service workers and caches have been
-                                  cleared.
-                                </p>
-                                <p>
-                                  Please close this tab and restart your browser
-                                  completely.
-                                </p>
-                                <button
-                                  onClick={() => (window.location.href = '/')}
+                            {/* Navigation Test Page */}
+                            <Route
+                              path="/test/navigation"
+                              element={
+                                <ProtectedRoute>
+                                  <ResponsiveNavigationTest />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* Emergency service worker cleanup route */}
+                            <Route
+                              path="/kill-sw"
+                              /* eslint-disable i18next/no-literal-string -- emergency developer route */
+                              element={
+                                <div
                                   style={{
-                                    padding: '10px 20px',
-                                    margin: '10px',
+                                    padding: '20px',
+                                    textAlign: 'center',
                                   }}
                                 >
-                                  Go Back to App
-                                </button>
-                              </div>
-                            }
-                            /* eslint-enable i18next/no-literal-string */
-                          />
-                          {/* Default redirect */}
-                          <Route
-                            path="/"
-                            element={<Navigate to="/dashboard" />}
-                          />
-                        </Routes>
+                                  <h1>Service Worker Cleanup</h1>
+                                  <p>
+                                    All service workers and caches have been
+                                    cleared.
+                                  </p>
+                                  <p>
+                                    Please close this tab and restart your
+                                    browser completely.
+                                  </p>
+                                  <button
+                                    onClick={() => (window.location.href = '/')}
+                                    style={{
+                                      padding: '10px 20px',
+                                      margin: '10px',
+                                    }}
+                                  >
+                                    Go Back to App
+                                  </button>
+                                </div>
+                              }
+                              /* eslint-enable i18next/no-literal-string */
+                            />
+                            {/* Default redirect */}
+                            <Route
+                              path="/"
+                              element={<Navigate to="/dashboard" />}
+                            />
+                          </Routes>
+                        </Suspense>
                       </div>
 
                       {/* FAMILY: footer removed */}
                     </div>
-
                     {/* Toast Notifications */}
                     <ThemedToastContainer />
                   </Suspense>
