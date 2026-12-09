@@ -21,7 +21,43 @@ Your personal health record keeper - built with React frontend and FastAPI backe
 [![CodeQL](https://github.com/afairgiant/Personal-Medical-Records-Keeper/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/afairgiant/Personal-Medical-Records-Keeper/actions/workflows/github-code-scanning/codeql)
 [![Medical Records Docker Image CI](https://github.com/afairgiant/Personal-Medical-Records-Keeper/actions/workflows/docker-image.yml/badge.svg)](https://github.com/afairgiant/Personal-Medical-Records-Keeper/actions/workflows/docker-image.yml)
 
-## This is actively being worked on!
+## Dar: the family edition
+
+<!-- FAMILY: this section describes the family fork. Upstream's text below still applies to the shared code. -->
+
+This is a self-hosted family fork of MediKeep. The app is called **Dar** (Arabic for "home"). It runs on a Synology NAS, is set up for UAE defaults (AED, DD/MM/YYYY dates, metric units), and is available in English and Arabic.
+
+### What it adds
+
+- **Dar look:** a warm paper theme with an indigo accent, serif headings, and light and dark modes. Phones get a bottom tab bar.
+- **Arabic and right-to-left:** the whole app switches layout, and PDF reports print in Arabic.
+- **Family calendar:** every family member's visits on one month view, colour-coded per person.
+- **Many lab reports at once:** import several lab PDFs together, including locked PDFs, which open with the patient's birth date. Lab trends line up across labs and units.
+- **Vitals:** home blood sugar can be entered in mmol/L or mg/dL.
+- **Passkeys and stay signed in.**
+
+### Android app
+
+The Android app (`app.dar.family`) wraps the same web app with Capacitor, so it works on a phone's home screen.
+
+- **Offline:** records stay readable without a connection, and changes sync when the phone is back online. The sync page shows its status.
+- **Medicine reminders:** shown as Android notifications, in the app's current language.
+- **Health Connect:** sleep, steps and exercise are imported from Health Connect into the Activity page.
+- **Sign-in:** the app can sign in with a key stored on the device.
+
+### Synology and Docker
+
+Dar is built to run in Docker on a Synology NAS. The step-by-step install, with backups and remote access, is in [`docker/synology/SYNOLOGY-SETUP.md`](docker/synology/SYNOLOGY-SETUP.md). In short, paste [`docker/synology/docker-compose.yml`](docker/synology/docker-compose.yml) into Container Manager, set `DB_PASSWORD` and `SECRET_KEY` in the environment, and open port `8005`.
+
+The family image is `ghcr.io/hemorocks/medikeep-family`. It is built from this repository's `family` branch on a PC, not in GitHub Actions. The Quick Start section below is upstream's generic setup; for the family build, follow the Synology guide.
+
+### Branches and fork notes
+
+- `family` is the default branch and the one the NAS image is built from.
+- `main` mirrors upstream MediKeep.
+- [`FORK.md`](FORK.md) covers the fork rules, how upstream changes are synced in, and the family-only features in detail.
+
+## Upstream MediKeep
 
 ## Documentation
 
