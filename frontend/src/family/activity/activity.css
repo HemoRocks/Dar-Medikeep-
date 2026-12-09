@@ -55,7 +55,7 @@
 
 .dar-act-seg button {
   flex: 1;
-  min-height: 44px;
+  min-height: 48px;
   border: 0;
   border-radius: var(--dar-r-pill);
   background: transparent;
@@ -272,7 +272,7 @@
   align-self: flex-start;
   color: var(--dar-accent);
   font-weight: 600;
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
 }

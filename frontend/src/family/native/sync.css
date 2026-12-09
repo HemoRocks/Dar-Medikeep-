@@ -233,7 +233,7 @@
 }
 
 .dar-sync-link {
-  min-height: 44px;
+  min-height: 48px;
   padding: 0;
   border: 0;
   background: none;
@@ -253,7 +253,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 16px;
   border-radius: var(--dar-r-pill);
   border: 0;
