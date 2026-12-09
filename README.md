@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/dar/dar-mark.svg" alt="Dar" width="200" />
+  <img src="frontend/public/dar/mark.svg" alt="Dar" width="200" />
 </p>
 
 # Dar
