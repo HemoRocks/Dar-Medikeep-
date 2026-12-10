@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, field_validator
 from sqlalchemy.orm import Session
 
+from app.family.regional_defaults import DEFAULT_DATE_FORMAT  # FAMILY: same default as new users
 from app.api.deps import get_current_user_id, get_db
 from app.core.http.integration_errors import REMOTE_SERVICE_NAMES
 from app.core.logging.config import get_logger
@@ -327,7 +328,7 @@ async def export_patient_data(
         # Read user preferences for language and date format
         user_prefs = user_preferences_crud.get_by_user_id(db, user_id=current_user_id)
         language = (user_prefs and user_prefs.language) or "en"
-        date_format_pref = (user_prefs and user_prefs.date_format) or "mdy"
+        date_format_pref = (user_prefs and user_prefs.date_format) or DEFAULT_DATE_FORMAT
         hemoglobin_unit = user_prefs and user_prefs.hemoglobin_unit
 
         export_service = ExportService(db)
@@ -676,7 +677,7 @@ async def create_bulk_export(
         # Read user preferences for language and date format
         user_prefs = user_preferences_crud.get_by_user_id(db, user_id=current_user_id)
         language = (user_prefs and user_prefs.language) or "en"
-        date_format_pref = (user_prefs and user_prefs.date_format) or "mdy"
+        date_format_pref = (user_prefs and user_prefs.date_format) or DEFAULT_DATE_FORMAT
         hemoglobin_unit = user_prefs and user_prefs.hemoglobin_unit
 
         export_service = ExportService(db)

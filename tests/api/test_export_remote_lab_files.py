@@ -21,6 +21,7 @@ from app.crud.lab_result import lab_result as lab_result_crud
 from app.crud.user_preferences import user_preferences as user_preferences_crud
 from app.models.models import EntityFile, LabResultFile
 from app.schemas.lab_result import LabResultCreate
+from app.family.regional_defaults import DEFAULT_DATE_FORMAT  # FAMILY
 from app.services import report_translations
 from tests.utils.user import create_random_user
 
@@ -109,7 +110,9 @@ def lab_result(db_session, user_with_patient):
 
 def _entry(lab_result, file_name):
     """How the left-out list names a file of the Panel lab result fixture."""
-    return f"{file_name} (Lab Results: Panel, {lab_result.completed_date:%m/%d/%Y})"
+    # FAMILY: new users start with the regional date format (dmy in the UAE)
+    pattern = {"dmy": "%d/%m/%Y", "ymd": "%Y-%m-%d"}.get(DEFAULT_DATE_FORMAT, "%m/%d/%Y")
+    return f"{file_name} (Lab Results: Panel, {lab_result.completed_date.strftime(pattern)})"
 
 
 def _path(lab_result, file_name):
@@ -849,7 +852,7 @@ class TestZipLayout:
     def test_folder_falls_back_to_ordered_date_then_undated(
         self, client, db_session, user_with_patient, authenticated_headers, remote
     ):
-        _paperless_prefs(db_session, user_with_patient)
+        _paperless_prefs(db_session, user_with_patient, date_format="mdy")  # FAMILY: asserts US dates
         ordered = _make_lab_result(
             db_session,
             user_with_patient,
@@ -909,7 +912,7 @@ class TestLabFilesIndex:
     def test_index_maps_each_path_to_its_lab_result(
         self, client, db_session, user_with_patient, authenticated_headers, remote
     ):
-        _paperless_prefs(db_session, user_with_patient)
+        _paperless_prefs(db_session, user_with_patient, date_format="mdy")  # FAMILY: asserts US dates
         january = _make_lab_result(
             db_session, user_with_patient, date(2026, 1, 5), "CBC"
         )
@@ -1038,7 +1041,10 @@ class TestLeftOutListTellsSameNamedFilesApart:
     def test_entries_carry_the_lab_result_date(
         self, client, db_session, user_with_patient, authenticated_headers, remote
     ):
-        _paperless_prefs(db_session, user_with_patient, paperless_enabled=False)
+        # FAMILY: asserts US dates
+        _paperless_prefs(
+            db_session, user_with_patient, paperless_enabled=False, date_format="mdy"
+        )
         january = _make_lab_result(
             db_session, user_with_patient, date(2026, 1, 5), "CBC"
         )

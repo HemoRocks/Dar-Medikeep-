@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import DateTime
 from sqlalchemy.orm import Session, selectinload
 
+from app.family.regional_defaults import DEFAULT_DATE_FORMAT  # FAMILY: same default as new users
 from app.core.logging.config import get_logger
 from app.core.logging.constants import LogFields
 from app.crud.user_preferences import user_preferences as user_preferences_crud
@@ -139,7 +140,7 @@ class CustomReportService:
         self._hemoglobin_unit = user_prefs and user_prefs.hemoglobin_unit
         language = (user_prefs and user_prefs.language) or "en"
         self._translator = get_translator(
-            language, (user_prefs and user_prefs.date_format) or "mdy"
+            language, (user_prefs and user_prefs.date_format) or DEFAULT_DATE_FORMAT
         )
 
         patient = get_active_patient_for_user(self.db, user_id)
@@ -822,7 +823,7 @@ class CustomReportService:
             user_prefs = user_preferences_crud.get_by_user_id(self.db, user_id=user_id)
             unit_system = (user_prefs and user_prefs.unit_system) or "imperial"
             language = (user_prefs and user_prefs.language) or "en"
-            date_format = (user_prefs and user_prefs.date_format) or "mdy"
+            date_format = (user_prefs and user_prefs.date_format) or DEFAULT_DATE_FORMAT
             hemoglobin_unit = user_prefs and user_prefs.hemoglobin_unit
             self._user_unit_system = unit_system
 

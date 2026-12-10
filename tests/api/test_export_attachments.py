@@ -703,7 +703,8 @@ class TestBulkExport:
         zip_file = self._bulk(client, authenticated_headers, scopes=["medications"])
 
         manifest = zip_file.read(LEFT_OUT_MANIFEST_NAME).decode("utf-8")
-        assert "- gone.txt (Medications: Lisinopril, 03/04/2026): file not found" in (
+        # FAMILY: with no saved settings the export uses the regional default (dmy)
+        assert "- gone.txt (Medications: Lisinopril, 04/03/2026): file not found" in (
             manifest
         )
         assert "here.txt" not in manifest
