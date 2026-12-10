@@ -98,6 +98,18 @@ function loadJSON(locale, namespace) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
+// FAMILY: read the English `const en = {...}` object of src/family/i18n.ts
+function loadFamilyStrings() {
+  const file = path.join(__dirname, '..', 'src', 'family', 'i18n.ts');
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  const start = text.indexOf('const en = {');
+  const end = text.indexOf('\n};', start);
+  if (start < 0 || end < 0) return null;
+  const literal = text.slice(start + 'const en = '.length, end + 2);
+  return new Function(`return (${literal});`)();
+}
+
 function extractKeys(obj, prefix = '') {
   let keys = [];
   for (const key in obj) {
@@ -118,6 +130,10 @@ for (const ns of ALL_NAMESPACES) {
   const data = loadJSON(localeToCheck, ns);
   localeKeyMap[ns] = data ? new Set(extractKeys(data)) : new Set();
 }
+// FAMILY: 'family' strings live in src/family/i18n.ts. Only explicit
+// `family:key` calls are checked; bare keys in family files stay unchecked.
+const familyStrings = loadFamilyStrings();
+if (familyStrings) localeKeyMap.family = new Set(extractKeys(familyStrings));
 
 // ─── Source File Discovery ───────────────────────────────────────────
 
@@ -260,7 +276,7 @@ function resolveKey(raw, fileNamespaces) {
   if (raw.includes(':')) {
     const colonIdx = raw.indexOf(':');
     const possibleNs = raw.substring(0, colonIdx);
-    if (ALL_NAMESPACES.includes(possibleNs)) {
+    if (ALL_NAMESPACES.includes(possibleNs) || (possibleNs === 'family' && localeKeyMap.family)) {
       const key = raw.substring(colonIdx + 1);
       return { namespace: possibleNs, key, candidates: [possibleNs] };
     }

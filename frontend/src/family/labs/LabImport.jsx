@@ -117,7 +117,9 @@ function ReportCard({ report, members, onChange, saveState }) {
         {report.person === 'mismatch' && (
           <Alert color="orange" icon={<IconUser size={16} />} p="xs">
             {report.suggestedName
-              ? t('family:labs.otherPersonNamed', { name: report.suggestedName })
+              ? t('family:labs.otherPersonNamed', {
+                  name: report.suggestedName,
+                })
               : t('family:labs.otherPerson')}
           </Alert>
         )}
@@ -140,7 +142,10 @@ function ReportCard({ report, members, onChange, saveState }) {
           />
           <Select
             label={t('family:labs.whose')}
-            data={members.map(m => ({ value: String(m.id), label: memberName(m) }))}
+            data={members.map(m => ({
+              value: String(m.id),
+              label: memberName(m),
+            }))}
             value={report.patientId ? String(report.patientId) : null}
             disabled={locked}
             allowDeselect={false}
@@ -160,7 +165,9 @@ function ReportCard({ report, members, onChange, saveState }) {
               <Table.Tr>
                 <Table.Th>{t('family:labs.test')}</Table.Th>
                 <Table.Th>{t('family:labs.result')}</Table.Th>
-                <Table.Th className="fh-hide-phone">{t('family:labs.normalRange')}</Table.Th>
+                <Table.Th className="fh-hide-phone">
+                  {t('family:labs.normalRange')}
+                </Table.Th>
                 <Table.Th aria-label={t('family:labs.remove')} />
               </Table.Tr>
             </Table.Thead>
@@ -190,12 +197,20 @@ function ReportCard({ report, members, onChange, saveState }) {
                         {showValue(row)}
                       </Text>
                       {isOut(row.status) && (
-                        <Badge size="xs" color={row.status === 'low' ? 'blue' : 'orange'}>
+                        <Badge
+                          size="xs"
+                          color={row.status === 'low' ? 'blue' : 'orange'}
+                        >
                           {t(`family:labs.status.${row.status}`)}
                         </Badge>
                       )}
                     </Group>
-                    <Text size="xs" c="dimmed" dir="ltr" className="fh-show-phone">
+                    <Text
+                      size="xs"
+                      c="dimmed"
+                      dir="ltr"
+                      className="fh-show-phone"
+                    >
                       {showRange(row)}
                     </Text>
                   </Table.Td>
@@ -209,7 +224,11 @@ function ReportCard({ report, members, onChange, saveState }) {
                       variant="subtle"
                       color={row.keep ? 'gray' : 'blue'}
                       disabled={locked}
-                      aria-label={row.keep ? t('family:labs.remove') : t('family:labs.putBack')}
+                      aria-label={
+                        row.keep
+                          ? t('family:labs.remove')
+                          : t('family:labs.putBack')
+                      }
                       onClick={() => setRow(i, !row.keep)}
                     >
                       {row.keep ? <IconX size={16} /> : <IconCheck size={16} />}
@@ -234,7 +253,6 @@ ReportCard.propTypes = {
 
 export default function LabImport({ forVitals = false }) {
   // /vitals/import: the same page, worded for health app exports
-  const k = key => (forVitals ? `family:vitalsImport.${key}` : null);
   const { t } = useTranslation(['family', 'common']);
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -380,9 +398,12 @@ export default function LabImport({ forVitals = false }) {
   };
 
   const chosen = reports.filter(
-    r => r.include && saveStates[r.id] !== 'saved' && r.rows.some(row => row.keep)
+    r =>
+      r.include && saveStates[r.id] !== 'saved' && r.rows.some(row => row.keep)
   );
-  const reading = files.some(f => f.state === 'waiting' || f.state === 'reading');
+  const reading = files.some(
+    f => f.state === 'waiting' || f.state === 'reading'
+  );
   const missingDate = chosen.some(r => !r.date);
 
   const saveAll = async () => {
@@ -436,8 +457,18 @@ export default function LabImport({ forVitals = false }) {
 
   const fileStatus = f => {
     if (f.state === 'reading') return <Loader size="xs" />;
-    if (f.state === 'waiting') return <Text size="xs" c="dimmed">{t('family:labs.waiting')}</Text>;
-    if (f.state === 'failed') return <Text size="xs" c="red">{f.error}</Text>;
+    if (f.state === 'waiting')
+      return (
+        <Text size="xs" c="dimmed">
+          {t('family:labs.waiting')}
+        </Text>
+      );
+    if (f.state === 'failed')
+      return (
+        <Text size="xs" c="red">
+          {f.error}
+        </Text>
+      );
     if (f.state === 'empty')
       return (
         <Text size="xs" c="orange">
@@ -454,15 +485,26 @@ export default function LabImport({ forVitals = false }) {
   return (
     <Container size="lg" py="sm" className="fh-labs">
       <PageHeader
-        title={t(k('title') || 'family:labs.importTitle')}
+        title={t(
+          forVitals ? 'family:vitalsImport.title' : 'family:labs.importTitle'
+        )}
         icon={forVitals ? '❤️' : '🧪'}
       />
       <Stack gap="md" mt="md">
-        <Text c="dimmed">{t(k('intro') || 'family:labs.importIntro')}</Text>
+        <Text c="dimmed">
+          {t(
+            forVitals ? 'family:vitalsImport.intro' : 'family:labs.importIntro'
+          )}
+        </Text>
 
         <Select
-          label={t(k('forWhom') || 'family:labs.forWhom')}
-          data={members.map(m => ({ value: String(m.id), label: memberName(m) }))}
+          label={t(
+            forVitals ? 'family:vitalsImport.forWhom' : 'family:labs.forWhom'
+          )}
+          data={members.map(m => ({
+            value: String(m.id),
+            label: memberName(m),
+          }))}
           value={memberId ? String(memberId) : null}
           allowDeselect={false}
           onChange={value => setMemberId(Number(value))}
@@ -494,9 +536,19 @@ export default function LabImport({ forVitals = false }) {
               <IconFileText size={36} />
             </Dropzone.Idle>
             <div>
-              <Text fw={600}>{t(k('dropTitle') || 'family:labs.dropTitle')}</Text>
+              <Text fw={600}>
+                {t(
+                  forVitals
+                    ? 'family:vitalsImport.dropTitle'
+                    : 'family:labs.dropTitle'
+                )}
+              </Text>
               <Text size="sm" c="dimmed">
-                {t(k('dropHint') || 'family:labs.dropHint')}
+                {t(
+                  forVitals
+                    ? 'family:vitalsImport.dropHint'
+                    : 'family:labs.dropHint'
+                )}
               </Text>
             </div>
           </Group>
@@ -506,7 +558,12 @@ export default function LabImport({ forVitals = false }) {
           <Paper withBorder radius="lg" p="sm">
             <Stack gap={6}>
               {files.map(f => (
-                <Group key={f.key} justify="space-between" wrap="nowrap" gap="xs">
+                <Group
+                  key={f.key}
+                  justify="space-between"
+                  wrap="nowrap"
+                  gap="xs"
+                >
                   <Group gap={8} wrap="nowrap" style={{ minWidth: 0 }}>
                     <IconFileText size={18} />
                     <Text size="sm" truncate>
@@ -568,9 +625,15 @@ export default function LabImport({ forVitals = false }) {
         )}
 
         {done && (
-          <Alert color={done.saved ? 'green' : 'red'} icon={<IconCheck size={18} />}>
+          <Alert
+            color={done.saved ? 'green' : 'red'}
+            icon={<IconCheck size={18} />}
+          >
             {done.saved
-              ? t('family:labs.doneSaved', { count: done.saved, tests: done.tests })
+              ? t('family:labs.doneSaved', {
+                  count: done.saved,
+                  tests: done.tests,
+                })
               : t('family:labs.doneNone')}
           </Alert>
         )}
@@ -581,7 +644,9 @@ export default function LabImport({ forVitals = false }) {
               <Button
                 variant="default"
                 leftSection={<IconChartLine size={16} />}
-                onClick={() => navigate(`/lab-results/insights?patient=${memberId}`)}
+                onClick={() =>
+                  navigate(`/lab-results/insights?patient=${memberId}`)
+                }
               >
                 {t('family:labs.seeTrends')}
               </Button>

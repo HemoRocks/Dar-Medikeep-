@@ -755,13 +755,13 @@ describe('Emergency Contacts Page Integration Tests', () => {
 
       renderWithPatient(<EmergencyContacts />);
 
+      // Poll until the filtered set settles; under load a prior render may still be flushing
       await waitFor(() => {
         expect(screen.getByText('Sarah Johnson')).toBeInTheDocument();
+        expect(screen.getByText('Michael Johnson')).toBeInTheDocument();
+        expect(screen.queryByText('Dr. Emily Chen')).not.toBeInTheDocument();
+        expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
       });
-
-      expect(screen.getByText('Michael Johnson')).toBeInTheDocument();
-      expect(screen.queryByText('Dr. Emily Chen')).not.toBeInTheDocument();
-      expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
     });
 
     test('filters contacts by active status', async () => {
@@ -800,11 +800,10 @@ describe('Emergency Contacts Page Integration Tests', () => {
 
       await waitFor(() => {
         expect(screen.getByText('Dr. Emily Chen')).toBeInTheDocument();
+        expect(screen.queryByText('Sarah Johnson')).not.toBeInTheDocument();
+        expect(screen.queryByText('Michael Johnson')).not.toBeInTheDocument();
+        expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
       });
-
-      expect(screen.queryByText('Sarah Johnson')).not.toBeInTheDocument();
-      expect(screen.queryByText('Michael Johnson')).not.toBeInTheDocument();
-      expect(screen.queryByText('Robert Smith')).not.toBeInTheDocument();
     });
   });
 
