@@ -34,7 +34,8 @@ import {
   IconWifi,
   IconLink,
   IconChevronDown,
-} from '@tabler/icons-react';
+} from '@tabler/icons-react'; // FAMILY: static so the whole icon set is not bundled
+import { notifications } from '@mantine/notifications';
 import { useTranslation } from 'react-i18next';
 import { apiService } from '../../services/api';
 import {
@@ -272,10 +273,6 @@ const DocumentManager = ({
 
         // Show notification for manual sync with results
         if (isManualSync) {
-          const { notifications } = await import('@mantine/notifications');
-          const { IconCheck, IconAlertTriangle } =
-            await import('@tabler/icons-react');
-
           if (missingCount > 0 || errorCount > 0) {
             const message = [];
             if (missingCount > 0) {
@@ -317,9 +314,6 @@ const DocumentManager = ({
 
         // Show error notification for manual sync
         if (isManualSync) {
-          const { notifications } = await import('@mantine/notifications');
-          const { IconX } = await import('@tabler/icons-react');
-
           notifications.show({
             title: 'Sync Check Failed',
             message: `Failed to check Paperless sync status: ${err.message}. Please check your Paperless connection.`,
