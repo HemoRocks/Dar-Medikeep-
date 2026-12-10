@@ -100,6 +100,9 @@ app = FastAPI(
 from app.family.session_renewal import SessionRenewalMiddleware  # noqa: E402
 
 app.add_middleware(SessionRenewalMiddleware)
+# FAMILY: gzip JSON and web assets (outermost, so it sees final bodies)
+from app.family.compression import add_compression  # noqa: E402
+
 app.add_middleware(RequestIDMiddleware)
 app.add_middleware(RequestLoggingMiddleware)
 app.add_middleware(ActivityTrackingMiddleware)
@@ -125,6 +128,7 @@ app.add_middleware(
         "X-Error-Code",
     ],
 )
+add_compression(app)  # FAMILY
 
 # Setup comprehensive error handling system
 setup_error_handling(app)
