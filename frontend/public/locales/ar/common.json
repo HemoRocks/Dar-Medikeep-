@@ -974,7 +974,8 @@
       "injuries": "إصابات",
       "symptoms": "أعراض",
       "conditions": "حالات مرضية",
-      "equipment": "معدات طبية"
+      "equipment": "معدات طبية",
+      "imagingStudies": "دراسات تصوير"
     },
     "records": {
       "visit": "هذه الزيارة",
@@ -984,7 +985,8 @@
       "condition": "هذه الحالة",
       "treatment": "هذا العلاج",
       "injury": "هذه الإصابة",
-      "symptom": "هذا العرَض"
+      "symptom": "هذا العرَض",
+      "imagingStudy": "دراسة التصوير هذه"
     }
   },
   "recordRelationships": {

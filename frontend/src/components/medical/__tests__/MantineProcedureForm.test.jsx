@@ -9,12 +9,7 @@ import '@testing-library/jest-dom';
 import MantineProcedureForm from '../MantineProcedureForm';
 
 vi.mock('../practitioners/PractitionerSelectWithCreate', () => ({
-  default: ({
-    value,
-    onChange,
-    label,
-    placeholder,
-  }) => (
+  default: ({ value, onChange, label, placeholder }) => (
     <div data-testid="practitioner-select-with-create">
       <label htmlFor="mock-practitioner-select">{label}</label>
       <select
@@ -305,7 +300,17 @@ describe('MantineProcedureForm', () => {
 
   describe('Form Submission', () => {
     test('calls onSubmit when form is submitted', () => {
-      render(<MantineProcedureForm {...defaultProps} />);
+      // Required fields must hold a value, or the form stops the save
+      render(
+        <MantineProcedureForm
+          {...defaultProps}
+          formData={{
+            ...defaultProps.formData,
+            procedure_name: 'Appendectomy',
+            procedure_date: '2024-01-15',
+          }}
+        />
+      );
 
       const form = document.querySelector('form');
       fireEvent.submit(form);
@@ -314,7 +319,17 @@ describe('MantineProcedureForm', () => {
     });
 
     test('prevents default form submission', () => {
-      render(<MantineProcedureForm {...defaultProps} />);
+      // Required fields must hold a value, or the form stops the save
+      render(
+        <MantineProcedureForm
+          {...defaultProps}
+          formData={{
+            ...defaultProps.formData,
+            procedure_name: 'Appendectomy',
+            procedure_date: '2024-01-15',
+          }}
+        />
+      );
 
       const form = document.querySelector('form');
       fireEvent.submit(form);

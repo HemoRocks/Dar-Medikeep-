@@ -261,7 +261,17 @@ describe('MantineAllergyForm', () => {
 
   describe('Form Submission', () => {
     test('calls onSubmit when form is submitted', () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      // Required fields must hold a value, or the form stops the save
+      render(
+        <MantineAllergyForm
+          {...defaultProps}
+          formData={{
+            ...defaultProps.formData,
+            allergen: 'Penicillin',
+            severity: 'severe',
+          }}
+        />
+      );
 
       // Submit via the form element directly
       const form = document.querySelector('form');
@@ -283,7 +293,17 @@ describe('MantineAllergyForm', () => {
     });
 
     test('prevents default form submission', async () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      // Required fields must hold a value, or the form stops the save
+      render(
+        <MantineAllergyForm
+          {...defaultProps}
+          formData={{
+            ...defaultProps.formData,
+            allergen: 'Penicillin',
+            severity: 'severe',
+          }}
+        />
+      );
 
       // BaseMedicalForm renders a <form> element
       const form = document.querySelector('form');
@@ -646,7 +666,17 @@ describe('MantineAllergyForm', () => {
     });
 
     test('allows minimal data entry for urgent situations', () => {
-      render(<MantineAllergyForm {...defaultProps} />);
+      // Required fields must hold a value, or the form stops the save
+      render(
+        <MantineAllergyForm
+          {...defaultProps}
+          formData={{
+            ...defaultProps.formData,
+            allergen: 'Penicillin',
+            severity: 'severe',
+          }}
+        />
+      );
 
       // Only fill required fields for urgent documentation
       fireEvent.change(

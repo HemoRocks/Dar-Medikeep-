@@ -53,6 +53,8 @@ vi.mock('react-i18next', () => ({
     t: mockT,
     i18n: {
       language: 'en',
+      resolvedLanguage: 'en',
+      dir: () => 'ltr', // FAMILY: App reads the text direction for Arabic
       changeLanguage: () => Promise.resolve(),
     },
   }),

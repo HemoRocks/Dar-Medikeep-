@@ -42,7 +42,7 @@ const locales = readdirSync(LOCALES_DIR, { withFileTypes: true })
 
 describe('link panel descriptions', () => {
   it('has every locale', () => {
-    expect(locales).toHaveLength(13);
+    expect(locales).toHaveLength(14); // FAMILY: upstream 13 plus Arabic
   });
 
   it.each(locales)(
