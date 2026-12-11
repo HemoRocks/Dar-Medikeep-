@@ -1121,6 +1121,10 @@ class TestOtherPeopleInTheFile:
             {"resource": {"resourceType": resource_type, "id": resource_type}}
             for resource_type in resource_mapper_registry.supported_types()
         ]
+        # FAMILY: only lab Observations are stored, so make this one a lab result
+        for record in records:
+            if record["resource"]["resourceType"] == "Observation":
+                record["resource"]["category"] = [{"coding": [{"code": "laboratory"}]}]
         assert len(records) >= 4
         bundle = {
             "entry": [*_person(*self.JANE), *records, *_person(*self.ROBIN, records=0)]
@@ -1383,6 +1387,9 @@ class TestOtherPeopleInTheFile:
             "AllergyIntolerance": "patient",
             "MedicationStatement": "subject",
             "MedicationRequest": "subject",
+            # FAMILY: app/family/fhir_mappers.py
+            "Observation": "subject",
+            "Immunization": "patient",
         }
         for mapper_type in (
             ConditionMapper,

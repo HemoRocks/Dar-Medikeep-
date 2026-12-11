@@ -335,10 +335,13 @@ def _without(
 def _stored(resource: dict) -> bool:
     """True when the resource's type has a registered mapper, so the import would write it as a row."""
     resource_type = resource.get("resourceType")
-    return (
-        isinstance(resource_type, str)
-        and resource_mapper_registry.get_mapper(resource_type) is not None
+    mapper = (
+        resource_mapper_registry.get_mapper(resource_type)
+        if isinstance(resource_type, str)
+        else None
     )
+    # FAMILY: a mapper may take only some resources of its type (lab Observations)
+    return mapper is not None and getattr(mapper, "accepts", lambda r: True)(resource)
 
 
 def _left_out_warnings(

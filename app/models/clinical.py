@@ -67,6 +67,14 @@ class Medication(Base):
     # Weekday filter: list of 0-6 (Mon=0, Sun=6); null/empty = every day
     reminder_days = Column(JSON, nullable=True)
 
+    # Refill tracking: units on hand when last counted; daily use falls back to
+    # the reminder schedule when doses_per_day is empty
+    supply_on_hand = Column(Float, nullable=True)
+    supply_counted_on = Column(Date, nullable=True)
+    doses_per_day = Column(Float, nullable=True)
+    refill_reminder_enabled = Column(Boolean, nullable=False, default=False)
+    refill_alert_days = Column(Integer, nullable=True, default=7)
+
     # Table Relationships
     # Many-to-Many relationship with encounters (visits) through junction table
     encounter_relationships = orm_relationship(

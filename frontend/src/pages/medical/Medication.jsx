@@ -1,13 +1,8 @@
-import {
-  useState,
-  useRef,
-  useEffect,
-  useCallback,
-  useMemo,
-} from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 // FAMILY: keep the phone's medicine reminders in step
 import useReminderResync from '../../family/native/useReminderResync';
+import TodayDoses from '../../family/doses/TodayDoses'; // FAMILY: today's doses, missed-dose alerts
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { notifications } from '@mantine/notifications';
@@ -54,9 +49,7 @@ import { withResponsive } from '../../hoc/withResponsive';
 import { useResponsive } from '../../hooks/useResponsive';
 import { usePersistedViewMode } from '../../hooks/usePersistedViewMode';
 import { usePagination } from '../../hooks/usePagination';
-import {
-  MEDICATION_TYPES,
-} from '../../constants/medicationTypes';
+import { MEDICATION_TYPES } from '../../constants/medicationTypes';
 import { useFormSubmissionWithUploads } from '../../hooks/useFormSubmissionWithUploads';
 import logger from '../../services/logger';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
@@ -312,41 +305,49 @@ const Medication = () => {
     }
   }, [isBlocking, editingMedication, refreshFileCount, refreshData]);
 
-  const handleEditMedication = useCallback(medication => {
-    resetSubmission();
-    setFormError(null);
-    setFormData({
-      medication_name: medication.medication_name || '',
-      alternative_name: medication.alternative_name || '',
-      medication_type: medication.medication_type || 'prescription',
-      dosage: medication.dosage || '',
-      frequency: medication.frequency || '',
-      route: medication.route || '',
-      indication: medication.indication || '',
-      effective_period_start: medication.effective_period_start || '',
-      effective_period_end: medication.effective_period_end || '',
-      status: medication.status || 'active',
-      practitioner_id: medication.practitioner_id
-        ? String(medication.practitioner_id)
-        : null,
-      pharmacy_id: medication.pharmacy_id
-        ? String(medication.pharmacy_id)
-        : null,
-      notes: medication.notes || '',
-      side_effects: medication.side_effects || '',
-      tags: medication.tags || [],
-      reminder_enabled: Boolean(medication.reminder_enabled),
-      reminder_times: Array.isArray(medication.reminder_times)
-        ? medication.reminder_times
-        : [],
-      reminder_days: Array.isArray(medication.reminder_days)
-        ? medication.reminder_days
-        : null,
-      reminder_message: medication.reminder_message || '',
-    });
-    setEditingMedication(medication);
-    setShowAddForm(true);
-  }, [resetSubmission, setFormError]);
+  const handleEditMedication = useCallback(
+    medication => {
+      resetSubmission();
+      setFormError(null);
+      setFormData({
+        medication_name: medication.medication_name || '',
+        alternative_name: medication.alternative_name || '',
+        medication_type: medication.medication_type || 'prescription',
+        dosage: medication.dosage || '',
+        frequency: medication.frequency || '',
+        route: medication.route || '',
+        indication: medication.indication || '',
+        effective_period_start: medication.effective_period_start || '',
+        effective_period_end: medication.effective_period_end || '',
+        status: medication.status || 'active',
+        practitioner_id: medication.practitioner_id
+          ? String(medication.practitioner_id)
+          : null,
+        pharmacy_id: medication.pharmacy_id
+          ? String(medication.pharmacy_id)
+          : null,
+        notes: medication.notes || '',
+        side_effects: medication.side_effects || '',
+        tags: medication.tags || [],
+        reminder_enabled: Boolean(medication.reminder_enabled),
+        reminder_times: Array.isArray(medication.reminder_times)
+          ? medication.reminder_times
+          : [],
+        reminder_days: Array.isArray(medication.reminder_days)
+          ? medication.reminder_days
+          : null,
+        reminder_message: medication.reminder_message || '',
+        supply_on_hand: medication.supply_on_hand ?? '',
+        supply_counted_on: medication.supply_counted_on || '',
+        doses_per_day: medication.doses_per_day ?? '',
+        refill_reminder_enabled: Boolean(medication.refill_reminder_enabled),
+        refill_alert_days: medication.refill_alert_days ?? 7,
+      });
+      setEditingMedication(medication);
+      setShowAddForm(true);
+    },
+    [resetSubmission, setFormError]
+  );
 
   const handleDeleteMedication = async medicationId => {
     const success = await deleteItem(medicationId);
@@ -541,6 +542,13 @@ const Medication = () => {
           error={error}
           successMessage={successMessage}
           onClearError={clearError}
+        />
+
+        {/* FAMILY: today's doses and missed-dose alerts */}
+        <TodayDoses
+          patient={currentPatient}
+          canEdit={!isViewOnly}
+          medications={medications}
         />
 
         <MedicalPageActions

@@ -380,6 +380,13 @@ async def startup_event():
     except Exception as e:
         logger.warning(f"Could not initialize visit reminder scheduler: {e}")
 
+    try:  # FAMILY: missed-dose caregiver alerts
+        from app.family.missed_doses import MissedDoseSchedulerService
+
+        await MissedDoseSchedulerService.get_instance().start()
+    except Exception as e:
+        logger.warning(f"Could not initialize missed dose scheduler: {e}")
+
     try:
         from app.services.data_retention_scheduler import (
             DataRetentionSchedulerService,

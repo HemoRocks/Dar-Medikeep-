@@ -1111,6 +1111,39 @@
       },
       "viewNone": "لم تُضبط تذكيرات"
     },
+    "refill": {
+      "title": "إعادة التعبئة",
+      "enabled": {
+        "label": "ذكّرني بإعادة صرف الدواء",
+        "description": "يصلك إشعار كل صباح عندما تقل الكمية عن حد التنبيه"
+      },
+      "onHand": {
+        "label": "الكمية المتوفرة الآن",
+        "description": "حبوب أو جرعات أو وحدات. تغييرها يبدأ العد من اليوم"
+      },
+      "perDay": {
+        "label": "الاستخدام اليومي",
+        "description": "اتركه فارغًا لاستخدام أوقات التذكير"
+      },
+      "alertDays": {
+        "label": "نبّهني عند بقاء (أيام)",
+        "description": "عدد الأيام المتبقية الذي يبدأ عنده تذكير إعادة الصرف"
+      },
+      "needsCount": "أدخل الكمية المتوفرة الآن والاستخدام اليومي (أو أوقات التذكير) لمعرفة المدة التي تكفيها.",
+      "badgeOut": "نفد، أعد الصرف الآن",
+      "estimate_zero": "لا يوجد ما يكفي ليوم كامل.",
+      "estimate_one": "تبقى نحو {{remaining}}، تكفي ليوم واحد (حتى {{date}}).",
+      "estimate_two": "تبقى نحو {{remaining}}، تكفي ليومين (حتى {{date}}).",
+      "estimate_few": "تبقى نحو {{remaining}}، تكفي {{count}} أيام (حتى {{date}}).",
+      "estimate_many": "تبقى نحو {{remaining}}، تكفي {{count}} يومًا (حتى {{date}}).",
+      "estimate_other": "تبقى نحو {{remaining}}، تكفي {{count}} يوم (حتى {{date}}).",
+      "badgeDaysLeft_zero": "لا أيام متبقية",
+      "badgeDaysLeft_one": "يوم واحد متبقٍ",
+      "badgeDaysLeft_two": "يومان متبقيان",
+      "badgeDaysLeft_few": "{{count}} أيام متبقية",
+      "badgeDaysLeft_many": "{{count}} يومًا متبقيًا",
+      "badgeDaysLeft_other": "{{count}} يوم متبقٍ"
+    },
     "route": {
       "description": "طريقة إعطاء الدواء",
       "label": "طريقة الإعطاء",

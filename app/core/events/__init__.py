@@ -23,6 +23,7 @@ from app.services.notification_templates import (
     mcp_access_reset_template,
     mcp_access_revoked_by_admin_template,
     mcp_token_created_template,
+    medication_refill_due_template,
     medication_reminder_due_template,
     password_changed_template,
     sessions_revoked_template,
@@ -177,6 +178,15 @@ def register_all_events() -> None:
     )
 
     registry.register(
+        event_type="medication_refill_due",
+        label="Refill Reminder",
+        description="Notification when a medication is running low",
+        category="medical",
+        template_fn=medication_refill_due_template,
+        is_implemented=True,
+    )
+
+    registry.register(
         event_type="visit_reminder_due",
         label="Visit Reminder",
         description="Notification ahead of an upcoming visit",
@@ -184,6 +194,11 @@ def register_all_events() -> None:
         template_fn=visit_reminder_due_template,
         is_implemented=True,
     )
+
+    # FAMILY: missed-dose caregiver alerts (app/family/missed_doses.py)
+    from app.family.missed_doses import register_events as _family_dose_events
+
+    _family_dose_events(registry)
 
 
 def setup_event_system() -> EventBus:

@@ -27,6 +27,7 @@ import {
 import { useDateFormat } from '../../../hooks/useDateFormat';
 import { useTagColors } from '../../../hooks/useTagColors';
 import StatusBadge from '../StatusBadge';
+import SupplyBadge from './SupplyBadge';
 import { ClickableTagBadge } from '../../common/ClickableTagBadge';
 import DocumentManagerWithProgress from '../../shared/DocumentManagerWithProgress';
 import MedicationTreatmentsList from './MedicationTreatmentsList';
@@ -134,6 +135,7 @@ const MedicationViewModal = ({
               </Title>
               <Group gap="xs">
                 <StatusBadge status={medication.status} />
+                <SupplyBadge medication={medication} />
                 {medication.dosage && (
                   <Badge variant="light" color="blue" size="md">
                     {medication.dosage}

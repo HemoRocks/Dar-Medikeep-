@@ -200,6 +200,9 @@ class HealthRecordImportService:
                 )
                 continue
             mapper = resource_mapper_registry.get_mapper(resource_type)
+            # FAMILY: a mapper may take only some resources of its type (lab Observations)
+            if mapper is not None and hasattr(mapper, "accepts"):
+                mapper = mapper if mapper.accepts(resource) else None
             if mapper is None:
                 plan.unsupported[resource_type] = (
                     plan.unsupported.get(resource_type, 0) + 1

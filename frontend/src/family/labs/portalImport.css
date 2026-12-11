@@ -1,0 +1,25 @@
+/* FAMILY: health record import (design: "Dar: Patterns and portal import" canvas) */
+.dar-pi { max-width: 560px; margin: 0 auto; padding: 0 20px 32px; display: flex; flex-direction: column; gap: 16px; color: var(--dar-ink); font-family: var(--dar-font-ui); }
+.dar-pi-intro { margin: 0; color: var(--dar-ink-2); font-size: 16px; }
+.dar-pi-choose, .dar-pi-primary, .dar-pi-ghost {
+  min-height: 56px; border-radius: 999px; border: 0; cursor: pointer; font: 600 18px var(--dar-font-ui);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.dar-pi-choose { background: var(--dar-surface); color: var(--dar-accent); box-shadow: inset 0 0 0 1.5px var(--dar-accent); }
+.dar-pi-primary { background: var(--dar-accent); color: var(--dar-on-accent); }
+.dar-pi-ghost { background: transparent; color: var(--dar-accent); }
+.dar-pi button:disabled { opacity: 0.55; cursor: default; }
+.dar-pi button:focus-visible, .dar-pi-row input:focus-visible { outline: 3px solid var(--dar-accent); outline-offset: 2px; }
+.dar-pi-card { background: var(--dar-surface); border: 1px solid var(--dar-line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--dar-shadow); }
+.dar-pi-file { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.dar-pi-file strong { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.dar-pi-file span { font-size: 15px; color: var(--dar-ink-2); }
+.dar-pi-row { display: flex; align-items: center; gap: 14px; min-height: 56px; border-top: 1px solid var(--dar-line); cursor: pointer; }
+.dar-pi-row input { width: 24px; height: 24px; accent-color: var(--dar-accent); }
+.dar-pi-name { flex: 1; font-size: 18px; }
+.dar-pi-count { font-size: 16px; color: var(--dar-ink-2); text-align: end; }
+.dar-pi-warn, .dar-pi-alert, .dar-pi-done { margin: 0; border-radius: 22px; padding: 16px 20px; display: flex; gap: 10px; font-size: 16px; }
+.dar-pi-warn { background: var(--dar-due-bg); color: var(--dar-due-fg); }
+.dar-pi-warn svg { flex: none; margin-top: 2px; }
+.dar-pi-alert { background: var(--dar-alert-bg); color: var(--dar-alert-fg); }
+.dar-pi-done { background: var(--dar-ok-bg); color: var(--dar-ok-fg); }

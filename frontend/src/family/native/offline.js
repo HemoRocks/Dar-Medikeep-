@@ -54,6 +54,8 @@ const NEVER_QUEUE = [
   '/family/device-keys',
   '/family/health-import',
   '/family/lab-import',
+  '/family/doctor-visit/report', // makes a PDF: needs the server
+  '/custom-reports/generate',
   '/upload',
   '/files',
   '/export',

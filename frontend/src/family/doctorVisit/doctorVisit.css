@@ -1,0 +1,219 @@
+/* FAMILY: Doctor visit PDF (design: Dar canvas, "Doctor visit PDF") */
+.dar-dv {
+  --dv-sky: #cfdbec;
+  --dv-rose: #f2d9d4;
+  --dv-sand: #ebdcbe;
+  --dv-sage: #d3e3d6;
+  --dv-lil: #e0d6ea;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--dar-ink);
+  font-family: var(--dar-font-ui);
+}
+
+[data-theme='dark'] .dar-dv {
+  --dv-sky: #2a3a52;
+  --dv-rose: #4a2724;
+  --dv-sand: #4b4229;
+  --dv-sage: #2b4132;
+  --dv-lil: #3a3250;
+}
+
+.dar-dv-title {
+  margin: 0;
+  font-family: var(--dar-font-display);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+[dir='rtl'] .dar-dv-title {
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.dar-dv-sub {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  color: var(--dar-ink-2);
+  line-height: 1.4;
+}
+
+.dar-dv header .dar-dv-sub + .dar-dv-title + .dar-dv-sub {
+  margin-top: 6px;
+}
+
+.dar-dv-label {
+  margin: 0;
+  font-family: var(--dar-font-ui);
+  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dar-ink-2);
+}
+
+[dir='rtl'] .dar-dv-label {
+  letter-spacing: 0;
+}
+
+.dar-dv-seg {
+  display: flex;
+  background: var(--dar-chip);
+  border-radius: var(--dar-r-pill);
+  padding: 4px;
+}
+
+.dar-dv-seg button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--dar-r-pill);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dar-ink-2);
+  cursor: pointer;
+}
+
+.dar-dv-seg button[aria-pressed='true'] {
+  background: var(--dar-surface);
+  color: var(--dar-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.dar-dv-card {
+  background: var(--dar-surface);
+  border: 1px solid var(--dar-line);
+  border-radius: var(--dar-radius-card, 20px);
+  box-shadow: var(--dar-shadow);
+  padding: 4px 0;
+}
+
+.dar-dv-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--dar-line);
+  cursor: pointer;
+}
+
+.dar-dv-row:first-child {
+  border-top: 0;
+}
+
+.dar-dv-row:hover {
+  background: var(--dar-accent-soft);
+}
+
+.dar-dv-row[data-empty] .dar-dv-strong {
+  color: var(--dar-ink-2);
+}
+
+.dar-dv-row input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--dar-accent);
+}
+
+.dar-dv-row:focus-within {
+  outline: 2px solid var(--dar-accent);
+  outline-offset: -2px;
+}
+
+.dar-dv-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--dar-r-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--dar-ink);
+}
+
+.dar-dv-icon[data-tone='sky'] { background: var(--dv-sky); }
+.dar-dv-icon[data-tone='rose'] { background: var(--dv-rose); }
+.dar-dv-icon[data-tone='sand'] { background: var(--dv-sand); }
+.dar-dv-icon[data-tone='sage'] { background: var(--dv-sage); }
+.dar-dv-icon[data-tone='lil'] { background: var(--dv-lil); }
+
+.dar-dv-grow {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.dar-dv-strong {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.dar-dv-btn {
+  min-height: var(--dar-tap, 56px);
+  width: 100%;
+  border: 0;
+  border-radius: var(--dar-r-pill);
+  background: var(--dar-accent);
+  color: var(--dar-on-accent);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dar-dv-btn[data-variant='secondary'] {
+  background: transparent;
+  color: var(--dar-accent);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+}
+
+.dar-dv-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.dar-dv-btn:focus-visible,
+.dar-dv-seg button:focus-visible {
+  outline: 2px solid var(--dar-accent);
+  outline-offset: 2px;
+}
+
+.dar-dv-center {
+  text-align: center;
+}
+
+.dar-dv-msg {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--dar-r-sm);
+  font-size: 16px;
+  text-align: center;
+}
+
+.dar-dv-msg[data-tone='ok'] {
+  background: var(--dar-ok-bg);
+  color: var(--dar-ok-fg);
+}
+
+.dar-dv-msg[data-tone='alert'] {
+  background: var(--dar-alert-bg);
+  color: var(--dar-alert-fg);
+}
