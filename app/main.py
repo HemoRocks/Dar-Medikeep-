@@ -62,6 +62,13 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             logger.warning(f"Error shutting down visit reminder scheduler: {e}")
 
+        try:  # FAMILY: missed-dose caregiver alerts
+            from app.family.missed_doses import MissedDoseSchedulerService
+
+            await MissedDoseSchedulerService.get_instance().shutdown()
+        except Exception as e:
+            logger.warning(f"Error shutting down missed dose scheduler: {e}")
+
         try:
             from app.services.data_retention_scheduler import (
                 DataRetentionSchedulerService,

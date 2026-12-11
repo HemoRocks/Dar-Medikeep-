@@ -185,6 +185,11 @@ def register_all_events() -> None:
         is_implemented=True,
     )
 
+    # FAMILY: missed-dose caregiver alerts (app/family/missed_doses.py)
+    from app.family.missed_doses import register_events as _family_dose_events
+
+    _family_dose_events(registry)
+
 
 def setup_event_system() -> EventBus:
     """

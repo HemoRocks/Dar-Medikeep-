@@ -85,6 +85,7 @@ class EventType(str, Enum):
     # Medical events
     MEDICATION_REMINDER_DUE = "medication_reminder_due"
     VISIT_REMINDER_DUE = "visit_reminder_due"
+    MEDICATION_DOSE_MISSED = "medication_dose_missed"  # FAMILY: caregiver alerts
 
 
 class NotificationStatus(str, Enum):
