@@ -263,3 +263,16 @@ api_router.include_router(
 from app.family import doses as family_doses  # noqa: E402
 
 api_router.include_router(family_doses.router, prefix="/family/doses", tags=["family"])
+# FAMILY: what moves with what, per person (app/family/correlations.py)
+from app.family import correlations as family_correlations  # noqa: E402
+
+api_router.include_router(
+    family_correlations.router, prefix="/family/correlations", tags=["family"]
+)
+
+# FAMILY: one-tap doctor visit summary PDF (app/family/doctor_visit.py)
+from app.family import doctor_visit as family_doctor_visit  # noqa: E402
+
+api_router.include_router(
+    family_doctor_visit.router, prefix="/family/doctor-visit", tags=["family"]
+)

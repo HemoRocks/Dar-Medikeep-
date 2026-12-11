@@ -6,8 +6,10 @@
  * /family/health-import/connect for the family member this phone belongs
  * to. The server drops readings it already has, so sending twice is safe.
  *
- * It runs by itself when the app opens or comes back, at most once an hour,
- * once the person has said yes on the Sync page.
+ * It runs by itself when the app opens or comes back, and every 15 minutes
+ * while it is open, once the person has said yes on the Sync page. Each run
+ * asks Health Connect what changed (per-kind changes tokens) and reads only
+ * that; deletions on the phone are sent too.
  */
 import { registerPlugin } from '@capacitor/core';
 import { isNativeApp } from './platform';
@@ -46,7 +48,8 @@ const KEY = 'dar.health';
 // the first import asks for everything; Health Connect gives all of it when
 // "past data" is allowed, otherwise only 30 days before Dar was first allowed
 const EVERYTHING = '2000-01-01T00:00:00Z';
-const EVERY_MS = 60 * 60 * 1000;
+// asking Health Connect for changes is cheap, so check often
+const EVERY_MS = 15 * 60 * 1000;
 
 export function healthSettings() {
   let saved = {};
@@ -89,79 +92,200 @@ export const installHealthConnect = () => DarHealth.install();
 
 let running = null;
 
+const DAY_MS = 24 * 3600 * 1000;
+
+function startOfLocalDay(iso) {
+  const d = new Date(iso);
+  d.setHours(0, 0, 0, 0);
+  return d.toISOString();
+}
+
 /**
- * Reads new readings and sends them. Returns {saved, skipped, read} or
+ * Decides what to read for each kind. `changes` is what DarHealth.changes()
+ * returned, or null when this phone's app is too old to have it.
+ *  - a kind never imported for this person, or a full re-read: everything
+ *  - Health Connect listed changes: from the start of the earliest changed
+ *    day (daily totals and averages are rebuilt for the whole day)
+ *  - no changes: nothing to read
+ *  - no token yet or an expired one: a day before this kind was last read
+ * Returns {groups: {sinceIso: [kinds]}, deleted: [record ids]}.
+ */
+export function planReads({ kinds, seen, full, lastUntil, kindRead = {}, changes }) {
+  const everything = new Date(EVERYTHING).toISOString();
+  const groups = {};
+  const deleted = [];
+  const fallback = kind => {
+    const last = kindRead[kind] || lastUntil;
+    return last ? new Date(new Date(last).getTime() - DAY_MS).toISOString() : everything;
+  };
+  for (const kind of kinds) {
+    let since;
+    if (full || !lastUntil || !seen.includes(kind)) {
+      since = everything;
+    } else if (!changes) {
+      since = fallback(kind);
+    } else {
+      const c = changes.kinds?.[kind];
+      if (!c) continue; // not allowed in Health Connect
+      if (c.deleted?.length) deleted.push(...c.deleted);
+      if (c.status === 'ok') {
+        if (!c.since) continue;
+        since = startOfLocalDay(c.since);
+      } else {
+        since = fallback(kind);
+      }
+    }
+    (groups[since] = groups[since] || []).push(kind);
+  }
+  return { groups, deleted };
+}
+
+async function upload(patientId, records, deleted) {
+  let saved = 0;
+  let skipped = 0;
+  let removed = 0;
+  for (let start = 0; start === 0 || start < records.length; start += 5000) {
+    const chunk = records.slice(start, start + 5000);
+    const gone = start === 0 ? deleted : [];
+    if (!chunk.length && !gone.length) break;
+    // eslint-disable-next-line no-await-in-loop -- one chunk at a time
+    const response = await fetch('/api/v1/family/health-import/connect', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ patient_id: patientId, records: chunk, deleted: gone }),
+    });
+    if (!response.ok) throw new Error(`server_${response.status}`);
+    // eslint-disable-next-line no-await-in-loop
+    const out = await response.json();
+    saved += out.saved || 0;
+    skipped += out.skipped || 0;
+    removed += out.deleted || 0;
+  }
+  return { saved, skipped, removed };
+}
+
+const tokenKind = key => key.split(':')[0];
+
+/**
+ * Reads what changed and sends it. Returns {saved, skipped, read, ...} or
  * throws. `full` reads the whole first period again (the server skips
- * repeats).
+ * repeats by record id).
+ *
+ * Each group of kinds is uploaded, then its tokens and read times are kept
+ * at once, so a sync cut off half way goes on from where it stopped.
  */
 export function importHealth({ full = false } = {}) {
   if (running) return running;
   running = (async () => {
     const settings = healthSettings();
-    if (!settings.patientId) throw new Error('no_person');
-    const lastUntil = settings.until?.[settings.patientId];
-    const since =
-      !full && lastUntil
-        ? new Date(new Date(lastUntil).getTime() - 24 * 3600 * 1000) // a day back, for late syncs
-        : new Date(EVERYTHING);
-    // a kind never imported for this person gets its whole history
-    const seen = settings.seenKinds?.[settings.patientId] || (lastUntil ? DEFAULT_KINDS.slice(0, 4) : []);
-    const fresh = since.toISOString() === new Date(EVERYTHING).toISOString()
-      ? []
-      : settings.kinds.filter(k => !seen.includes(k));
-    const known = settings.kinds.filter(k => !fresh.includes(k));
-    const result = known.length
-      ? await DarHealth.read({ since: since.toISOString(), kinds: known })
-      : { records: [], until: new Date().toISOString() };
-    if (fresh.length) {
-      const more = await DarHealth.read({ since: EVERYTHING, kinds: fresh });
-      result.records = [...(result.records || []), ...(more?.records || [])];
-      result.skipped = [...(result.skipped || []), ...(more?.skipped || [])];
+    const pid = settings.patientId;
+    if (!pid) throw new Error('no_person');
+    const lastUntil = settings.until?.[pid];
+    const seen = settings.seenKinds?.[pid] || (lastUntil ? DEFAULT_KINDS.slice(0, 4) : []);
+    const oldTokens = settings.tokens?.[pid] || {};
+    let changes = null;
+    try {
+      changes = await DarHealth.changes({ kinds: settings.kinds, tokens: full ? {} : oldTokens });
+    } catch {
+      changes = null; // an older app: read by time as before
     }
-    const records = result?.records || [];
+    const { groups, deleted } = planReads({
+      kinds: settings.kinds,
+      seen,
+      full,
+      lastUntil,
+      kindRead: settings.kindRead?.[pid],
+      changes,
+    });
+
+    let state = healthSettings();
+    const keep = (doneKinds, until) => {
+      state = healthSettings();
+      const done = new Set(doneKinds);
+      const tokens = { ...(state.tokens?.[pid] || {}) };
+      for (const [key, value] of Object.entries(changes?.tokens || {})) {
+        if (done.has(tokenKind(key))) tokens[key] = value;
+      }
+      const kindRead = { ...(state.kindRead?.[pid] || {}) };
+      if (until) doneKinds.forEach(k => { kindRead[k] = until; });
+      saveHealthSettings({
+        tokens: { ...(state.tokens || {}), [pid]: tokens },
+        kindRead: { ...(state.kindRead || {}), [pid]: kindRead },
+      });
+    };
+
+    const byType = {};
+    const skippedKinds = new Set();
+    let read = 0;
     let saved = 0;
     let skipped = 0;
-    const byType = {};
+    let removed = 0;
     let first = null;
     let last = null;
-    for (const r of records) {
-      byType[r.type] = (byType[r.type] || 0) + 1;
-      if (!first || r.time < first) first = r.time;
-      if (!last || r.time > last) last = r.time;
+    let until = null;
+    let pendingDeleted = deleted;
+    const readKinds = new Set(Object.values(groups).flat());
+
+    // kinds with nothing new: only deletions to send, then keep their tokens
+    if (pendingDeleted.length && !readKinds.size) {
+      const out = await upload(pid, [], pendingDeleted);
+      removed += out.removed;
+      pendingDeleted = [];
     }
-    for (let start = 0; start < Math.max(records.length, 1); start += 5000) {
-      const chunk = records.slice(start, start + 5000);
-      if (!chunk.length) break;
-      const response = await fetch('/api/v1/family/health-import/connect', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ patient_id: settings.patientId, records: chunk }),
-      });
-      if (!response.ok) throw new Error(`server_${response.status}`);
-      const out = await response.json();
-      saved += out.saved || 0;
-      skipped += out.skipped || 0;
+    if (!pendingDeleted.length) keep(settings.kinds.filter(k => !readKinds.has(k)));
+
+    for (const [since, kinds] of Object.entries(groups)) {
+      // eslint-disable-next-line no-await-in-loop -- Health Connect reads one at a time
+      const result = await DarHealth.read({ since, kinds });
+      const records = result?.records || [];
+      (result?.skipped || []).forEach(k => skippedKinds.add(k));
+      for (const r of records) {
+        byType[r.type] = (byType[r.type] || 0) + 1;
+        if (!first || r.time < first) first = r.time;
+        if (!last || r.time > last) last = r.time;
+      }
+      // eslint-disable-next-line no-await-in-loop
+      const out = await upload(pid, records, pendingDeleted);
+      if (pendingDeleted.length) {
+        pendingDeleted = [];
+        keep(settings.kinds.filter(k => !readKinds.has(k)));
+      }
+      read += records.length;
+      saved += out.saved;
+      skipped += out.skipped;
+      removed += out.removed;
+      until = result?.until || new Date().toISOString();
+      keep(kinds.filter(k => !skippedKinds.has(k)), until);
     }
-    const until = { ...(settings.until || {}), [settings.patientId]: result?.until || new Date().toISOString() };
-    // only kinds Health Connect let us read count as imported
-    const skippedKinds = new Set(result?.skipped || []);
+
+    state = healthSettings();
     const seenKinds = {
-      ...(settings.seenKinds || {}),
-      [settings.patientId]: [...new Set([...seen, ...settings.kinds.filter(k => !skippedKinds.has(k))])],
+      ...(state.seenKinds || {}),
+      [pid]: [...new Set([...seen, ...[...readKinds].filter(k => !skippedKinds.has(k))])],
     };
     const summary = {
-      read: records.length,
+      read,
       saved,
       skipped,
+      removed,
       byType,
       first,
       last,
-      since: since.toISOString(),
+      incremental: Boolean(changes),
       full: !lastUntil || full,
     };
-    saveHealthSettings({ until, seenKinds, lastRun: Date.now(), lastSaved: saved, lastError: null, lastResult: summary });
-    if (saved) window.dispatchEvent(new CustomEvent('dar:synced'));
+    saveHealthSettings({
+      until: { ...(state.until || {}), [pid]: until || new Date().toISOString() },
+      seenKinds,
+      lastRun: Date.now(),
+      lastSaved: saved,
+      lastError: null,
+      lastResult: summary,
+    });
+    if (saved || removed) {
+      window.dispatchEvent(new CustomEvent('dar:synced', { detail: { saved, removed, source: 'health' } }));
+    }
     return summary;
   })();
   running.catch(error => {

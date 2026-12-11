@@ -8,10 +8,11 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ActionIcon,
+  Anchor,
   Alert,
   Badge,
   Button,
@@ -341,7 +342,13 @@ export default function LabImport({ forVitals = false }) {
             error?.errorCode === 'PDF_PASSWORD_REQUIRED' ||
             error?.errorCode === 'PDF_PASSWORD_WRONG'
               ? t('family:labs.lockedSkipped')
-              : t('family:labs.readFailed'),
+              : error?.errorCode === 'FILE_TOO_LARGE'
+                ? t('family:labs.tooBig', { mb: 25 })
+                : error?.errorCode === 'NOT_A_PDF'
+                  ? t('family:labs.notPdf')
+                  : error?.status >= 500
+                    ? t('family:labs.readFailedServer')
+                    : t('family:labs.readFailed'),
         });
       }
     },
@@ -496,6 +503,12 @@ export default function LabImport({ forVitals = false }) {
             forVitals ? 'family:vitalsImport.intro' : 'family:labs.importIntro'
           )}
         </Text>
+
+        {!forVitals && (
+          <Anchor component={Link} to="/lab-results/import/records" fw={600}>
+            {t('family:portalImport.link')}
+          </Anchor>
+        )}
 
         <Select
           label={t(

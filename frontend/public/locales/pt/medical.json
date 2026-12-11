@@ -1087,6 +1087,31 @@
       },
       "viewNone": "Nenhum lembrete configurado"
     },
+    "refill": {
+      "title": "Refills",
+      "enabled": {
+        "label": "Remind me to refill",
+        "description": "Get a notification each morning once the supply drops to the alert level"
+      },
+      "onHand": {
+        "label": "How many you have now",
+        "description": "Pills, doses or units. Changing it restarts the count from today"
+      },
+      "perDay": {
+        "label": "Used per day",
+        "description": "Leave empty to use the reminder times"
+      },
+      "alertDays": {
+        "label": "Alert when days left",
+        "description": "Days of supply left when the refill reminder starts"
+      },
+      "estimate_one": "About {{remaining}} left, enough for {{count}} day (until {{date}}).",
+      "estimate_other": "About {{remaining}} left, enough for {{count}} days (until {{date}}).",
+      "needsCount": "Enter how many you have now and a daily amount (or reminder times) to see how long it lasts.",
+      "badgeDaysLeft_one": "{{count}} day left",
+      "badgeDaysLeft_other": "{{count}} days left",
+      "badgeOut": "Out, refill now"
+    },
     "route": {
       "description": "Como o medicamento é administrado",
       "label": "Via de Administração",
