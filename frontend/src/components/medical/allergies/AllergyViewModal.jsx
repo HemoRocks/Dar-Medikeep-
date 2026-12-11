@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Tabs,
   Stack,
   Group,
@@ -31,6 +30,7 @@ import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import logger from '../../../services/logger';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const AllergyViewModal = ({
   isOpen,
@@ -148,7 +148,7 @@ const AllergyViewModal = ({
     const medication = getMedicationDetails(allergy.medication_id);
 
     return (
-      <Modal
+      <DetailModal
         opened={isOpen}
         onClose={onClose}
         title={t('allergies.modal.title', 'Allergy Details')}
@@ -432,7 +432,7 @@ const AllergyViewModal = ({
             disableEditTooltip={disableEditTooltip}
           />
         </Stack>
-      </Modal>
+      </DetailModal>
     );
   } catch (error) {
     handleError(error);

@@ -6,7 +6,6 @@ import {
   Badge,
   Box,
   Group,
-  Modal,
   SimpleGrid,
   Skeleton,
   Stack,
@@ -42,6 +41,7 @@ import type {
   ImagingStudy,
   LinkOption,
 } from '../../../types/imaging';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 interface ImagingStudyViewModalProps {
   isOpen: boolean;
@@ -186,7 +186,7 @@ const ImagingStudyViewModal = ({
   ];
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('view.title', 'Imaging Study Details')}
@@ -375,7 +375,7 @@ const ImagingStudyViewModal = ({
           <OpenViewerButton studyId={study.id} variant="light" />
         </ViewModalFooter>
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

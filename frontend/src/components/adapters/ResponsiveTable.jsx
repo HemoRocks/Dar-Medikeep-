@@ -1,11 +1,4 @@
-import {
-  memo,
-  useMemo,
-  useCallback,
-  useState,
-  useEffect,
-  useRef,
-} from 'react';
+import { memo, useMemo, useCallback, useState, useEffect, useRef } from 'react';
 import {
   Table as MantineTable,
   ScrollArea,
@@ -34,6 +27,7 @@ import { useResponsive } from '../../hooks/useResponsive';
 import { TableLayoutStrategy } from '../../strategies/TableLayoutStrategy';
 import logger from '../../services/logger';
 import { getColumnKey, getColumnDisplayName } from '../../utils/columnHelpers';
+import RowContextMenu from '../../family/RowContextMenu'; // FAMILY (G4)
 
 /**
  * ResponsiveTable Component
@@ -138,6 +132,43 @@ export const ResponsiveTable = memo(
     const { breakpoint, deviceType, isMobile } = useResponsive();
     const { t } = useTranslation(['common', 'shared']);
     const hasActions = Boolean(onView || onEdit || onDelete);
+
+    // FAMILY (G4): right-click / Shift+F10 menu, and a click on the row opens
+    // the record when the page has no row click of its own.
+    const [rowMenu, setRowMenu] = useState(null);
+    const closeRowMenu = useCallback(() => setRowMenu(null), []);
+    const rowOpensView = Boolean(onView && !onRowClick && !selectable);
+    const openRowMenu = useCallback(
+      (row, event) => {
+        if (!hasActions) return;
+        event.preventDefault();
+        let x = event.clientX;
+        let y = event.clientY;
+        if (!x && !y) {
+          const box = event.currentTarget.getBoundingClientRect();
+          x = box.left + 24;
+          y = box.bottom;
+        }
+        setRowMenu({ row, at: { x, y } });
+      },
+      [hasActions]
+    );
+    const rowMenuItems = rowMenu
+      ? [
+          onView && { id: 'view', onSelect: () => onView(rowMenu.row) },
+          onEdit && {
+            id: 'edit',
+            disabled: disableEdit,
+            onSelect: () => onEdit(rowMenu.row),
+          },
+          onDelete &&
+            rowMenu.row.id != null && {
+              id: 'delete',
+              disabled: disableDelete,
+              onSelect: () => onDelete(rowMenu.row.id),
+            },
+        ].filter(Boolean)
+      : [];
 
     // Coerce null to [] — the default param only fires for undefined, not null,
     // so an API returning null would otherwise crash at data.length below.
@@ -389,13 +420,15 @@ export const ResponsiveTable = memo(
 
         if (onRowClick) {
           onRowClick(row, index, event);
+        } else if (rowOpensView) {
+          onView(row);
         }
 
         if (selectable && onRowSelect) {
           onRowSelect(row, !selectedRows.includes(row.id || index));
         }
       },
-      [onRowClick, selectable, onRowSelect, selectedRows]
+      [onRowClick, selectable, onRowSelect, selectedRows, rowOpensView, onView]
     );
 
     // Handle pagination
@@ -610,18 +643,36 @@ export const ResponsiveTable = memo(
                     ? event => onRowDoubleClick(row, index, event)
                     : undefined
                 }
+                onContextMenu={
+                  hasActions ? event => openRowMenu(row, event) : undefined
+                }
                 onKeyDown={event => {
+                  if (event.target !== event.currentTarget) return;
                   if (
                     (event.key === 'Enter' || event.key === ' ') &&
-                    (onRowClick || selectable)
+                    (onRowClick || selectable || rowOpensView)
                   ) {
                     event.preventDefault();
                     handleRowClick(row, index, event);
+                  } else if (
+                    hasActions &&
+                    (event.key === 'ContextMenu' ||
+                      (event.key === 'F10' && event.shiftKey))
+                  ) {
+                    openRowMenu(row, event);
                   }
                 }}
-                tabIndex={onRowClick || selectable ? 0 : undefined}
+                tabIndex={
+                  onRowClick || selectable || rowOpensView || hasActions
+                    ? 0
+                    : undefined
+                }
+                className={rowOpensView ? 'dar-row-opens' : undefined}
                 style={{
-                  cursor: onRowClick || selectable ? 'pointer' : 'default',
+                  cursor:
+                    onRowClick || selectable || rowOpensView
+                      ? 'pointer'
+                      : 'default',
                   backgroundColor: isSelected
                     ? 'var(--mantine-color-blue-light)'
                     : undefined,
@@ -681,6 +732,8 @@ export const ResponsiveTable = memo(
       renderActionButtons,
       formatters,
       medicalContext,
+      openRowMenu,
+      rowOpensView,
     ]);
 
     // Render card layout for mobile
@@ -1106,6 +1159,11 @@ export const ResponsiveTable = memo(
       <Box className={className}>
         {wrappedContent}
         {renderPagination()}
+        <RowContextMenu
+          at={rowMenu?.at}
+          items={rowMenuItems}
+          onClose={closeRowMenu}
+        />
       </Box>
     );
   }

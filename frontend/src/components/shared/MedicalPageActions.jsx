@@ -106,6 +106,7 @@ function MedicalPageActions({
                 leftSection={primaryAction.leftSection}
                 onClick={primaryAction.onClick}
                 disabled={primaryAction.disabled}
+                data-shortcut="new"
               >
                 {primaryAction.label}
               </Button>

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Tabs,
   Stack,
   Group,
@@ -29,6 +28,7 @@ import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const ConditionViewModal = ({
   isOpen,
@@ -126,7 +126,7 @@ const ConditionViewModal = ({
   };
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('conditions.modal.title', 'Condition Details')}
@@ -509,7 +509,7 @@ const ConditionViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

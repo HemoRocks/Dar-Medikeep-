@@ -124,6 +124,7 @@ const GlobalSearch = ({
       {...props}
     >
       <TextInput
+        data-shortcut="search"
         placeholder={placeholder}
         leftSection={<IconSearch size={16} />}
         value={query}

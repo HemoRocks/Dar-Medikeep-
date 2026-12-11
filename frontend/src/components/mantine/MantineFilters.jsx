@@ -258,6 +258,7 @@ const MantineFilters = ({
             {/* Always visible search - most commonly used */}
             {showSearch && (
               <TextInput
+                data-shortcut="search-page"
                 placeholder={t(searchPlaceholder)}
                 value={localSearch}
                 onChange={e => handleSearchChange(e.target.value)}

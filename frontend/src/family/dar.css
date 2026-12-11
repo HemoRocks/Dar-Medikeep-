@@ -2310,3 +2310,103 @@ body {
     ) !important;
   }
 }
+
+/* ---------- Desktop and foldables (G4, research item 11) ---------- */
+
+/* Mouse: rows that open a record show it on hover. */
+@media (hover: hover) and (pointer: fine) {
+  tr.dar-row-opens:hover {
+    background: var(--dar-chip, #e7e2d8);
+  }
+}
+tr.dar-row-opens:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Right-click menu on record rows. */
+.dar-row-menu {
+  position: fixed;
+  z-index: 2500;
+  background: var(--dar-surface, #fbfaf7);
+  border: 1px solid var(--dar-line, #e2ddd4);
+  border-radius: 14px;
+  box-shadow: 0 18px 36px -18px rgba(30, 35, 33, 0.35);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+}
+.dar-row-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dar-ink, #1e2321);
+  font: inherit;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+.dar-row-menu button:hover:not(:disabled),
+.dar-row-menu button:focus-visible {
+  background: var(--dar-chip, #e7e2d8);
+}
+.dar-row-menu button[data-danger] {
+  color: var(--dar-alert-fg, #8a2f22);
+}
+.dar-row-menu button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  .dar-row-menu button {
+    min-height: 48px;
+  }
+}
+
+/* List + detail: on wide screens a record's details dock beside the list
+   instead of covering it (Material list-detail). The page makes room. */
+:root {
+  --dar-pane-w: min(480px, 42vw);
+}
+.mantine-Modal-inner.dar-pane-inner {
+  inset: 0 0 0 auto !important;
+  width: var(--dar-pane-w);
+  padding: 0 !important;
+  align-items: stretch;
+  justify-content: stretch;
+  pointer-events: none;
+}
+[dir='rtl'] .mantine-Modal-inner.dar-pane-inner {
+  inset: 0 auto 0 0 !important;
+}
+.dar-pane-content {
+  pointer-events: auto;
+  flex: 1 1 auto !important;
+  max-height: 100% !important;
+  height: 100%;
+  border-radius: 0 !important;
+  border-inline-start: 1px solid var(--dar-line, #e2ddd4);
+  box-shadow: -12px 0 32px -24px rgba(30, 35, 33, 0.35) !important;
+  display: flex;
+  flex-direction: column;
+}
+.dar-pane-body {
+  flex: 1;
+  overflow-y: auto;
+}
+body:has(.dar-pane-content) .App,
+body:has(.dar-pane-content) .main-navigation {
+  padding-inline-end: var(--dar-pane-w);
+}
+
+/* Unfolded like a book: the details take exactly the second screen and the
+   list the first, so nothing sits on the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --dar-pane-w: calc(100vw - env(viewport-segment-left 1 0, 50vw));
+  }
+}

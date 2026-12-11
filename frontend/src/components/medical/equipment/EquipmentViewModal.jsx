@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Modal,
   Stack,
   Group,
   Text,
@@ -31,6 +30,7 @@ import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import logger from '../../../services/logger';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const EquipmentViewModal = ({
   isOpen,
@@ -70,7 +70,7 @@ const EquipmentViewModal = ({
   };
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('equipment.viewModal.title', 'Equipment Details')}
@@ -380,7 +380,7 @@ const EquipmentViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

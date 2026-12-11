@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Badge,
   Group,
   Stack,
@@ -39,6 +38,7 @@ import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const MedicationViewModal = ({
   isOpen,
@@ -107,7 +107,7 @@ const MedicationViewModal = ({
   const practitionerDisplay = getPractitionerDisplay(medication);
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={`${medication.medication_name} - ${t('shared:tabs.details', 'Details')}`}
@@ -682,7 +682,7 @@ const MedicationViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 
