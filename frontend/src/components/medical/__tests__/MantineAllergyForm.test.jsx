@@ -25,7 +25,7 @@ vi.mock('../../adapters/DateInput', () => ({
         value={
           value
             ? value instanceof Date
-              ? value.toISOString().split('T')[0]
+              ? new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().split('T')[0]
               : value
             : ''
         }
