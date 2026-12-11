@@ -512,6 +512,85 @@ a {
   color: var(--dar-accent);
 }
 
+/* Status tags (StatusBadge.jsx): pill, icon + word, Dar tones. */
+.mantine-Badge-root.dar-status {
+  --badge-height-md: 30px;
+  --badge-fz-md: 15px;
+  --badge-padding-x-md: 12px;
+  border: 0;
+  border-radius: var(--dar-r-pill);
+  font-weight: 600;
+  text-transform: none;
+}
+
+.mantine-Badge-root.dar-status-ok {
+  background: var(--dar-ok-bg);
+  color: var(--dar-ok-fg);
+}
+
+.mantine-Badge-root.dar-status-due {
+  background: var(--dar-due-bg);
+  color: var(--dar-due-fg);
+}
+
+.mantine-Badge-root.dar-status-later {
+  background: var(--dar-later-bg);
+  color: var(--dar-later-fg);
+}
+
+.mantine-Badge-root.dar-status-alert {
+  background: var(--dar-alert-bg);
+  color: var(--dar-alert-fg);
+}
+
+/* Cards / Table toggle: line icons beside the word. */
+.view-toggle-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Record card actions: View and Edit on the soft accent, Delete as quiet
+   alert-red text; no row of three filled pills. */
+.mantine-Button-root[data-variant='light'] {
+  background: var(--dar-accent-soft);
+  color: var(--dar-accent);
+}
+
+.mantine-Button-root[data-variant='subtle'][style*='red'],
+.mantine-Button-root[data-variant='subtle'][style*='--button-color: var(--mantine-color-red'] {
+  color: var(--dar-alert-fg);
+}
+
+/* Counts inside filter pills: plain number, not a black disc. */
+.mantine-Button-root .mantine-Badge-root[data-variant='filled'] {
+  background: transparent;
+  color: inherit;
+  padding-inline: 2px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Upstream's light-blue info badges (dose, counts): the neutral chip. */
+.mantine-Badge-root[data-variant='light'][style*='blue-light'],
+.mantine-Badge-root[data-variant='light']:not([style*='--badge-bg']):not(.dar-status) {
+  background: var(--dar-chip);
+  color: var(--dar-ink);
+}
+
+/* Calendars: weekends quiet, not alarm red; today is a soft accent disc. */
+.mantine-Day-day[data-weekend]:not([data-selected]):not([data-outside]),
+.mantine-Calendar-day[data-weekend]:not([data-selected]):not([data-outside]) {
+  color: var(--dar-ink-2);
+}
+
+.mantine-Day-day[data-today]:not([data-selected]) {
+  background: var(--dar-accent-soft);
+  color: var(--dar-accent);
+  border: 0 !important;
+  font-weight: 700;
+}
+
 /* ---------- Logo: upstream's heart becomes the doorway ---------- */
 img[src$='medikeep-icon.svg'],
 img[src$='medikeep.svg'] {
@@ -1463,15 +1542,58 @@ img[src$='medikeep.svg'] {
   position: relative !important;
 }
 
-/* Back pill: centred with the title, readable, easy to hit. */
+/* Records pages (board "Medications"): back is a round 48px chevron, the
+   serif title starts beside it instead of sitting centred between a text
+   pill and the menu. The label stays for screen readers. */
 .page-header .back-button {
   margin: 0 !important;
+  width: 48px;
+  height: 48px;
   min-height: 48px;
-  padding: 0 16px;
-  font-size: 15px;
-  display: inline-flex;
+  padding: 0 !important;
+  font-size: 0 !important;
+  display: inline-flex !important;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  flex: none;
+}
+
+.page-header .back-button::before {
+  content: '\2039';
+  font-size: 30px;
+  line-height: 1;
+  margin-top: -3px;
+}
+
+[dir='rtl'] .page-header .back-button::before {
+  content: '\203A';
+}
+
+.page-header.has-back .header-left {
+  flex: 0 0 auto !important;
+  margin-inline-end: 16px;
+}
+
+.page-header.has-back .header-left:empty {
+  display: none !important;
+}
+
+.page-header.has-back .header-center {
+  flex: 1 1 auto !important;
+  justify-content: flex-start !important;
+  min-width: 0;
+}
+
+.page-header.has-back {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+@media (min-width: 769px) {
+  .page-header.has-back .page-title {
+    font-size: 40px !important;
+    line-height: 1.1;
+  }
 }
 
 /* ---------- Settings ---------- */

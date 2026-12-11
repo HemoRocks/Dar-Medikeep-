@@ -1,26 +1,33 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
+import {
+  IconFlask,
+  IconLayoutGrid,
+  IconTable,
+  IconTestPipe,
+} from '@tabler/icons-react'; // FAMILY: line icons, not emoji
+
 import PrintButton from './PrintButton';
 
 const MODE_CONFIG = {
   panels: {
-    icon: '📋',
+    icon: IconFlask,
     labelKey: 'viewToggle.labwork',
     fallback: 'Labs',
   },
   cards: {
-    icon: '📋',
+    icon: IconLayoutGrid,
     labelKey: 'viewToggle.cards',
     fallback: 'Cards',
   },
   table: {
-    icon: '📊',
+    icon: IconTable,
     labelKey: 'viewToggle.table',
     fallback: 'Table',
   },
   components: {
-    icon: '🧪',
+    icon: IconTestPipe,
     labelKey: 'viewToggle.components',
     fallback: 'Test Results',
   },
@@ -47,6 +54,7 @@ const ViewToggle = ({
         {modes.map(mode => {
           const cfg = MODE_CONFIG[mode];
           if (!cfg) return null;
+          const ModeIcon = cfg.icon;
           return (
             <button
               key={mode}
@@ -54,7 +62,8 @@ const ViewToggle = ({
               onClick={() => onViewModeChange(mode)}
               aria-pressed={viewMode === mode}
             >
-              {cfg.icon} {t(cfg.labelKey, cfg.fallback)}
+              <ModeIcon size={18} stroke={1.6} aria-hidden="true" />
+              {t(cfg.labelKey, cfg.fallback)}
             </button>
           );
         })}

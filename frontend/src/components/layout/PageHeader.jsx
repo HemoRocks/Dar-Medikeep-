@@ -30,7 +30,8 @@ const PageHeader = ({
   const { t, i18n } = useTranslation('navigation');
   // The back arrow points toward the start of the line: left, or right in RTL
   const backArrow = i18n?.dir?.() === 'rtl' ? '→' : '←';
-  const backLabel = backButtonText ?? `${backArrow} ${t('menu.backToDashboard')}`;
+  const backLabel =
+    backButtonText ?? `${backArrow} ${t('menu.backToDashboard')}`;
   const { user } = useAuth();
   const { isMobile } = useViewport();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -59,7 +60,9 @@ const PageHeader = ({
 
   return (
     <>
-      <header className={`${baseClasses} ${className}`}>
+      <header
+        className={`${baseClasses} ${showBackButton ? 'has-back' : ''} ${className}`}
+      >
         <div className="header-left">
           {showBackButton && (
             <button
@@ -75,7 +78,10 @@ const PageHeader = ({
         {showTitle && (
           <div className="header-center">
             <h1 className="page-title">
-              {icon && <span className="title-icon">{icon}</span>}
+              {/* FAMILY: Dar titles carry no emoji; only image/element icons */}
+              {icon && typeof icon !== 'string' && (
+                <span className="title-icon">{icon}</span>
+              )}
               {title}
             </h1>
           </div>

@@ -32,8 +32,9 @@
 }
 
 .fh-calendar .fh-cal-month .mantine-Calendar-day[data-today]:not([data-selected]) {
-  outline: 2px solid rgba(var(--dar-accent-rgb, 10, 108, 255), 0.6);
-  outline-offset: -2px;
+  background: var(--dar-accent-soft, #e3e7f2);
+  color: var(--dar-accent, #2b3a67);
+  font-weight: 700;
 }
 
 .fh-cal-day {
