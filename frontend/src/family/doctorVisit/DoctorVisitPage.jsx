@@ -22,6 +22,8 @@ import { PageHeader } from '../../components';
 import { useCurrentPatient } from '../../hooks/useGlobalData';
 import { apiService } from '../../services/api';
 import logger from '../../services/logger';
+import { isNativeApp } from '../native/platform';
+import { saveFile, sendFile } from '../native/outgoing';
 import './doctorVisit.css';
 
 export const PERIODS = [3, 6, 12];
@@ -92,11 +94,13 @@ export default function DoctorVisitPage() {
       return next;
     });
 
+  const native = isNativeApp();
   const canShare =
-    typeof navigator !== 'undefined' &&
-    typeof navigator.canShare === 'function' &&
-    file &&
-    navigator.canShare({ files: [file] });
+    !!file &&
+    (native ||
+      (typeof navigator !== 'undefined' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })));
 
   const make = async () => {
     setMessage(null);
@@ -120,6 +124,14 @@ export default function DoctorVisitPage() {
       const day = new Date().toISOString().slice(0, 10);
       const who = memberName(patient).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
       const name = `doctor-visit-${who ? `${who}-` : ''}${day}.pdf`;
+      if (typeof File === 'function') setFile(new File([blob], name, { type: 'application/pdf' }));
+      if (native) {
+        // the app's WebView ignores blob downloads: Android saves it into Downloads
+        const res = await saveFile(blob, name);
+        const key = res?.where === 'app' ? 'savedApp' : 'savedDownloads';
+        setMessage({ tone: 'ok', text: t(`family:doctorVisit.${key}`, { file: name }) });
+        return;
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -128,7 +140,6 @@ export default function DoctorVisitPage() {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
-      if (typeof File === 'function') setFile(new File([blob], name, { type: 'application/pdf' }));
       setMessage({ tone: 'ok', text: t('family:doctorVisit.saved', { file: name }) });
     } catch (err) {
       logger.error('family_doctor_visit_report_failed', {
@@ -142,7 +153,15 @@ export default function DoctorVisitPage() {
     }
   };
 
-  const share = () => navigator.share({ files: [file], title: t('family:doctorVisit.pdfTitle') }).catch(() => {});
+  const share = () => {
+    const title = t('family:doctorVisit.pdfTitle');
+    const done = native ? sendFile(file, file.name, title) : navigator.share({ files: [file], title });
+    // closing the share sheet rejects too; only a real failure is worth a word
+    return done.catch(err => {
+      if (err?.name === 'AbortError') return;
+      if (native) setMessage({ tone: 'alert', text: t('family:doctorVisit.shareFailed') });
+    });
+  };
 
   return (
     <div className="dar-dv">
