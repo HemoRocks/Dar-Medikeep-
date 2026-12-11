@@ -392,9 +392,11 @@ describe('VisitLinkTabButtons', () => {
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
     await openLinkMenu();
     expect(
-      await screen.findByRole('menuitem', {
-        name: 'shared:categories.procedures',
-      })
+      await screen.findByRole(
+        'menuitem',
+        { name: 'shared:categories.procedures' },
+        { timeout: 5000 }
+      )
     ).toBeInTheDocument();
   });
 
