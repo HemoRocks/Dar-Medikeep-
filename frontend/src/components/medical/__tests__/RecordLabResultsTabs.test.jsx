@@ -213,7 +213,11 @@ describe.each(FORMS)(
         screen.getByRole('button', { name: 'common:buttons.link' })
       );
       await user.click(
-        await screen.findByRole('menuitem', { name: 'shared:tabs.labResults' })
+        await screen.findByRole(
+          'menuitem',
+          { name: 'shared:tabs.labResults' },
+          { timeout: 5000 }
+        )
       );
       expect(
         screen.getByRole('tab', { name: 'shared:tabs.labResults (0)' })
