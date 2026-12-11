@@ -110,6 +110,18 @@ function loadFamilyStrings() {
   return new Function(`return (${literal});`)();
 }
 
+// FAMILY: read the English `export const patternsEn = {...}` of src/family/patternsText.ts
+function loadPatternStrings() {
+  const file = path.join(__dirname, '..', 'src', 'family', 'patternsText.ts');
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  const start = text.indexOf('export const patternsEn = ');
+  const end = text.indexOf('\n};', start);
+  if (start < 0 || end < 0) return null;
+  const literal = text.slice(start + 'export const patternsEn = '.length, end + 2);
+  return new Function(`return (${literal});`)();
+}
+
 function extractKeys(obj, prefix = '') {
   let keys = [];
   for (const key in obj) {
@@ -133,7 +145,13 @@ for (const ns of ALL_NAMESPACES) {
 // FAMILY: 'family' strings live in src/family/i18n.ts. Only explicit
 // `family:key` calls are checked; bare keys in family files stay unchecked.
 const familyStrings = loadFamilyStrings();
-if (familyStrings) localeKeyMap.family = new Set(extractKeys(familyStrings));
+// FAMILY: Patterns and portal-import strings live in src/family/patternsText.ts,
+// merged into the family namespace at runtime, so they count too.
+const patternStrings = loadPatternStrings();
+if (familyStrings) localeKeyMap.family = new Set([
+  ...extractKeys(familyStrings),
+  ...(patternStrings ? extractKeys(patternStrings) : []),
+]);
 
 // ─── Source File Discovery ───────────────────────────────────────────
 
