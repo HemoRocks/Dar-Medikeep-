@@ -8,7 +8,7 @@ import { useViewport } from '../../hooks/useViewport';
 import { redirectToLogin } from '../../utils/loginRedirect';
 import MobileNavigation from './MobileNavigation';
 import TabletNavigation from './TabletNavigation';
-import DesktopNavigation from './DesktopNavigation';
+import DarSidebar from '../../family/DarSidebar'; // FAMILY
 import './NavigationWrapper.css';
 
 /**
@@ -91,11 +91,8 @@ const NavigationWrapper = ({
           onLogout={handleLogout}
         />
       ) : (
-        <DesktopNavigation
-          user={user}
-          isAdmin={isAdmin}
-          onLogout={handleLogout}
-        />
+        // FAMILY: Dar left sidebar instead of upstream's dropdown top bar
+        <DarSidebar isAdmin={isAdmin} onLogout={handleLogout} />
       )}
     </div>
   );
