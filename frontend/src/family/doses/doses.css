@@ -1,0 +1,200 @@
+/* FAMILY: today's doses card and missed-dose alert settings (Dar spec v3) */
+.dar-doses {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+}
+.dar-doses-title {
+  margin: 0;
+  font-family: var(--dar-font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.dar-doses-muted {
+  color: var(--dar-ink-2, #5c625e);
+  font-size: 16px;
+  margin: 0;
+}
+.dar-doses-alert {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--dar-alert-bg, #f2d9d4);
+  color: var(--dar-alert-fg, #8a2f22);
+}
+.dar-doses-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--dar-surface, #fbfaf7);
+  border: 1px solid var(--dar-line, #e2ddd4);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(30, 35, 33, 0.04),
+    0 18px 36px -24px rgba(30, 35, 33, 0.18);
+}
+.dar-doses-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 16px;
+}
+.dar-doses-row + .dar-doses-row {
+  border-top: 1px solid var(--dar-line, #e2ddd4);
+}
+.dar-doses-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.dar-doses-time {
+  font-family: var(--dar-font-display);
+  font-size: 40px;
+  line-height: 1;
+  min-width: 92px;
+  unicode-bidi: isolate;
+}
+.dar-doses-time.is-due {
+  color: var(--dar-accent, #2b3a67);
+}
+.dar-doses-what {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dar-doses-name {
+  font-size: 20px;
+  font-weight: 600;
+}
+.dar-doses-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1 1 260px;
+}
+.dar-doses-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dar-doses-tag.is-taken { background: var(--dar-ok-bg); color: var(--dar-ok-fg); }
+.dar-doses-tag.is-due { background: var(--dar-due-bg); color: var(--dar-due-fg); }
+.dar-doses-tag.is-missed { background: var(--dar-alert-bg); color: var(--dar-alert-fg); }
+.dar-doses-tag.is-later,
+.dar-doses-tag.is-skipped { background: var(--dar-later-bg); color: var(--dar-later-fg); }
+.dar-doses-buttons {
+  display: flex;
+  gap: 8px;
+}
+.dar-doses-btn,
+.dar-doses-btn2,
+.dar-doses-link {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dar-doses-btn {
+  background: var(--dar-accent, #2b3a67);
+  color: var(--dar-on-accent, #fff);
+}
+.dar-doses-btn2 {
+  background: transparent;
+  color: var(--dar-accent, #2b3a67);
+  box-shadow: inset 0 0 0 1.5px var(--dar-accent, #2b3a67);
+}
+.dar-doses-link {
+  background: transparent;
+  color: var(--dar-accent, #2b3a67);
+  text-decoration: underline;
+}
+.dar-doses-btn:focus-visible,
+.dar-doses-btn2:focus-visible,
+.dar-doses-link:focus-visible,
+.dar-doses-alerts-row:focus-visible {
+  outline: 2px solid var(--dar-accent, #2b3a67);
+  outline-offset: 2px;
+}
+.dar-doses-btn:disabled { opacity: 0.6; cursor: default; }
+.dar-doses-btn-wide { width: 100%; min-height: 56px; font-size: 18px; }
+.dar-doses-alerts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--dar-accent-soft, #e3e7f2);
+  color: var(--dar-accent, #2b3a67);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+[dir='rtl'] .dar-doses-chevron { transform: scaleX(-1); }
+.dar-doses-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dar-doses-people {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dar-doses-person {
+  padding: 10px 0;
+  min-height: 48px;
+}
+.dar-doses-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dar-doses-field select {
+  min-height: 56px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--dar-border-input, #b9b3a7);
+  background: var(--dar-surface, #fbfaf7);
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+.dar-doses-note {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--dar-accent-soft, #e3e7f2);
+  color: var(--dar-accent, #2b3a67);
+  font-size: 16px;
+}
+@media (hover: hover) {
+  .dar-doses-btn:hover { filter: brightness(1.1); }
+  .dar-doses-btn2:hover,
+  .dar-doses-alerts-row:hover { filter: brightness(0.97); }
+}

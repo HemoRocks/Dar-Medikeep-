@@ -8,6 +8,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 // FAMILY: keep the phone's medicine reminders in step
 import useReminderResync from '../../family/native/useReminderResync';
+import TodayDoses from '../../family/doses/TodayDoses'; // FAMILY: today's doses, missed-dose alerts
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { notifications } from '@mantine/notifications';
@@ -541,6 +542,13 @@ const Medication = () => {
           error={error}
           successMessage={successMessage}
           onClearError={clearError}
+        />
+
+        {/* FAMILY: today's doses and missed-dose alerts */}
+        <TodayDoses
+          patient={currentPatient}
+          canEdit={!isViewOnly}
+          medications={medications}
         />
 
         <MedicalPageActions
