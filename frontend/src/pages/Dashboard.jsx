@@ -706,6 +706,7 @@ const Dashboard = () => {
           />
         }
         variant="dashboard"
+        className="dar-home-header" /* FAMILY: hidden beside the sidebar */
         showBackButton={false}
       />
       <Stack gap={{ base: 16, md: 20 }} mt={{ base: 12, md: 20 }}>

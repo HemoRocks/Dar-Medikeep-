@@ -2606,3 +2606,149 @@ body:has(.dar-pane-content) .main-navigation {
     --dar-pane-w: calc(100vw - env(viewport-segment-left 1 0, 50vw));
   }
 }
+
+/* ---------- Desktop sidebar (DarSidebar.jsx, board "Dashboard") ---------- */
+/* 272px column at the start edge; the page makes room for it. */
+html.dar-has-sidebar #root {
+  padding-inline-start: 272px;
+}
+
+.dar-sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  width: 272px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 16px 20px;
+  overflow-y: auto;
+  background: var(--dar-bg);
+  border-inline-end: 1px solid var(--dar-line);
+  font-family: var(--dar-font-ui);
+}
+
+.dar-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 16px;
+  color: var(--dar-accent);
+  text-decoration: none;
+}
+
+.dar-side-mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: var(--dar-mark) center / contain no-repeat;
+}
+
+.dar-side-word {
+  font-family: var(--dar-font-display);
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin-top: -4px;
+}
+
+.dar-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dar-side-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dar-ink-2);
+  font: 500 17px/1.3 var(--dar-font-ui);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dar-side-item:hover {
+  background: var(--dar-chip);
+  color: var(--dar-ink);
+}
+
+.dar-side-item.is-active {
+  background: var(--dar-accent-soft);
+  color: var(--dar-accent);
+  font-weight: 600;
+}
+
+.dar-side-item:focus-visible,
+.dar-side-group-head:focus-visible {
+  outline: 3px solid rgba(var(--dar-accent-rgb), 0.4);
+  outline-offset: -3px;
+}
+
+.dar-side-group {
+  margin-top: 10px;
+}
+
+.dar-side-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--dar-ink-2);
+  font: 600 13px/1.2 var(--dar-font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+[dir='rtl'] .dar-side-group-head {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.dar-side-group-head[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.dar-side-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dar-side-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dar-line);
+}
+
+.dar-side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 4px 16px;
+}
+
+/* Home: the sidebar carries the wordmark, so the page drops its own. */
+html.dar-has-sidebar .page-header.dar-home-header {
+  display: none !important;
+}
