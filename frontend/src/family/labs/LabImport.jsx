@@ -341,7 +341,13 @@ export default function LabImport({ forVitals = false }) {
             error?.errorCode === 'PDF_PASSWORD_REQUIRED' ||
             error?.errorCode === 'PDF_PASSWORD_WRONG'
               ? t('family:labs.lockedSkipped')
-              : t('family:labs.readFailed'),
+              : error?.errorCode === 'FILE_TOO_LARGE'
+                ? t('family:labs.tooBig', { mb: 25 })
+                : error?.errorCode === 'NOT_A_PDF'
+                  ? t('family:labs.notPdf')
+                  : error?.status >= 500
+                    ? t('family:labs.readFailedServer')
+                    : t('family:labs.readFailed'),
         });
       }
     },
