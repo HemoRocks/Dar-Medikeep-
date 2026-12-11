@@ -38,6 +38,13 @@
 5. **Performance Indexing**: Strategic indexes on foreign keys and frequently queried fields
 6. **JSONB Usage**: For flexible, semi-structured data (tags, metadata)
 
+### References Between Records
+A record or link only names records of the same patient. The database does not enforce this; the
+application does. The upgrade that introduced the check removes stored references that broke it and
+keeps them in `removed_record_references` (`table_name`, `row_id`, `column_name`, `removed_data` as
+JSON) so that a downgrade can restore them. A restored link is left without any pharmacy or
+prescriber deleted since. That table has no model.
+
 ### Database Configuration
 - **Migration Location**: `alembic/migrations/versions/`
 - **Alembic Config**: `alembic.ini`
@@ -487,8 +494,8 @@ JUNCTION TABLES (Many-to-Many)
 | completed_date | Date | | When results received |
 | notes | Text | | Additional notes |
 | tags | JSONB | DEFAULT [] | User tags |
-| created_at | DateTime | | Record creation timestamp |
-| updated_at | DateTime | | Last modification timestamp |
+| created_at | DateTime | | Record creation timestamp, set on create; empty on rows saved before it was set automatically |
+| updated_at | DateTime | | Last modification timestamp, set on create and update; empty on rows saved before it was set automatically |
 
 **Status Values** (LabResultStatus enum):
 - ordered
@@ -809,7 +816,6 @@ JUNCTION TABLES (Many-to-Many)
 | id | Integer | PRIMARY KEY | Unique encounter ID |
 | patient_id | Integer | FK(patients.id) | Associated patient |
 | practitioner_id | Integer | FK(practitioners.id) | Attending practitioner |
-| condition_id | Integer | FK(conditions.id) | Related condition |
 | reason | String | NOT NULL | Reason for encounter |
 | date | Date | NOT NULL | Encounter date |
 | notes | String | | Additional notes |
@@ -837,7 +843,7 @@ JUNCTION TABLES (Many-to-Many)
 **Relationships**:
 - `patient`: Many-to-one with Patient
 - `practitioner`: Many-to-one with Practitioner
-- `condition`: Many-to-one with Condition
+- `condition_relationships`: One-to-many with EncounterCondition; a visit's conditions are its `encounter_conditions` links (there is no `condition_id` column)
 
 **Indexes**:
 - `idx_encounters_patient_id` on patient_id
@@ -997,6 +1003,7 @@ dots, at most 64 characters) before use. Header values are PHI and are never log
 | report_text | Text | | Radiologist's report, pasted by the user |
 | tags | JSON | DEFAULT [] | User tags |
 | practitioner_id | Integer | FK(practitioners.id, ON DELETE SET NULL) | Optional practitioner |
+| source_file_id | Integer | FK(entity_files.id, ON DELETE SET NULL) | Attachment the study was first imported from (migration `5b9e3c1d7a24`) |
 | series_count | Integer | NOT NULL | Number of series |
 | instance_count | Integer | NOT NULL | Number of stored images |
 | total_size | BigInteger | NOT NULL | Total bytes on disk |
@@ -1007,6 +1014,7 @@ dots, at most 64 characters) before use. Header values are PHI and are never log
 - `uq_imaging_studies_patient_study_uid` UNIQUE (patient_id, study_instance_uid)
 - `idx_imaging_studies_patient_date` on (patient_id, study_date)
 - `idx_imaging_studies_practitioner_id`
+- `idx_imaging_studies_source_file_id`
 
 **Relationships**:
 - `patient`: Many-to-one with Patient

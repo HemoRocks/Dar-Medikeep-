@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PositiveInt, field_validator
 
 from app.schemas.base_tags import TaggedEntityResponseMixin, TaggedEntityUpdateMixin
 from app.schemas.validators import (
@@ -16,6 +16,7 @@ from app.schemas.validators import (
 TITLE_MAX_LENGTH = 255
 NOTES_MAX_LENGTH = 5000
 REPORT_MAX_LENGTH = 50000
+MAX_ATTACHMENT_RUN_FILES = 50
 
 
 class ImagingStudyUpdate(TaggedEntityUpdateMixin):
@@ -191,6 +192,25 @@ class ImagingSeriesResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class DicomTagResponse(BaseModel):
+    """One header tag; binary values give only binary_length, sequences only items."""
+
+    tag: str
+    keyword: str
+    name: str
+    vr: str
+    value: Optional[str] = None
+    binary_length: Optional[int] = None
+    items: Optional[List[List["DicomTagResponse"]]] = None
+
+
+class ImagingInstanceTagsResponse(BaseModel):
+    """truncated is set when tags or sequence items were left out to cap the size."""
+
+    tags: List[DicomTagResponse]
+    truncated: bool
+
+
 class ImagingStudyMove(BaseModel):
     target_patient_id: int = Field(..., gt=0)
 
@@ -215,13 +235,18 @@ class ImagingImportStudyResult(BaseModel):
 
 
 class ImagingImportSummary(BaseModel):
-    """skipped is capped; skipped_count counts every skipped file."""
+    """skipped is capped; skipped_count counts every skipped file.
+
+    failed_count counts the skips that may have been images, leaving out ignored
+    entries and files that are not DICOM.
+    """
 
     studies: List[ImagingImportStudyResult]
     instances_added: int
     duplicates_skipped: int
     skipped: List[ImagingImportSkippedFile]
     skipped_count: int
+    failed_count: int = 0
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -234,3 +259,40 @@ class ImagingImportJobResponse(BaseModel):
     processed_files: int
     summary: Optional[ImagingImportSummary] = None
     error: Optional[str] = None
+
+
+class ImagingAttachmentCandidate(BaseModel):
+    """An attachment that looks like a DICOM file or an imaging archive."""
+
+    file_id: int
+    file_name: str
+    file_size: Optional[int] = None
+    uploaded_at: datetime
+    entity_type: str
+    # The export scope of the record's type, such as "procedures"
+    record_type: str
+    record_id: int
+    record_name: str
+    record_date: Optional[date] = None
+    imported: bool
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ImagingAttachmentRunCreate(BaseModel):
+    """Attachments to import together, counted once against the import limit."""
+
+    file_ids: List[PositiveInt] = Field(
+        ..., min_length=1, max_length=MAX_ATTACHMENT_RUN_FILES
+    )
+
+    @field_validator("file_ids")
+    @classmethod
+    def validate_file_ids(cls, v):
+        if len(set(v)) != len(v):
+            raise ValueError("File IDs must not repeat")
+        return v
+
+
+class ImagingAttachmentRunResponse(BaseModel):
+    run_id: str

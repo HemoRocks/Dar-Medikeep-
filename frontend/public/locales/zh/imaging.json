@@ -48,6 +48,7 @@
     "position": "第 {{current}} 张，共 {{total}} 张",
     "slider": "图像",
     "controls": "拖动以调整亮度和对比度，右键拖动缩放，中键拖动平移；滚动或使用方向键浏览图像。",
+    "measureControls": "拖动以测量；测量角度时，再单击一次以放置第二条边。单击某个测量将其选中，然后按 Delete 删除。右键拖动缩放，中键拖动平移；滚动或使用方向键浏览图像。测量不会被保存。",
     "presets": {
       "file": "来自文件",
       "softTissue": "软组织",
@@ -67,7 +68,25 @@
       "fps": "{{fps}} 帧/秒",
       "fullscreen": "全屏",
       "exitFullscreen": "退出全屏",
-      "space": "空格键"
+      "space": "空格键",
+      "windowLevel": "亮度和对比度",
+      "length": "测量长度",
+      "angle": "测量角度",
+      "rectangle": "测量面积",
+      "clearMeasurements": "清除测量",
+      "tags": "DICOM 标签"
+    },
+    "tagPanel": {
+      "search": "搜索标签",
+      "loading": "正在加载标签...",
+      "loadError": "无法加载标签。",
+      "noMatches": "没有与搜索匹配的标签。",
+      "truncated": "此图像的标签或序列项超出可显示的数量，部分内容已省略。",
+      "binary": "二进制数据，{{size}}",
+      "itemCount": "项目：{{count}}",
+      "item": "第 {{number}} 项",
+      "privateTag": "私有标签",
+      "unknownTag": "未知标签"
     }
   },
   "form": {
@@ -78,7 +97,8 @@
     "nameHint": "留空则使用导入文件中的名称。",
     "notesPlaceholder": "您对此检查的备注",
     "reportPlaceholder": "在此粘贴放射科报告",
-    "selectPractitioner": "选择医师"
+    "selectPractitioner": "选择医师",
+    "loadFailed": "无法打开该检查，请稍后重试。"
   },
   "modalities": {
     "CT": "CT",
@@ -143,6 +163,44 @@
       "not_an_image": "不包含影像",
       "invalid_uid": "标识符无效",
       "unsupported": "不支持的影像格式"
+    }
+  },
+  "convert": {
+    "title": "创建影像检查",
+    "intro": "{{name}} 中的影像将添加到影像检查。",
+    "introLinked": "{{name}} 中的影像将添加到影像检查，并关联到此记录。",
+    "removeAttachment": "影像导入后删除该附件",
+    "start": "导入影像",
+    "fetching": "正在准备文件...",
+    "removing": "正在删除附件...",
+    "removed": "附件已删除。",
+    "removeFailed": "影像已导入，但无法删除附件。您可以在记录中删除它。",
+    "keptFailed": "附件中的部分文件无法导入，因此已保留该附件。"
+  },
+  "scan": {
+    "button": "在附件中查找",
+    "title": "在附件中查找影像",
+    "intro": "这些附件看起来是影像文件。您选择的附件中的图像会添加到影像检查中；如果其记录是手术、就诊或病症，还会与该记录关联。",
+    "loading": "正在查看附件...",
+    "loadError": "无法检查附件。请稍后重试。",
+    "retry": "重试",
+    "empty": "没有看起来像影像文件的附件。",
+    "selectAll": "全选",
+    "imported": "已导入",
+    "recordLabel": "{{type}}：{{name}}",
+    "removeAttachments": "图像导入后删除对应附件",
+    "tooMany": "每次最多选择 {{max}} 个文件。",
+    "start": "导入所选 ({{number}})",
+    "stop": "完成此文件后停止",
+    "findMore": "查找更多",
+    "notifyDone": "从附件导入已完成。",
+    "notifyFailed": "从附件导入时出现问题。打开“在附件中查找”查看详情。",
+    "status": {
+      "waiting": "等待中",
+      "importing": "正在导入",
+      "completed": "完成",
+      "failed": "失败",
+      "stopped": "未导入"
     }
   }
 }

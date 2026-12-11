@@ -48,6 +48,7 @@
     "position": "Imagem {{current}} de {{total}}",
     "slider": "Imagem",
     "controls": "Arraste para ajustar brilho e contraste, arraste com o botão direito para ampliar, com o do meio para mover; role ou use as setas para percorrer as imagens.",
+    "measureControls": "Arraste para medir; para um ângulo, clique mais uma vez para colocar o segundo lado. Clique numa medição para a selecionar e prima Delete para a remover. Arraste com o botão direito para ampliar, com o do meio para mover; role ou use as setas para percorrer as imagens. As medições não são guardadas.",
     "presets": {
       "file": "Do arquivo",
       "softTissue": "Tecidos moles",
@@ -67,7 +68,25 @@
       "fps": "{{fps}} fps",
       "fullscreen": "Tela cheia",
       "exitFullscreen": "Sair da tela cheia",
-      "space": "Espaço"
+      "space": "Espaço",
+      "windowLevel": "Brilho e contraste",
+      "length": "Medir comprimento",
+      "angle": "Medir ângulo",
+      "rectangle": "Medir área",
+      "clearMeasurements": "Limpar medições",
+      "tags": "Etiquetas DICOM"
+    },
+    "tagPanel": {
+      "search": "Pesquisar etiquetas",
+      "loading": "A carregar etiquetas...",
+      "loadError": "Não foi possível carregar as etiquetas.",
+      "noMatches": "Nenhuma etiqueta corresponde à sua pesquisa.",
+      "truncated": "Esta imagem tem mais etiquetas ou elementos de sequência do que é possível mostrar, por isso alguns foram omitidos.",
+      "binary": "Dados binários, {{size}}",
+      "itemCount": "Elementos: {{count}}",
+      "item": "Elemento {{number}}",
+      "privateTag": "Etiqueta privada",
+      "unknownTag": "Etiqueta desconhecida"
     }
   },
   "form": {
@@ -78,7 +97,8 @@
     "nameHint": "Deixe em branco para usar o nome dos arquivos importados.",
     "notesPlaceholder": "Suas anotações sobre este exame",
     "reportPlaceholder": "Cole aqui o laudo radiológico",
-    "selectPractitioner": "Selecione um profissional"
+    "selectPractitioner": "Selecione um profissional",
+    "loadFailed": "Não foi possível abrir o estudo. Tente novamente em instantes."
   },
   "modalities": {
     "CT": "TC",
@@ -143,6 +163,44 @@
       "not_an_image": "Não contém imagem",
       "invalid_uid": "Identificador inválido",
       "unsupported": "Formato de imagem não suportado"
+    }
+  },
+  "convert": {
+    "title": "Criar um exame de imagem",
+    "intro": "As imagens em {{name}} serão adicionadas aos exames de imagem.",
+    "introLinked": "As imagens em {{name}} serão adicionadas aos exames de imagem e vinculadas a este registro.",
+    "removeAttachment": "Remover o anexo depois que as imagens forem importadas",
+    "start": "Importar imagens",
+    "fetching": "Preparando o arquivo...",
+    "removing": "Removendo o anexo...",
+    "removed": "O anexo foi removido.",
+    "removeFailed": "As imagens foram importadas, mas não foi possível remover o anexo. Você pode excluí-lo no registro.",
+    "keptFailed": "Alguns arquivos do anexo não puderam ser importados, por isso ele foi mantido."
+  },
+  "scan": {
+    "button": "Procurar nos anexos",
+    "title": "Procurar imagens nos anexos",
+    "intro": "Estes anexos parecem arquivos de imagem. As imagens dos que você escolher são adicionadas aos Estudos de imagem e vinculadas ao respectivo registro quando for um procedimento, uma consulta ou uma condição.",
+    "loading": "Verificando os anexos...",
+    "loadError": "Não foi possível verificar os anexos. Tente novamente em instantes.",
+    "retry": "Tentar novamente",
+    "empty": "Nenhum anexo parece um arquivo de imagem.",
+    "selectAll": "Selecionar todos",
+    "imported": "Já importado",
+    "recordLabel": "{{type}}: {{name}}",
+    "removeAttachments": "Remover cada anexo assim que suas imagens forem importadas",
+    "tooMany": "Escolha até {{max}} arquivos por vez.",
+    "start": "Importar selecionados ({{number}})",
+    "stop": "Parar após este arquivo",
+    "findMore": "Procurar mais",
+    "notifyDone": "A importação dos anexos foi concluída.",
+    "notifyFailed": "A importação dos anexos teve um problema. Abra \"Procurar nos anexos\" para ver o que aconteceu.",
+    "status": {
+      "waiting": "Aguardando",
+      "importing": "Importando",
+      "completed": "Concluído",
+      "failed": "Falhou",
+      "stopped": "Não importado"
     }
   }
 }

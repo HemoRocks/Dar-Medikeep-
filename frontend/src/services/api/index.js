@@ -160,6 +160,7 @@ class ApiService {
       responseType,
       params,
       background = false,
+      singleAttempt = false,
     } = options;
 
     // Handle query parameters
@@ -202,8 +203,11 @@ class ApiService {
       config.body = JSON.stringify(data);
     }
 
-    // Try multiple URLs for Docker compatibility
-    const urls = [this.baseURL + url, this.fallbackURL + url];
+    // Try multiple URLs for Docker compatibility; a request that must not repeat gets one try
+    const bases = singleAttempt
+      ? [this.reachableBaseURL]
+      : [this.baseURL, this.fallbackURL];
+    const urls = bases.map(base => base + url);
     let lastError = null;
 
     for (let i = 0; i < urls.length; i++) {
@@ -218,7 +222,7 @@ class ApiService {
         );
 
         const response = await fetch(fullUrl, config);
-        this.reachableBaseURL = i === 0 ? this.baseURL : this.fallbackURL;
+        this.reachableBaseURL = bases[i];
 
         // Handle blob responses specially
         if (responseType === 'blob' && response.ok) {
@@ -2463,6 +2467,13 @@ class ApiService {
     return this.get(`/imaging-studies/${studyId}/series`, { signal });
   }
 
+  getImagingInstanceTags(studyId, instanceId, signal) {
+    return this.get(
+      `/imaging-studies/${studyId}/instances/${instanceId}/tags`,
+      { signal }
+    );
+  }
+
   /**
    * URL of one image's DICOM bytes, on whichever API base last answered a request.
    * The request must carry the session cookie.
@@ -2576,6 +2587,30 @@ class ApiService {
       signal?.addEventListener('abort', onAbort, { once: true });
       xhr.send(file);
     });
+  }
+
+  // One try: a request lost after the server queued it would otherwise import twice
+  importImagingAttachment(fileId, signal, runId) {
+    return this.post(`/imaging-studies/from-attachment/${fileId}`, null, {
+      params: runId ? { run_id: runId } : undefined,
+      signal,
+      singleAttempt: true,
+    });
+  }
+
+  getImagingAttachmentCandidates(patientId, signal) {
+    return this.get('/imaging-studies/attachment-candidates', {
+      params: patientId ? { patient_id: patientId } : undefined,
+      signal,
+    });
+  }
+
+  startImagingAttachmentRun(fileIds, signal) {
+    return this.post(
+      '/imaging-studies/attachment-runs',
+      { file_ids: fileIds },
+      { signal, singleAttempt: true }
+    );
   }
 
   getImagingImportJob(jobId, signal) {

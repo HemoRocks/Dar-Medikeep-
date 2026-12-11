@@ -48,6 +48,7 @@
     "position": "Beeld {{current}} van {{total}}",
     "slider": "Beeld",
     "controls": "Sleep om helderheid en contrast aan te passen, sleep met rechts om te zoomen, met de middelste knop om te verschuiven; scroll of gebruik de pijltjestoetsen om door de beelden te gaan.",
+    "measureControls": "Sleep om te meten; klik bij een hoek nog een keer om het tweede been te plaatsen. Klik op een meting om deze te selecteren en druk op Delete om deze te verwijderen. Sleep met rechts om te zoomen, met de middelste knop om te verschuiven; scroll of gebruik de pijltjestoetsen om door de beelden te gaan. Metingen worden niet opgeslagen.",
     "presets": {
       "file": "Uit bestand",
       "softTissue": "Weke delen",
@@ -67,7 +68,25 @@
       "fps": "{{fps}} fps",
       "fullscreen": "Volledig scherm",
       "exitFullscreen": "Volledig scherm afsluiten",
-      "space": "Spatie"
+      "space": "Spatie",
+      "windowLevel": "Helderheid en contrast",
+      "length": "Lengte meten",
+      "angle": "Hoek meten",
+      "rectangle": "Oppervlakte meten",
+      "clearMeasurements": "Metingen wissen",
+      "tags": "DICOM-tags"
+    },
+    "tagPanel": {
+      "search": "Tags zoeken",
+      "loading": "Tags laden...",
+      "loadError": "De tags konden niet worden geladen.",
+      "noMatches": "Geen tags komen overeen met uw zoekopdracht.",
+      "truncated": "Deze afbeelding heeft meer tags of sequentie-elementen dan er getoond kunnen worden, dus sommige zijn weggelaten.",
+      "binary": "Binaire gegevens, {{size}}",
+      "itemCount": "Elementen: {{count}}",
+      "item": "Element {{number}}",
+      "privateTag": "Privétag",
+      "unknownTag": "Onbekende tag"
     }
   },
   "form": {
@@ -78,7 +97,8 @@
     "nameHint": "Laat leeg om de naam uit de geïmporteerde bestanden te gebruiken.",
     "notesPlaceholder": "Uw notities over dit onderzoek",
     "reportPlaceholder": "Plak hier het radiologieverslag",
-    "selectPractitioner": "Selecteer een zorgverlener"
+    "selectPractitioner": "Selecteer een zorgverlener",
+    "loadFailed": "Het onderzoek kon niet worden geopend. Probeer het zo opnieuw."
   },
   "modalities": {
     "CT": "CT",
@@ -143,6 +163,44 @@
       "not_an_image": "Bevat geen beeld",
       "invalid_uid": "Ongeldige identificatie",
       "unsupported": "Niet-ondersteund beeldformaat"
+    }
+  },
+  "convert": {
+    "title": "Beeldvormend onderzoek maken",
+    "intro": "De beelden in {{name}} worden toegevoegd aan Beeldvormend onderzoek.",
+    "introLinked": "De beelden in {{name}} worden toegevoegd aan Beeldvormend onderzoek en gekoppeld aan dit record.",
+    "removeAttachment": "Bijlage verwijderen zodra de beelden zijn geïmporteerd",
+    "start": "Beelden importeren",
+    "fetching": "Bestand wordt voorbereid...",
+    "removing": "Bijlage wordt verwijderd...",
+    "removed": "De bijlage is verwijderd.",
+    "removeFailed": "De beelden zijn geïmporteerd, maar de bijlage kon niet worden verwijderd. U kunt deze in het record verwijderen.",
+    "keptFailed": "Sommige bestanden in de bijlage konden niet worden geïmporteerd, dus de bijlage is bewaard."
+  },
+  "scan": {
+    "button": "Zoeken in bijlagen",
+    "title": "Beeldvorming zoeken in bijlagen",
+    "intro": "Deze bijlagen lijken op beeldbestanden. De beelden in de bijlagen die u kiest worden toegevoegd aan Beeldvormende onderzoeken en gekoppeld aan hun record als dat een ingreep, bezoek of aandoening is.",
+    "loading": "Bijlagen worden doorzocht...",
+    "loadError": "De bijlagen konden niet worden gecontroleerd. Probeer het zo opnieuw.",
+    "retry": "Opnieuw proberen",
+    "empty": "Geen enkele bijlage lijkt op een beeldbestand.",
+    "selectAll": "Alles selecteren",
+    "imported": "Al geïmporteerd",
+    "recordLabel": "{{type}}: {{name}}",
+    "removeAttachments": "Elke bijlage verwijderen zodra de beelden zijn geïmporteerd",
+    "tooMany": "Kies maximaal {{max}} bestanden tegelijk.",
+    "start": "Selectie importeren ({{number}})",
+    "stop": "Stoppen na dit bestand",
+    "findMore": "Meer zoeken",
+    "notifyDone": "De import uit bijlagen is voltooid.",
+    "notifyFailed": "Er ging iets mis bij het importeren uit bijlagen. Open 'Zoeken in bijlagen' om te zien wat er gebeurde.",
+    "status": {
+      "waiting": "Wacht",
+      "importing": "Bezig met importeren",
+      "completed": "Klaar",
+      "failed": "Mislukt",
+      "stopped": "Niet geïmporteerd"
     }
   }
 }
