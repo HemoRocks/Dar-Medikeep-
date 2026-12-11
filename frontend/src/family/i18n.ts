@@ -3,6 +3,7 @@
  * namespace so upstream locale files are never edited.
  */
 import i18n from 'i18next';
+import { patternsAr, patternsEn } from './patternsText';
 
 const en = {
   nav: {
@@ -1143,4 +1144,6 @@ function withArabicPlurals(
 export function installFamilyI18n() {
   i18n.addResourceBundle('en', 'family', en, true, false);
   i18n.addResourceBundle('ar', 'family', withArabicPlurals(ar), true, false);
+  i18n.addResourceBundle('en', 'family', patternsEn, true, false);
+  i18n.addResourceBundle('ar', 'family', patternsAr, true, false);
 }

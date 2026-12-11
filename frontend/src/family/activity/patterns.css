@@ -1,0 +1,34 @@
+/* FAMILY: Patterns (design: "Dar: Patterns and portal import" canvas) */
+.dar-pat { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.dar-pat-title { margin: 0; font-family: var(--dar-font-display); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; }
+.dar-pat-intro, .dar-pat-meta, .dar-pat-pair span { color: var(--dar-ink-2); font-size: 15px; margin: 0; }
+.dar-pat-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.dar-pat-seg button {
+  min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--dar-accent); box-shadow: inset 0 0 0 1.5px var(--dar-accent);
+  font: 600 16px var(--dar-font-ui);
+}
+.dar-pat-seg button[aria-pressed='true'] { background: var(--dar-accent); color: var(--dar-on-accent); }
+.dar-pat-seg button:focus-visible { outline: 3px solid var(--dar-accent); outline-offset: 2px; }
+.dar-pat-card {
+  background: var(--dar-surface); border: 1px solid var(--dar-line); border-radius: 22px;
+  padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--dar-shadow);
+}
+.dar-pat-tag {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 3px 14px; font-size: 16px; font-weight: 600;
+}
+.dar-pat-tag[data-tone='due'] { background: var(--dar-due-bg); color: var(--dar-due-fg); }
+.dar-pat-tag[data-tone='ok'] { background: var(--dar-ok-bg); color: var(--dar-ok-fg); }
+.dar-pat-tag[data-tone='later'] { background: var(--dar-later-bg); color: var(--dar-later-fg); }
+.dar-pat-head { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.dar-pat-chart { width: 100%; height: 120px; border-radius: 16px; background: var(--dar-bg); }
+.dar-pat-chart line { stroke: #c27c0e; stroke-width: 2; stroke-dasharray: 4 4; }
+.dar-pat-chart circle { fill: var(--dar-accent); opacity: 0.75; }
+.dar-pat-pair { display: flex; gap: 12px; }
+.dar-pat-pair > div { flex: 1; background: var(--dar-bg); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; }
+.dar-pat-pair strong { font-family: var(--dar-font-display); font-weight: 400; font-size: 32px; line-height: 1.1; white-space: nowrap; }
+.dar-pat-pair small { font-family: var(--dar-font-ui); font-size: 15px; }
+.dar-pat-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.dar-pat-empty { margin: 0; background: var(--dar-accent-soft); border-radius: 22px; padding: 16px 20px; font-size: 16px; }
+[data-theme='dark'] .dar-pat-chart line { stroke: #f2b84b; }

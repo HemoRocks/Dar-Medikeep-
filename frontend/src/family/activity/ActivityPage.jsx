@@ -25,7 +25,9 @@ import { getIntlLocale } from '../../utils/constants';
 import { apiService } from '../../services/api';
 import logger from '../../services/logger';
 import { isNativeApp } from '../native/platform';
+import PatternsCard from './PatternsCard';
 import './activity.css';
+import './patterns.css';
 
 const RANGES = { week: 7, month: 30, year: 365 };
 const STAGES = ['deep', 'light', 'rem', 'awake'];
@@ -451,6 +453,11 @@ export default function ActivityPage() {
             </p>
           )}
         </>
+      )}
+
+      {/* idea 9: what moves with what; also works without Health Connect */}
+      {memberId && (
+        <PatternsCard patientId={memberId} name={person ? memberName(person) : ''} locale={locale} />
       )}
     </div>
   );

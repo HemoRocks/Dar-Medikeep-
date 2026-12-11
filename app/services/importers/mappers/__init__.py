@@ -26,6 +26,10 @@ class ResourceMapperRegistry:
         self.register(AllergyMapper())
         self.register(MedicationStatementMapper())
         self.register(MedicationRequestMapper())
+        # FAMILY: lab results and vaccines (app/family/fhir_mappers.py)
+        from app.family.fhir_mappers import register_family_mappers
+
+        register_family_mappers(self)
 
     def register(self, mapper: BaseResourceMapper):
         """Register a mapper by its RESOURCE_TYPE."""
