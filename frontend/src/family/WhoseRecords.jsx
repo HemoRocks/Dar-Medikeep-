@@ -11,7 +11,11 @@
 import { useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Drawer, Menu } from '@mantine/core';
-import { IconArrowsExchange, IconCheck } from '@tabler/icons-react';
+import {
+  IconArrowsExchange,
+  IconCheck,
+  IconChevronDown,
+} from '@tabler/icons-react';
 import {
   useCacheManager,
   useCurrentPatient,
@@ -219,6 +223,98 @@ function Strip() {
       </Menu>
     </div>
   );
+}
+
+/**
+ * Desktop sidebar switcher (board "Dashboard"): the person's tint, a round
+ * glass initial, "Viewing" + name, and a menu of the family to switch to.
+ */
+function SidebarPicker() {
+  const { t } = useTranslation('family');
+  const relationOf = useRelation();
+  const { patient } = useCurrentPatient();
+  const { patientList } = usePatientList();
+  const { setCurrentPatient, invalidateAll, refreshPatient } =
+    useCacheManager();
+  const [busy, setBusy] = useState(false);
+
+  if (!patient) return null;
+
+  const choose = async person => {
+    if (!person || person.id === patient.id) return;
+    setBusy(true);
+    try {
+      const switched = await patientApi.switchActivePatient(person.id);
+      setCurrentPatient(switched);
+      invalidateAll();
+      refreshPatient();
+    } catch {
+      notifyError('family:whose.failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const canSwitch = patientList.length > 1;
+  const face = (
+    <>
+      <span className="dar-side-who-initial" aria-hidden="true">
+        {initialOf(patient)}
+      </span>
+      <span className="dar-side-who-text">
+        <span className="dar-side-who-sub">{t('whose.viewing')}</span>
+        <span className="dar-side-who-name">{patient.first_name}</span>
+      </span>
+      {canSwitch && (
+        <IconChevronDown size={20} stroke={1.6} aria-hidden="true" />
+      )}
+    </>
+  );
+
+  if (!canSwitch) {
+    return (
+      <div className="dar-side-who" style={{ background: memberTint(patient) }}>
+        {face}
+      </div>
+    );
+  }
+
+  return (
+    <Menu position="bottom-start" width={300} offset={8} withinPortal>
+      <Menu.Target>
+        <button
+          type="button"
+          className="dar-side-who"
+          style={{ background: memberTint(patient) }}
+          aria-label={t('whose.aria', { name: patient.first_name })}
+          disabled={busy}
+        >
+          {face}
+        </button>
+      </Menu.Target>
+      <Menu.Dropdown className="dar-whose-menu">
+        {patientList.map(p => (
+          <Menu.Item
+            key={p.id}
+            className={p.id === patient.id ? 'is-on' : ''}
+            onClick={() => choose(p)}
+          >
+            <span className="dar-whose-row">
+              <Person
+                patient={p}
+                relation={relationOf(p)}
+                active={p.id === patient.id}
+              />
+            </span>
+          </Menu.Item>
+        ))}
+      </Menu.Dropdown>
+    </Menu>
+  );
+}
+
+export function SidebarSwitcher() {
+  return useContext(AppDataContext) ? <SidebarPicker /> : null;
 }
 
 /** Renders nothing outside the app's data provider (for example in tests). */

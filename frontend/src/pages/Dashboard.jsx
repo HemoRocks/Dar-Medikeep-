@@ -725,6 +725,7 @@ const Dashboard = () => {
         >
           {/* Patient Selector */}
           <Box
+            className="dar-home-picker" /* FAMILY: the sidebar has it on desktop */
             style={{
               flex: '1 1 auto',
               maxWidth: isMobile ? '100%' : '500px',
