@@ -205,7 +205,7 @@ const BaseMedicalCard = ({
         <Stack gap={0} mt="auto">
           <Divider />
           <Group justify="flex-end" gap="xs" pt="sm">
-            <Button variant="filled" size="xs" onClick={safeOnView}>
+            <Button variant="light" size="xs" onClick={safeOnView}>
               {t('buttons.view')}
             </Button>
             {actions}
@@ -215,7 +215,7 @@ const BaseMedicalCard = ({
             >
               <span>
                 <Button
-                  variant="filled"
+                  variant="light"
                   size="xs"
                   onClick={safeOnEdit}
                   disabled={disableActions}
@@ -230,7 +230,7 @@ const BaseMedicalCard = ({
             >
               <span>
                 <Button
-                  variant="filled"
+                  variant="subtle"
                   color="red"
                   size="xs"
                   onClick={safeOnDelete}

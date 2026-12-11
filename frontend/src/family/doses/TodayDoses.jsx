@@ -230,7 +230,9 @@ export default function TodayDoses({ patient, canEdit, medications }) {
                 <div className="dar-doses-what">
                   <span className="dar-doses-name">{d.medication_name}</span>
                   {d.dosage && (
-                    <span className="dar-doses-muted">{d.dosage}</span>
+                    <span className="dar-doses-muted">
+                      <bdi className="dar-ltr">{d.dosage}</bdi>
+                    </span>
                   )}
                 </div>
               </div>

@@ -5,6 +5,46 @@
 
 import { Badge } from '@mantine/core';
 import { useTranslation } from 'react-i18next'; // FAMILY
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconCircleDashed,
+  IconClock,
+  IconPlayerPause,
+} from '@tabler/icons-react'; // FAMILY
+
+// FAMILY: Dar status tags (spec "Status tag"): calm tone + line icon + word,
+// never colour alone. ok = going well, due = needs attention soon,
+// later = finished or inactive, alert = act now.
+const DAR_TONE = {
+  green: 'ok',
+  yellow: 'due',
+  orange: 'due',
+  red: 'alert',
+  gray: 'later',
+  blue: 'later',
+  cyan: 'later',
+};
+const QUIET = [
+  'stopped',
+  'cancelled',
+  'inactive',
+  'completed',
+  'planned',
+  'ordered',
+];
+const TONE_ICON = {
+  ok: IconCheck,
+  due: IconClock,
+  later: IconCircleDashed,
+  alert: IconAlertTriangle,
+};
+export function darTone(status, color) {
+  const s = String(status || '').toLowerCase();
+  if (QUIET.includes(s)) return 'later';
+  if (s === 'on-hold') return 'due';
+  return DAR_TONE[color] || 'later';
+}
 
 const StatusBadge = ({
   status,
@@ -77,6 +117,24 @@ const StatusBadge = ({
 
   // Use legacy color prop if provided, otherwise use status-based color
   const badgeColor = color || statusConfig.color;
+
+  // FAMILY: Dar tone with an icon, unless a caller asked for a colour.
+  if (!color) {
+    const tone = darTone(status, statusConfig.color);
+    const ToneIcon =
+      status?.toLowerCase() === 'on-hold' ? IconPlayerPause : TONE_ICON[tone];
+    return (
+      <Badge
+        variant="light"
+        size={size}
+        className={`dar-status dar-status-${tone} ${className}`.trim()}
+        leftSection={<ToneIcon size={15} stroke={2} aria-hidden="true" />}
+        {...props}
+      >
+        {statusConfig.label}
+      </Badge>
+    );
+  }
 
   return (
     <Badge
