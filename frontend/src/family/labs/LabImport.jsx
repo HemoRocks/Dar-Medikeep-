@@ -8,10 +8,11 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ActionIcon,
+  Anchor,
   Alert,
   Badge,
   Button,
@@ -502,6 +503,12 @@ export default function LabImport({ forVitals = false }) {
             forVitals ? 'family:vitalsImport.intro' : 'family:labs.importIntro'
           )}
         </Text>
+
+        {!forVitals && (
+          <Anchor component={Link} to="/lab-results/import/records" fw={600}>
+            {t('family:portalImport.link')}
+          </Anchor>
+        )}
 
         <Select
           label={t(
