@@ -8,8 +8,6 @@ import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.aggregate.AggregateMetric
 import androidx.health.connect.client.changes.DeletionChange
 import androidx.health.connect.client.changes.UpsertionChange
-import androidx.health.connect.client.records.InstantRecord
-import androidx.health.connect.client.records.IntervalRecord
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord
 import androidx.health.connect.client.records.BodyFatRecord
@@ -265,6 +263,30 @@ class DarHealthPlugin : Plugin() {
 
     private fun minutes(a: Instant, b: Instant): Long = java.time.Duration.between(a, b).toMinutes()
 
+    // The start (or the single instant) of a record. Health Connect's abstract record types are not visible here, so list the concrete ones.
+    private fun startOf(r: Record): Instant? = when (r) {
+        is WeightRecord -> r.time
+        is HeightRecord -> r.time
+        is BodyFatRecord -> r.time
+        is HeartRateRecord -> r.startTime
+        is RestingHeartRateRecord -> r.time
+        is BloodGlucoseRecord -> r.time
+        is BloodPressureRecord -> r.time
+        is BodyTemperatureRecord -> r.time
+        is OxygenSaturationRecord -> r.time
+        is RespiratoryRateRecord -> r.time
+        is Vo2MaxRecord -> r.time
+        is HeartRateVariabilityRmssdRecord -> r.time
+        is SleepSessionRecord -> r.startTime
+        is ExerciseSessionRecord -> r.startTime
+        is StepsRecord -> r.startTime
+        is DistanceRecord -> r.startTime
+        is ActiveCaloriesBurnedRecord -> r.startTime
+        is HydrationRecord -> r.startTime
+        is NutritionRecord -> r.startTime
+        else -> null
+    }
+
     /**
      * Asks Health Connect what changed since the last sync, one changes
      * token per kind (`tokens`, as the last call returned them). Per kind:
@@ -291,10 +313,10 @@ class DarHealthPlugin : Plugin() {
                 val tokens = JSObject()
                 val out = JSObject()
                 for (name in names) {
-                    val types = kinds[name]!!.filter { HealthPermission.getReadPermission(it) in granted }
+                    val types = kinds[name]!!.filter { kind -> HealthPermission.getReadPermission(kind) in granted }
                     if (types.isEmpty()) continue
                     // the key names the record types, so a newly allowed type starts over
-                    val key = name + ":" + types.map { it.simpleName }.sorted().joinToString(",")
+                    val key = name + ":" + types.mapNotNull { it.simpleName }.sorted().joinToString(",")
                     val result = JSObject()
                     val token = old.getString(key)
                     if (token == null) {
@@ -317,11 +339,7 @@ class DarHealthPlugin : Plugin() {
                                     is UpsertionChange -> {
                                         val r = change.record
                                         if (r.metadata.dataOrigin.packageName == context.packageName) continue
-                                        val at = when (r) {
-                                            is InstantRecord -> r.time
-                                            is IntervalRecord -> r.startTime
-                                            else -> null
-                                        }
+                                        val at = startOf(r)
                                         if (at != null && (earliest == null || at < earliest)) earliest = at
                                     }
                                     is DeletionChange -> deleted.put(change.recordId)
