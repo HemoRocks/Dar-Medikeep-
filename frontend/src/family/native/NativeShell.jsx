@@ -15,7 +15,7 @@ import { listenForShares } from './share';
 import { importHealthIfDue } from './healthConnect';
 import SyncChip from './SyncChip';
 import { confirmDialog } from '../confirmDialog';
-import { notifyError, notifySuccess } from '../../utils/notifyTranslated';
+import { notifyError, notifyInfo, notifySuccess } from '../../utils/notifyTranslated';
 import { useCacheManager } from '../../hooks/useGlobalData';
 import patientApi from '../../services/api/patientApi';
 import {
@@ -80,7 +80,21 @@ export default function NativeShell() {
     if (!native || !isAuthenticated) return undefined;
     importHealthIfDue();
     const handle = App.addListener('resume', () => importHealthIfDue());
+    // while the app stays open: Health Connect is asked what changed
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible') importHealthIfDue();
+    }, 15 * 60 * 1000);
+    // say when readings arrived from the phone without being asked
+    const onSynced = event => {
+      const { source, saved, removed } = event.detail || {};
+      if (source !== 'health') return;
+      if (saved) notifyInfo('family:healthSync.newData', { interpolation: { count: saved } });
+      if (removed) notifyInfo('family:healthSync.removed', { interpolation: { count: removed } });
+    };
+    window.addEventListener('dar:synced', onSynced);
     return () => {
+      clearInterval(timer);
+      window.removeEventListener('dar:synced', onSynced);
       Promise.resolve(handle).then(h => h?.remove?.());
     };
   }, [native, isAuthenticated]);

@@ -344,6 +344,12 @@ const en = {
       abnormal: 'Abnormal',
     },
   },
+  healthSync: {
+    newData_one: '1 new reading from Health Connect',
+    newData_other: '{{count}} new readings from Health Connect',
+    removed_one: '1 reading deleted on the phone was removed',
+    removed_other: '{{count}} readings deleted on the phone were removed',
+  },
   sync: {
     kicker: 'This phone',
     title: 'Sync',
@@ -903,6 +909,20 @@ const ar: typeof en = {
       critical: 'حرج',
       abnormal: 'غير طبيعي',
     },
+  },
+  healthSync: {
+    newData_zero: 'لا قراءات جديدة من Health Connect',
+    newData_one: 'قراءة جديدة واحدة من Health Connect',
+    newData_two: 'قراءتان جديدتان من Health Connect',
+    newData_few: '{{count}} قراءات جديدة من Health Connect',
+    newData_many: '{{count}} قراءة جديدة من Health Connect',
+    newData_other: '{{count}} قراءة جديدة من Health Connect',
+    removed_zero: 'لم تُزل أي قراءة',
+    removed_one: 'أُزيلت قراءة واحدة محذوفة من الهاتف',
+    removed_two: 'أُزيلت قراءتان محذوفتان من الهاتف',
+    removed_few: 'أُزيلت {{count}} قراءات محذوفة من الهاتف',
+    removed_many: 'أُزيلت {{count}} قراءة محذوفة من الهاتف',
+    removed_other: 'أُزيلت {{count}} قراءة محذوفة من الهاتف',
   },
   sync: {
     kicker: 'هذا الهاتف',

@@ -54,4 +54,4 @@ from .enums import (  # noqa: F401  # pylint: disable=unused-import
 # FAMILY: fork-only tables, so Alembic and create_all see them
 from app.family.passkey_models import FamilyPasskey  # noqa: E402,F401
 from app.family.device_key_models import FamilyDeviceKey  # noqa: E402,F401
-from app.family.metric_models import FamilyHealthMetric  # noqa: E402,F401
+from app.family.metric_models import FamilyHealthConnectRecord, FamilyHealthMetric  # noqa: E402,F401

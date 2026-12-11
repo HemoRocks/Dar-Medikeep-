@@ -6,6 +6,10 @@ import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.aggregate.AggregateMetric
+import androidx.health.connect.client.changes.DeletionChange
+import androidx.health.connect.client.changes.UpsertionChange
+import androidx.health.connect.client.records.InstantRecord
+import androidx.health.connect.client.records.IntervalRecord
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.BloodGlucoseRecord
 import androidx.health.connect.client.records.BodyFatRecord
@@ -27,6 +31,7 @@ import androidx.health.connect.client.records.RespiratoryRateRecord
 import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
+import androidx.health.connect.client.request.ChangesTokenRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import com.getcapacitor.JSArray
@@ -225,7 +230,8 @@ class DarHealthPlugin : Plugin() {
                     pageToken = token,
                 )
             )
-            out += response.records
+            // Dar never writes to Health Connect; skip anything that claims to be ours
+            out += response.records.filter { it.metadata.dataOrigin.packageName != context.packageName }
             token = response.pageToken
         } while (token != null && out.size < 200_000)
         return out
@@ -260,6 +266,96 @@ class DarHealthPlugin : Plugin() {
     private fun minutes(a: Instant, b: Instant): Long = java.time.Duration.between(a, b).toMinutes()
 
     /**
+     * Asks Health Connect what changed since the last sync, one changes
+     * token per kind (`tokens`, as the last call returned them). Per kind:
+     *  - ok: `since` is the earliest time an added or edited record touches
+     *    (absent when nothing was added), `deleted` lists removed record ids
+     *  - new: no token yet, or the granted record types changed
+     *  - expired: Health Connect dropped the token (30 days unused)
+     * For new and expired kinds the app reads from its own last-read time.
+     * The returned `tokens` are fetched before any reading, so nothing that
+     * arrives during the sync is missed; the app keeps them only after the
+     * upload worked, so a failed sync is simply done again.
+     */
+    @PluginMethod
+    fun changes(call: PluginCall) {
+        val client = client() ?: run {
+            call.reject("Health Connect is not available on this phone", "UNAVAILABLE")
+            return
+        }
+        val names = namesOf(call)
+        val old = call.getObject("tokens") ?: JSObject()
+        scope.launch {
+            try {
+                val granted = client.permissionController.getGrantedPermissions()
+                val tokens = JSObject()
+                val out = JSObject()
+                for (name in names) {
+                    val types = kinds[name]!!.filter { HealthPermission.getReadPermission(it) in granted }
+                    if (types.isEmpty()) continue
+                    // the key names the record types, so a newly allowed type starts over
+                    val key = name + ":" + types.map { it.simpleName }.sorted().joinToString(",")
+                    val result = JSObject()
+                    val token = old.getString(key)
+                    if (token == null) {
+                        result.put("status", "new")
+                        tokens.put(key, client.getChangesToken(ChangesTokenRequest(types.toSet())))
+                        out.put(name, result)
+                        continue
+                    }
+                    var next: String = token
+                    var earliest: Instant? = null
+                    val deleted = JSArray()
+                    var expired = false
+                    var rounds = 0
+                    try {
+                        do {
+                            val response = client.getChanges(next)
+                            if (response.changesTokenExpired) { expired = true; break }
+                            for (change in response.changes) {
+                                when (change) {
+                                    is UpsertionChange -> {
+                                        val r = change.record
+                                        if (r.metadata.dataOrigin.packageName == context.packageName) continue
+                                        val at = when (r) {
+                                            is InstantRecord -> r.time
+                                            is IntervalRecord -> r.startTime
+                                            else -> null
+                                        }
+                                        if (at != null && (earliest == null || at < earliest)) earliest = at
+                                    }
+                                    is DeletionChange -> deleted.put(change.recordId)
+                                }
+                            }
+                            next = response.nextChangesToken
+                            rounds++
+                        } while (response.hasMore && rounds < 500)
+                    } catch (e: Exception) {
+                        // an unusable token is handled like an expired one
+                        expired = true
+                    }
+                    if (expired) {
+                        result.put("status", "expired")
+                        tokens.put(key, client.getChangesToken(ChangesTokenRequest(types.toSet())))
+                    } else {
+                        result.put("status", "ok")
+                        earliest?.let { result.put("since", it.toString()) }
+                        if (deleted.length() > 0) result.put("deleted", deleted)
+                        tokens.put(key, next)
+                    }
+                    out.put(name, result)
+                }
+                call.resolve(JSObject().apply {
+                    put("kinds", out)
+                    put("tokens", tokens)
+                })
+            } catch (e: Exception) {
+                call.reject(e.message ?: "Health Connect error")
+            }
+        }
+    }
+
+    /**
      * Reads every granted kind since `since` (ISO instant). Kinds without
      * permission are skipped and listed in `skipped`.
      */
@@ -281,27 +377,33 @@ class DarHealthPlugin : Plugin() {
                 fun ok(t: KClass<out Record>) = HealthPermission.getReadPermission(t) in granted
                 val records = JSArray()
                 val skipped = JSArray()
-                fun add(type: String, time: String, block: JSObject.() -> Unit) {
-                    records.put(JSObject().apply { put("type", type); put("time", time); block() })
+                // a record carries Health Connect's id and last-changed time, so
+                // the server can skip repeats, replace edits and apply deletions
+                fun add(type: String, time: String, r: Record? = null, block: JSObject.() -> Unit) {
+                    records.put(JSObject().apply {
+                        put("type", type); put("time", time)
+                        r?.let { put("id", it.metadata.id); put("version", it.metadata.lastModifiedTime.toEpochMilli()) }
+                        block()
+                    })
                 }
                 for (name in names) {
                     if (kinds[name]!!.none { ok(it) }) { skipped.put(name); continue }
                     when (name) {
                         "weight" -> readAll(client, WeightRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.weight.inKilograms); put("unit", "kg") }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.weight.inKilograms); put("unit", "kg") }
                         }
                         "height" -> readAll(client, HeightRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.height.inMeters); put("unit", "m") }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.height.inMeters); put("unit", "m") }
                         }
                         "blood_pressure" -> readAll(client, BloodPressureRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) {
+                            add(name, local(it.time, it.zoneOffset), it) {
                                 put("systolic", it.systolic.inMillimetersOfMercury)
                                 put("diastolic", it.diastolic.inMillimetersOfMercury)
                                 deviceOf(it)?.let { d -> put("device", d) }
                             }
                         }
                         "blood_glucose" -> readAll(client, BloodGlucoseRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) {
+                            add(name, local(it.time, it.zoneOffset), it) {
                                 put("value", it.level.inMillimolesPerLiter); put("unit", "mmol/L")
                                 deviceOf(it)?.let { d -> put("device", d) }
                             }
@@ -309,7 +411,7 @@ class DarHealthPlugin : Plugin() {
                         "heart_rate" -> {
                             if (ok(RestingHeartRateRecord::class)) {
                                 readAll(client, RestingHeartRateRecord::class, since).forEach {
-                                    add(name, local(it.time, it.zoneOffset)) { put("value", it.beatsPerMinute); put("resting", true) }
+                                    add(name, local(it.time, it.zoneOffset), it) { put("value", it.beatsPerMinute); put("resting", true) }
                                 }
                             }
                             if (ok(HeartRateRecord::class)) {
@@ -336,13 +438,13 @@ class DarHealthPlugin : Plugin() {
                             }
                         }
                         "oxygen_saturation" -> readAll(client, OxygenSaturationRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.percentage.value) }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.percentage.value) }
                         }
                         "respiratory_rate" -> readAll(client, RespiratoryRateRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.rate) }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.rate) }
                         }
                         "temperature" -> readAll(client, BodyTemperatureRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.temperature.inCelsius); put("unit", "degC") }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.temperature.inCelsius); put("unit", "degC") }
                         }
                         "steps" -> daily(client, since, setOf(StepsRecord.COUNT_TOTAL)) { day, r ->
                             r[StepsRecord.COUNT_TOTAL]?.let { v -> if (v > 0) add(name, day) { put("value", v) } }
@@ -378,7 +480,7 @@ class DarHealthPlugin : Plugin() {
                             // already sent with heart rate when that kind is chosen too
                             if ("heart_rate" !in names) {
                                 readAll(client, RestingHeartRateRecord::class, since).forEach {
-                                    add(name, local(it.time, it.zoneOffset)) { put("value", it.beatsPerMinute) }
+                                    add(name, local(it.time, it.zoneOffset), it) { put("value", it.beatsPerMinute) }
                                 }
                             }
                         }
@@ -392,10 +494,10 @@ class DarHealthPlugin : Plugin() {
                             days.forEach { (day, values) -> add(name, day) { put("value", values.average()) } }
                         }
                         "body_fat" -> readAll(client, BodyFatRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.percentage.value); deviceOf(it)?.let { d -> put("device", d) } }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.percentage.value); deviceOf(it)?.let { d -> put("device", d) } }
                         }
                         "vo2_max" -> readAll(client, Vo2MaxRecord::class, since).forEach {
-                            add(name, local(it.time, it.zoneOffset)) { put("value", it.vo2MillilitersPerMinuteKilogram) }
+                            add(name, local(it.time, it.zoneOffset), it) { put("value", it.vo2MillilitersPerMinuteKilogram) }
                         }
                         "sleep" -> readAll(client, SleepSessionRecord::class, since).forEach { s ->
                             val stages = mutableMapOf("deep" to 0L, "light" to 0L, "rem" to 0L, "awake" to 0L, "asleep" to 0L)
@@ -415,7 +517,7 @@ class DarHealthPlugin : Plugin() {
                             val total = minutes(s.startTime, s.endTime)
                             val asleep = if (s.stages.isEmpty()) total
                                 else stages["deep"]!! + stages["light"]!! + stages["rem"]!! + stages["asleep"]!!
-                            if (asleep > 0) add(name, local(s.startTime, s.startZoneOffset)) {
+                            if (asleep > 0) add(name, local(s.startTime, s.startZoneOffset), s) {
                                 put("end", local(s.endTime, s.endZoneOffset))
                                 put("value", asleep)
                                 put("stages", JSObject().apply {
@@ -426,7 +528,7 @@ class DarHealthPlugin : Plugin() {
                         }
                         "exercise" -> readAll(client, ExerciseSessionRecord::class, since).forEach { e ->
                             val mins = minutes(e.startTime, e.endTime)
-                            if (mins > 0) add(name, local(e.startTime, e.startZoneOffset)) {
+                            if (mins > 0) add(name, local(e.startTime, e.startZoneOffset), e) {
                                 put("end", local(e.endTime, e.endZoneOffset))
                                 put("value", mins)
                                 put("activity", exerciseNames[e.exerciseType] ?: "other")

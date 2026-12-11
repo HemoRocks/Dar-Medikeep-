@@ -55,3 +55,34 @@ class FamilyHealthMetric(Base):
     device = Column(String(200), nullable=True)
     created_at = Column(DateTime, default=get_utc_now, nullable=False)
     updated_at = Column(DateTime, default=get_utc_now, onupdate=get_utc_now, nullable=False)
+
+
+class FamilyHealthConnectRecord(Base):
+    """A Health Connect record already imported for a person.
+
+    Health Connect gives each record an id and a last-changed time. Keeping
+    them lets a repeated upload be skipped by id, an edited record replace
+    the row it made, and a record deleted on the phone be removed here.
+    `recorded` is the local time the row was saved under.
+    """
+
+    __tablename__ = "family_health_connect_records"
+    __table_args__ = (
+        UniqueConstraint(
+            "patient_id", "record_id", name="uq_family_health_connect_records_record"
+        ),
+    )
+
+    id = Column(Integer, primary_key=True)
+    patient_id = Column(
+        Integer,
+        ForeignKey("patients.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    record_id = Column(String(64), nullable=False)
+    kind = Column(String(40), nullable=False)
+    recorded = Column(DateTime, nullable=False)
+    # Health Connect's lastModifiedTime in epoch milliseconds
+    version = Column(String(40), nullable=True)
+    created_at = Column(DateTime, default=get_utc_now, nullable=False)
