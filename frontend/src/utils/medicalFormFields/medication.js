@@ -5,6 +5,7 @@
  *   'basic'     - Basic Info tab
  *   'details'   - Details tab
  *   'reminders' - Reminders tab
+ *   'refill'    - Refill section of the Reminders tab
  *   'notes'     - Notes tab
  */
 
@@ -221,6 +222,45 @@ export const medicationFormFields = [
     gridColumn: 12,
     minRows: 2,
     maxRows: 3,
+  },
+  {
+    name: 'refill_reminder_enabled',
+    section: 'refill',
+    type: 'switch',
+    labelKey: 'medical:medications.refill.enabled.label',
+    descriptionKey: 'medical:medications.refill.enabled.description',
+    gridColumn: 12,
+  },
+  {
+    name: 'supply_on_hand',
+    section: 'refill',
+    type: 'number',
+    labelKey: 'medical:medications.refill.onHand.label',
+    descriptionKey: 'medical:medications.refill.onHand.description',
+    gridColumn: 4,
+    min: 0,
+    max: 100000,
+  },
+  {
+    name: 'doses_per_day',
+    section: 'refill',
+    type: 'number',
+    labelKey: 'medical:medications.refill.perDay.label',
+    descriptionKey: 'medical:medications.refill.perDay.description',
+    gridColumn: 4,
+    min: 0,
+    max: 48,
+    decimalScale: 2,
+  },
+  {
+    name: 'refill_alert_days',
+    section: 'refill',
+    type: 'number',
+    labelKey: 'medical:medications.refill.alertDays.label',
+    descriptionKey: 'medical:medications.refill.alertDays.description',
+    gridColumn: 4,
+    min: 1,
+    max: 90,
   },
   {
     name: 'notes',

@@ -161,6 +161,35 @@ def medication_reminder_due_template(data: Dict) -> Tuple[str, str]:
     return (title, body)
 
 
+def medication_refill_due_template(data: Dict) -> Tuple[str, str]:
+    """Low supply; data carries medication_name, days_left, remaining, runs_out_on, is_test."""
+    name = data.get("medication_name", "your medication")
+    days_left = data.get("days_left", 0)
+    remaining = data.get("remaining")
+    runs_out_on = data.get("runs_out_on", "")
+
+    if data.get("is_test"):
+        return (
+            f"Test Refill Reminder: {name}",
+            f"This is a test refill reminder for {name}.\n"
+            "If you received this, your notification channel is working.",
+        )
+
+    if days_left <= 0:
+        title = f"Out of {name}"
+        body = f"{name} has run out by our estimate. Refill it and update the count."
+    else:
+        unit = "day" if days_left == 1 else "days"
+        title = f"Refill soon: {name}"
+        body = f"Only {days_left} {unit} of {name} left"
+        if runs_out_on:
+            body += f" (runs out around {runs_out_on})"
+        body += "."
+    if remaining is not None and days_left > 0:
+        body += f"\nAbout {remaining:g} left."
+    return (title, body)
+
+
 def visit_reminder_due_template(data: Dict) -> Tuple[str, str]:
     """Upcoming visit; data carries reason, visit_date, visit_time (empty = all day),
     optional practitioner_name and location, and is_test.
@@ -331,6 +360,7 @@ NOTIFICATION_TEMPLATES = {
     "mcp_access_revoked_by_admin": mcp_access_revoked_by_admin_template,
     "mcp_access_reset": mcp_access_reset_template,
     "medication_reminder_due": medication_reminder_due_template,
+    "medication_refill_due": medication_refill_due_template,
     "visit_reminder_due": visit_reminder_due_template,
 }
 

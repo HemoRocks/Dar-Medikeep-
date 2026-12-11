@@ -44,3 +44,23 @@ class MedicationReminderDueEvent(DomainEvent):
     scheduled_time_local: str = ""
     scheduled_local_date: str = ""
     is_test: bool = False
+
+
+@dataclass(frozen=True)
+class MedicationRefillDueEvent(DomainEvent):
+    """
+    Fired once a day while a medication's estimated supply is at or below its
+    refill alert threshold. ``user_id`` is the patient owner.
+
+    ``scheduled_local_date`` is the idempotency key: one alert per medication
+    per facility-local day. Test alerts set ``is_test=True``.
+    """
+
+    patient_id: int = 0
+    medication_id: int = 0
+    medication_name: str = ""
+    days_left: int = 0
+    remaining: float = 0.0
+    runs_out_on: str = ""
+    scheduled_local_date: str = ""
+    is_test: bool = False

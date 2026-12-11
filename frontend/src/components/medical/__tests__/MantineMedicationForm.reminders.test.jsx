@@ -11,6 +11,7 @@ vi.mock('../../../hooks/useDateFormat', () => ({
   useDateFormat: () => ({
     dateInputFormat: 'MM/DD/YYYY',
     dateParser: vi.fn(),
+    formatDate: d => d,
   }),
 }));
 
@@ -147,7 +148,11 @@ function setupForm(overrides = {}) {
     editingMedication: { id: 42 },
     ...overrides,
   };
-  return { props, onInputChange, ...render(<MantineMedicationForm {...props} />) };
+  return {
+    props,
+    onInputChange,
+    ...render(<MantineMedicationForm {...props} />),
+  };
 }
 
 // --- Tests ------------------------------------------------------------------
@@ -174,9 +179,9 @@ describe('MantineMedicationForm — Reminders tab', () => {
     const { onInputChange } = setupForm();
 
     await user.click(screen.getByRole('tab', { name: /reminders/i }));
-    // The mocked t() returns raw keys for label lookups, so query by role
-    // only — the reminders tab renders a single switch.
-    const switchEl = await screen.findByRole('switch');
+    // The mocked t() returns raw keys for label lookups, so query by role;
+    // the reminders switch comes first, then the refill switch.
+    const [switchEl] = await screen.findAllByRole('switch');
     // fireEvent instead of user.click — Mantine's switch input is visually
     // hidden, which stalls userEvent's pointer simulation under jsdom.
     fireEvent.click(switchEl);
@@ -189,6 +194,23 @@ describe('MantineMedicationForm — Reminders tab', () => {
         }),
       })
     );
+  });
+
+  it('shows the refill fields and a supply estimate', async () => {
+    getPreferenceMatrix.mockResolvedValue({ preferences: {} });
+    const user = userEvent.setup();
+    setupForm({
+      formData: {
+        supply_on_hand: 30,
+        supply_counted_on: new Date().toISOString().slice(0, 10),
+        doses_per_day: 2,
+        refill_alert_days: 7,
+      },
+    });
+
+    await user.click(screen.getByRole('tab', { name: /reminders/i }));
+    expect(await screen.findAllByRole('switch')).toHaveLength(2);
+    expect(screen.getByTestId('supply-estimate')).toBeInTheDocument();
   });
 
   it('Add time appends an empty entry to reminder_times', async () => {
@@ -217,9 +239,7 @@ describe('MantineMedicationForm — Reminders tab', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('tab', { name: /reminders/i }));
 
-    expect(
-      await screen.findByText(/already in the list/i)
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/already in the list/i)).toBeInTheDocument();
   });
 
   it('shows invalid-format error for malformed time', async () => {
@@ -412,9 +432,7 @@ describe('MantineMedicationForm — Reminders tab', () => {
     expect(
       await screen.findByText(/reminders won't fire/i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/scheduled to start until/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/scheduled to start until/i)).toBeInTheDocument();
   });
 
   it("hides the won't-fire warning for an active in-period medication", async () => {
@@ -433,9 +451,7 @@ describe('MantineMedicationForm — Reminders tab', () => {
 
     await user.click(screen.getByRole('tab', { name: /reminders/i }));
 
-    expect(
-      screen.queryByText(/reminders won't fire/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/reminders won't fire/i)).not.toBeInTheDocument();
   });
 
   it("hides the won't-fire warning when reminders are disabled", async () => {
@@ -452,9 +468,7 @@ describe('MantineMedicationForm — Reminders tab', () => {
 
     await user.click(screen.getByRole('tab', { name: /reminders/i }));
 
-    expect(
-      screen.queryByText(/reminders won't fire/i)
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/reminders won't fire/i)).not.toBeInTheDocument();
   });
 
   it("marks the Reminders tab with a warning icon when reminders won't fire", async () => {

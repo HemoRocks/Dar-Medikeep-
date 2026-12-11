@@ -23,6 +23,7 @@ from app.services.notification_templates import (
     mcp_access_reset_template,
     mcp_access_revoked_by_admin_template,
     mcp_token_created_template,
+    medication_refill_due_template,
     medication_reminder_due_template,
     password_changed_template,
     sessions_revoked_template,
@@ -173,6 +174,15 @@ def register_all_events() -> None:
         description="Notification when it is time to take a scheduled medication",
         category="medical",
         template_fn=medication_reminder_due_template,
+        is_implemented=True,
+    )
+
+    registry.register(
+        event_type="medication_refill_due",
+        label="Refill Reminder",
+        description="Notification when a medication is running low",
+        category="medical",
+        template_fn=medication_refill_due_template,
         is_implemented=True,
     )
 
