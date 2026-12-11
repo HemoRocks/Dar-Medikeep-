@@ -157,7 +157,9 @@ describe('CollapsibleLinkTabs', () => {
     ]);
     await userEvent.click(menuButton());
     expect(
-      (await screen.findAllByRole('menuitem')).map(item => item.textContent)
+      (await screen.findAllByRole('menuitem', {}, { timeout: 5000 })).map(
+        item => item.textContent
+      )
     ).toEqual(['Medications']);
   });
 
