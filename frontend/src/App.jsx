@@ -52,6 +52,7 @@ import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
 const SyncPage = lazy(() => import('./family/native/SyncPage')); // FAMILY: Android app
 const ActivityPage = lazy(() => import('./family/activity/ActivityPage')); // FAMILY: Health Connect activity and sleep
+const DoctorVisitPage = lazy(() => import('./family/doctorVisit/DoctorVisitPage')); // FAMILY: doctor visit PDF
 import AppSignInPage from './family/AppSignInPage'; // FAMILY: Android app sign-in
 
 // Responsive System
@@ -560,6 +561,15 @@ function App() {
                               element={
                                 <ProtectedRoute>
                                   <ActivityPage />
+                                </ProtectedRoute>
+                              }
+                            />
+                            {/* FAMILY: one-tap doctor visit summary PDF */}
+                            <Route
+                              path="/reports/doctor-visit"
+                              element={
+                                <ProtectedRoute>
+                                  <DoctorVisitPage />
                                 </ProtectedRoute>
                               }
                             />
