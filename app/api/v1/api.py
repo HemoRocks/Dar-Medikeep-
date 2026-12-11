@@ -258,3 +258,10 @@ from app.family import health_metrics as family_health_metrics  # noqa: E402
 api_router.include_router(
     family_health_metrics.router, prefix="/family/health-metrics", tags=["family"]
 )
+
+# FAMILY: one-tap doctor visit summary PDF (app/family/doctor_visit.py)
+from app.family import doctor_visit as family_doctor_visit  # noqa: E402
+
+api_router.include_router(
+    family_doctor_visit.router, prefix="/family/doctor-visit", tags=["family"]
+)
