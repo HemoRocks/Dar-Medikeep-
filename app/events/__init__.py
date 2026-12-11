@@ -23,7 +23,10 @@ from app.events.collaboration_events import (
     InvitationReceivedEvent,
     ShareRevokedEvent,
 )
-from app.events.medication_events import MedicationReminderDueEvent
+from app.events.medication_events import (
+    MedicationRefillDueEvent,
+    MedicationReminderDueEvent,
+)
 from app.events.security_events import (
     BackupCodeUsedEvent,
     McpAccessResetEvent,
@@ -55,5 +58,6 @@ __all__ = [
     "McpAccessResetEvent",
     # Medical Events
     "MedicationReminderDueEvent",
+    "MedicationRefillDueEvent",
     "VisitReminderDueEvent",
 ]

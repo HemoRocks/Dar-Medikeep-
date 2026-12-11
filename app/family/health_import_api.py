@@ -3,7 +3,9 @@
 POST /family/health-import/read   the export file(s): what is in them
 POST /family/health-import/save   save what /read found (by its token)
 POST /family/health-import/connect  readings the Android app read from
-                                    Health Connect, saved straight away
+                                    Health Connect, saved straight away;
+                                    records carry Health Connect ids, so
+                                    repeats, edits and deletions are handled
 
 An Apple export can be hundreds of MB, so /read keeps what it found in memory
 for a while (the app runs one worker) and /save only sends the token back.
@@ -27,6 +29,7 @@ from sqlalchemy.orm import Session
 from app.api import deps
 from app.core.logging.config import get_logger
 from app.family import health_import, health_metrics
+from app.family.metric_models import FamilyHealthConnectRecord, FamilyHealthMetric
 from app.models.clinical import Vitals
 from app.models.user import User
 
@@ -241,6 +244,129 @@ _DAILY_COLUMNS = ("weight", "height", "heart_rate", "oxygen_saturation", "respir
 class ConnectIn(BaseModel):
     patient_id: int
     records: List[Dict]
+    # ids of Health Connect records deleted on the phone since the last sync
+    deleted: List[str] = []
+
+
+# Kinds whose rows map one to one to a Health Connect record, so an edit or a
+# deletion on the phone can reach the row. Weight, height and the other daily
+# vitals are folded into one row a day and keep what they have.
+_POINT_VITALS = {"blood_pressure": "systolic_bp", "blood_glucose": "blood_glucose"}
+_ONE_TO_ONE_METRICS = set(health_metrics.POINT) | set(health_metrics.SESSION)
+
+
+def _remove_imported(db: Session, patient_id: int, kind: str, recorded: datetime) -> int:
+    """Deletes the row a Health Connect record made. Rows from other sources stay."""
+    if kind in _POINT_VITALS:
+        column = getattr(Vitals, _POINT_VITALS[kind])
+        return (
+            db.query(Vitals)
+            .filter(
+                Vitals.patient_id == patient_id,
+                Vitals.import_source == health_import.HEALTH_CONNECT,
+                Vitals.recorded_date == recorded,
+                column.isnot(None),
+            )
+            .delete(synchronize_session=False)
+        )
+    if kind in _ONE_TO_ONE_METRICS:
+        return (
+            db.query(FamilyHealthMetric)
+            .filter(
+                FamilyHealthMetric.patient_id == patient_id,
+                FamilyHealthMetric.kind == kind,
+                FamilyHealthMetric.start_time == recorded,
+                FamilyHealthMetric.source == health_import.HEALTH_CONNECT,
+            )
+            .delete(synchronize_session=False)
+        )
+    return 0
+
+
+def _version(value) -> Optional[int]:
+    """Health Connect's last-changed time in epoch milliseconds."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _sort_by_id(db: Session, patient_id: int, records: List[Dict]):
+    """(records to save, ledger rows to write, removed count, repeats).
+
+    A record whose id was imported before is a repeat unless Health Connect
+    says it changed since; then the row it made is removed and it is saved
+    again. Records without an id (daily totals) always go through.
+    """
+    ids = [str(r["id"])[:64] for r in records if r.get("id")]
+    known = {}
+    for start in range(0, len(ids), 900):
+        for row in (
+            db.query(FamilyHealthConnectRecord)
+            .filter(
+                FamilyHealthConnectRecord.patient_id == patient_id,
+                FamilyHealthConnectRecord.record_id.in_(ids[start : start + 900]),
+            )
+            .all()
+        ):
+            known[row.record_id] = row
+    keep, ledger, removed, repeats = [], {}, 0, 0
+    for record in records:
+        record_id = str(record.get("id") or "")[:64]
+        if not record_id:
+            keep.append(record)
+            continue
+        if record_id in ledger:
+            repeats += 1  # the same record twice in one upload
+            continue
+        version = _version(record.get("version"))
+        when = health_import._connect_time(record.get("time"))
+        old = known.get(record_id)
+        if old is not None:
+            if version is None or (_version(old.version) or 0) >= version:
+                repeats += 1
+                continue
+            removed += _remove_imported(db, patient_id, old.kind, old.recorded)
+        if when is None:
+            continue
+        keep.append(record)
+        ledger[record_id] = (old, str(record.get("type") or "")[:40], when, version)
+    return keep, ledger, removed, repeats
+
+
+def _write_ledger(db: Session, patient_id: int, ledger: Dict) -> None:
+    for record_id, (old, kind, when, version) in ledger.items():
+        if old is None:
+            db.add(
+                FamilyHealthConnectRecord(
+                    patient_id=patient_id,
+                    record_id=record_id,
+                    kind=kind,
+                    recorded=when,
+                    version=None if version is None else str(version),
+                )
+            )
+        else:
+            old.kind, old.recorded = kind, when
+            old.version = None if version is None else str(version)
+
+
+def _apply_deletions(db: Session, patient_id: int, deleted: List[str]) -> int:
+    ids = list({str(i)[:64] for i in deleted if i})
+    removed = 0
+    for start in range(0, len(ids), 900):
+        rows = (
+            db.query(FamilyHealthConnectRecord)
+            .filter(
+                FamilyHealthConnectRecord.patient_id == patient_id,
+                FamilyHealthConnectRecord.record_id.in_(ids[start : start + 900]),
+            )
+            .all()
+        )
+        for row in rows:
+            removed += _remove_imported(db, patient_id, row.kind, row.recorded)
+            db.delete(row)
+    return removed
 
 
 @router.post("/connect", status_code=201)
@@ -250,12 +376,15 @@ def save_connect(
     current_user: User = Depends(deps.get_current_user),
 ):
     deps.verify_patient_access(body.patient_id, db, current_user, required_permission="edit")
-    if len(body.records) > 50000:
+    if len(body.records) > 50000 or len(body.deleted) > 50000:
         raise HTTPException(
             status_code=413,
             detail={"error_code": "HEALTH_TOO_BIG", "message": "Send fewer readings at a time."},
         )
-    vital_records, metric_records = health_metrics.split_metrics(body.records)
+    deleted = _apply_deletions(db, body.patient_id, body.deleted)
+    records, ledger, replaced, repeats = _sort_by_id(db, body.patient_id, body.records)
+    db.flush()
+    vital_records, metric_records = health_metrics.split_metrics(records)
     data = health_import.read_connect_records(vital_records)
 
     rows = (
@@ -277,7 +406,7 @@ def save_connect(
     }
 
     objects = []
-    skipped = 0
+    skipped = repeats
     for reading in data.readings:
         when = reading.recorded.replace(microsecond=0)
         values = dict(reading.values)
@@ -309,6 +438,7 @@ def save_connect(
     metrics = health_metrics.save_metrics(
         db, body.patient_id, metric_records, health_import.HEALTH_CONNECT
     )
+    _write_ledger(db, body.patient_id, ledger)
     db.commit()
     logger.info(
         "Health Connect readings saved",
@@ -319,6 +449,8 @@ def save_connect(
             "skipped": skipped,
             "metrics_saved": metrics["saved"],
             "metrics_updated": metrics["updated"],
+            "deleted": deleted,
+            "replaced": replaced,
         },
     )
     return {
@@ -327,4 +459,5 @@ def save_connect(
         "counts": {**data.counts, **metrics["counts"]},
         "vitals_saved": len(objects),
         "metrics": metrics,
+        "deleted": deleted,
     }

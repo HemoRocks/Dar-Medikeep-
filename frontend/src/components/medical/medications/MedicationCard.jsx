@@ -15,6 +15,7 @@ import { useDateFormat } from '../../../hooks/useDateFormat';
 import { useTagColors } from '../../../hooks/useTagColors';
 import { MEDICATION_TYPES } from '../../../constants/medicationTypes';
 import StatusBadge from '../StatusBadge';
+import SupplyBadge from './SupplyBadge';
 import FileCountBadge from '../../shared/FileCountBadge';
 import CardTagBadges from '../../shared/CardTagBadges';
 import '../../../styles/shared/MedicalPageShared.css';
@@ -126,6 +127,7 @@ const MedicationCard = ({
                     {getMedicationTypeLabel(medication.medication_type)}
                   </Badge>
                 )}
+              {!isInactive && <SupplyBadge medication={medication} />}
             </Group>
             <Group gap="xs">
               <CardTagBadges tags={medication.tags} getTagColor={getTagColor} />

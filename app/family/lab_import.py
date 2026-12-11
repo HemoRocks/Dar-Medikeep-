@@ -142,7 +142,7 @@ def _fingerprint_items(components) -> set:
 
 
 def fingerprint(day: Optional[str], components) -> str:
-    raw = repr((day, sorted(_fingerprint_items(components))))
+    raw = repr((day, sorted(_fingerprint_items(components), key=repr)))
     return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
 

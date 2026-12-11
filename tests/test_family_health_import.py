@@ -241,6 +241,65 @@ class TestHealthConnect:
         )
         assert later.json()["saved"] == 0
 
+    def test_repeat_by_id_is_skipped(self, client, user_token_headers, test_patient):
+        url = "/api/v1/family/health-import/connect"
+        bp = {"type": "blood_pressure", "time": "2026-10-01T09:00:00", "systolic": 130,
+              "diastolic": 85, "id": "bp-1", "version": 1000}
+        first = client.post(url, headers=user_token_headers, json={"patient_id": test_patient.id, "records": [bp, bp]})
+        assert first.json()["vitals_saved"] == 1
+        assert first.json()["skipped"] == 1  # twice in one upload
+        # same id, moved time, same version: skipped by id, not saved again
+        again = client.post(url, headers=user_token_headers, json={
+            "patient_id": test_patient.id, "records": [{**bp, "time": "2026-10-01T09:05:00"}]})
+        assert again.json()["saved"] == 0
+
+    def test_edited_record_replaces_its_row(self, client, user_token_headers, test_patient, db_session):
+        from app.models.clinical import Vitals
+        url = "/api/v1/family/health-import/connect"
+        bp = {"type": "blood_pressure", "time": "2026-10-02T09:00:00", "systolic": 130,
+              "diastolic": 85, "id": "bp-2", "version": 1000}
+        client.post(url, headers=user_token_headers, json={"patient_id": test_patient.id, "records": [bp]})
+        edited = {**bp, "systolic": 120, "version": 2000}
+        r = client.post(url, headers=user_token_headers, json={"patient_id": test_patient.id, "records": [edited]})
+        assert r.json()["vitals_saved"] == 1
+        rows = db_session.query(Vitals).filter(
+            Vitals.patient_id == test_patient.id, Vitals.systolic_bp.isnot(None)).all()
+        assert [v.systolic_bp for v in rows if v.recorded_date.day == 2 and v.recorded_date.month == 10] == [120]
+
+    def test_deleted_on_phone_is_removed(self, client, user_token_headers, test_patient, db_session):
+        from app.family.metric_models import FamilyHealthConnectRecord, FamilyHealthMetric
+        from app.models.clinical import Vitals
+        url = "/api/v1/family/health-import/connect"
+        records = [
+            {"type": "blood_glucose", "time": "2026-10-03T08:00:00", "value": 6, "unit": "mmol/L", "id": "g-1", "version": 5},
+            {"type": "sleep", "time": "2026-10-02T23:00:00", "end": "2026-10-03T07:00:00", "value": 450, "id": "s-1", "version": 5},
+        ]
+        client.post(url, headers=user_token_headers, json={"patient_id": test_patient.id, "records": records})
+        assert db_session.query(FamilyHealthMetric).filter_by(patient_id=test_patient.id, kind="sleep").count() == 1
+        r = client.post(url, headers=user_token_headers, json={
+            "patient_id": test_patient.id, "records": [], "deleted": ["g-1", "s-1", "unknown"]})
+        assert r.status_code == 201, r.text
+        assert r.json()["deleted"] == 2
+        db_session.expire_all()
+        assert db_session.query(FamilyHealthMetric).filter_by(patient_id=test_patient.id, kind="sleep").count() == 0
+        assert db_session.query(Vitals).filter(
+            Vitals.patient_id == test_patient.id, Vitals.blood_glucose.isnot(None)).count() == 0
+        assert db_session.query(FamilyHealthConnectRecord).filter_by(patient_id=test_patient.id).count() == 0
+
+    def test_deletion_leaves_other_sources(self, client, user_token_headers, test_patient, db_session):
+        from datetime import datetime
+        from app.family.metric_models import FamilyHealthConnectRecord
+        from app.models.clinical import Vitals
+        when = datetime(2026, 10, 4, 8, 0)
+        db_session.add(Vitals(patient_id=test_patient.id, recorded_date=when, blood_glucose=110, import_source="samsung"))
+        db_session.add(FamilyHealthConnectRecord(patient_id=test_patient.id, record_id="g-2", kind="blood_glucose", recorded=when))
+        db_session.commit()
+        client.post("/api/v1/family/health-import/connect", headers=user_token_headers,
+                    json={"patient_id": test_patient.id, "records": [], "deleted": ["g-2"]})
+        db_session.expire_all()
+        assert db_session.query(Vitals).filter(
+            Vitals.patient_id == test_patient.id, Vitals.blood_glucose.isnot(None)).count() == 1
+
     def test_other_persons_record(self, client, admin_token_headers, test_patient):
         r = client.post(
             "/api/v1/family/health-import/connect",

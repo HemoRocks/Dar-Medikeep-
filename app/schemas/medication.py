@@ -27,6 +27,27 @@ if TYPE_CHECKING:
 MAX_REMINDER_TIMES = 12
 MAX_REMINDER_MESSAGE_LENGTH = 200
 VALID_REMINDER_DAYS = frozenset(range(7))  # 0 = Monday … 6 = Sunday
+MAX_SUPPLY_ON_HAND = 100000
+MAX_DOSES_PER_DAY = 48
+MAX_REFILL_ALERT_DAYS = 90
+
+
+def _validate_supply_on_hand(v):
+    if v is not None and not 0 <= v <= MAX_SUPPLY_ON_HAND:
+        raise ValueError(f"Supply on hand must be between 0 and {MAX_SUPPLY_ON_HAND}")
+    return v
+
+
+def _validate_doses_per_day(v):
+    if v is not None and not 0 < v <= MAX_DOSES_PER_DAY:
+        raise ValueError(f"Doses per day must be above 0 and at most {MAX_DOSES_PER_DAY}")
+    return v
+
+
+def _validate_refill_alert_days(v):
+    if v is not None and not 1 <= v <= MAX_REFILL_ALERT_DAYS:
+        raise ValueError(f"Refill alert days must be between 1 and {MAX_REFILL_ALERT_DAYS}")
+    return v
 
 
 def _normalize_reminder_times(value):
@@ -89,6 +110,11 @@ class MedicationBase(TaggedEntityMixin):
     reminder_times: Optional[List[str]] = None
     reminder_message: Optional[str] = None
     reminder_days: Optional[List[int]] = None
+    supply_on_hand: Optional[float] = None
+    supply_counted_on: Optional[date] = None
+    doses_per_day: Optional[float] = None
+    refill_reminder_enabled: bool = False
+    refill_alert_days: Optional[int] = 7
 
     @model_validator(mode="before")
     @classmethod
@@ -110,6 +136,10 @@ class MedicationBase(TaggedEntityMixin):
                 "notes",
                 "side_effects",
                 "reminder_message",
+                "supply_on_hand",
+                "supply_counted_on",
+                "doses_per_day",
+                "refill_alert_days",
             ]:
                 if field in values and values[field] == "":
                     values[field] = None
@@ -129,6 +159,21 @@ class MedicationBase(TaggedEntityMixin):
     @classmethod
     def validate_reminder_days(cls, v):
         return _normalize_reminder_days(v)
+
+    @field_validator("supply_on_hand")
+    @classmethod
+    def validate_supply_on_hand(cls, v):
+        return _validate_supply_on_hand(v)
+
+    @field_validator("doses_per_day")
+    @classmethod
+    def validate_doses_per_day(cls, v):
+        return _validate_doses_per_day(v)
+
+    @field_validator("refill_alert_days")
+    @classmethod
+    def validate_refill_alert_days(cls, v):
+        return _validate_refill_alert_days(v)
 
     @field_validator("medication_name")
     @classmethod
@@ -282,6 +327,11 @@ class MedicationUpdate(TaggedEntityUpdateMixin):
     reminder_times: Optional[List[str]] = None
     reminder_message: Optional[str] = None
     reminder_days: Optional[List[int]] = None
+    supply_on_hand: Optional[float] = None
+    supply_counted_on: Optional[date] = None
+    doses_per_day: Optional[float] = None
+    refill_reminder_enabled: Optional[bool] = None
+    refill_alert_days: Optional[int] = None
 
     MERGED_RULES: ClassVar[tuple[MergedRule, ...]] = (
         MergedRule(
@@ -304,6 +354,21 @@ class MedicationUpdate(TaggedEntityUpdateMixin):
     def validate_reminder_days(cls, v):
         return _normalize_reminder_days(v)
 
+    @field_validator("supply_on_hand")
+    @classmethod
+    def validate_supply_on_hand(cls, v):
+        return _validate_supply_on_hand(v)
+
+    @field_validator("doses_per_day")
+    @classmethod
+    def validate_doses_per_day(cls, v):
+        return _validate_doses_per_day(v)
+
+    @field_validator("refill_alert_days")
+    @classmethod
+    def validate_refill_alert_days(cls, v):
+        return _validate_refill_alert_days(v)
+
     @model_validator(mode="before")
     @classmethod
     def clean_empty_strings(cls, values):
@@ -325,6 +390,10 @@ class MedicationUpdate(TaggedEntityUpdateMixin):
                 "notes",
                 "side_effects",
                 "reminder_message",
+                "supply_on_hand",
+                "supply_counted_on",
+                "doses_per_day",
+                "refill_alert_days",
             ]:
                 if field in values and values[field] == "":
                     values[field] = None

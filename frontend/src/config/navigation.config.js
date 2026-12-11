@@ -214,6 +214,15 @@ export const NAVIGATION_SECTIONS = {
         icon: '🏷️',
         id: 'tag-management',
       },
+      // FAMILY: one-tap doctor visit summary PDF
+      {
+        nameKey: 'family:doctorVisit.nav',
+        name: 'Doctor visit PDF',
+        path: '/reports/doctor-visit',
+        icon: '🩺',
+        id: 'doctor-visit',
+        featured: true,
+      },
       {
         nameKey: 'sidebarNav.items.customReports',
         name: 'Custom Reports',

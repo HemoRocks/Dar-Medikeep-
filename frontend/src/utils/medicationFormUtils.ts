@@ -25,7 +25,20 @@ export interface MedicationFormData {
   reminder_times: string[];
   reminder_days: number[] | null;
   reminder_message: string;
+  supply_on_hand?: string | number;
+  supply_counted_on?: string;
+  doses_per_day?: string | number;
+  refill_reminder_enabled?: boolean;
+  refill_alert_days?: string | number;
 }
+
+const toOptionalNumber = (value: unknown): number | null =>
+  value === '' ||
+  value === null ||
+  value === undefined ||
+  Number.isNaN(Number(value))
+    ? null
+    : Number(value);
 
 export const INITIAL_MEDICATION_FORM_DATA: MedicationFormData = {
   medication_name: '',
@@ -47,6 +60,11 @@ export const INITIAL_MEDICATION_FORM_DATA: MedicationFormData = {
   reminder_times: [],
   reminder_days: null,
   reminder_message: '',
+  supply_on_hand: '',
+  supply_counted_on: '',
+  doses_per_day: '',
+  refill_reminder_enabled: false,
+  refill_alert_days: 7,
 };
 
 /** Error message to show, or null when the form can be submitted. Checked in this order. */
@@ -101,6 +119,11 @@ export const buildMedicationPayload = (
         ? form.reminder_days
         : null,
     reminder_message: form.reminder_message?.trim() || null,
+    supply_on_hand: toOptionalNumber(form.supply_on_hand),
+    supply_counted_on: form.supply_counted_on || null,
+    doses_per_day: toOptionalNumber(form.doses_per_day),
+    refill_reminder_enabled: Boolean(form.refill_reminder_enabled),
+    refill_alert_days: toOptionalNumber(form.refill_alert_days) ?? 7,
   };
   // Dates are only sent when set
   if (form.effective_period_start) {

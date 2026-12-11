@@ -17,6 +17,8 @@ import {
   Alert,
   ActionIcon,
   Chip,
+  NumberInput,
+  Divider,
 } from '@mantine/core';
 import DarTimeInput from '../../family/DarTimeInput'; // FAMILY
 import { DateInput } from '../adapters/DateInput';
@@ -57,6 +59,7 @@ import RecordLinkTabButtons from '../shared/RecordLinkTabButtons';
 import { useSubDialog } from '../../contexts/SubDialogContext';
 import FormErrorPopup from '../shared/FormErrorPopup';
 import RecordForm from '../shared/RecordForm';
+import { getSupplyEstimate, todayIso } from '../../utils/medicationSupply';
 
 const REMINDER_TIME_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 // Mirrors MAX_REMINDER_TIMES in app/schemas/medication.py
@@ -88,7 +91,7 @@ const MantineMedicationForm = ({
   const linkPanelDescription = useLinkPanelDescription();
   // Set when this dialog was opened from inside another one (inline create)
   const subDialog = useSubDialog();
-  const { dateInputFormat, dateParser } = useDateFormat();
+  const { dateInputFormat, dateParser, formatDate } = useDateFormat();
 
   // Tab state management
   const [activeTab, setActiveTab] = useState('basic');
@@ -309,6 +312,30 @@ const MantineMedicationForm = ({
           />
         );
 
+      case 'number':
+        return (
+          <NumberInput
+            {...commonProps}
+            value={formData[field.name] ?? ''}
+            min={field.min}
+            max={field.max}
+            decimalScale={field.decimalScale ?? 0}
+            allowNegative={false}
+            onChange={value => {
+              onInputChange({ target: { name: field.name, value } });
+              // A new count restarts the countdown from today
+              if (field.name === 'supply_on_hand') {
+                onInputChange({
+                  target: {
+                    name: 'supply_counted_on',
+                    value: value === '' ? '' : todayIso(),
+                  },
+                });
+              }
+            }}
+          />
+        );
+
       case 'textarea':
         return (
           <Textarea
@@ -515,6 +542,8 @@ const MantineMedicationForm = ({
     f => f.section === 'reminders'
   );
   const notesFields = medicationFormFields.filter(f => f.section === 'notes');
+  const refillFields = medicationFormFields.filter(f => f.section === 'refill');
+  const supplyEstimate = getSupplyEstimate(formData);
 
   const remindersEnabled = Boolean(formData.reminder_enabled);
   const showNoChannelWarning = remindersEnabled && !hasReminderChannel;
@@ -753,6 +782,44 @@ const MantineMedicationForm = ({
                       {t(
                         'medications.reminders.saveBeforeTest',
                         'Save the medication first to send a test reminder.'
+                      )}
+                    </Text>
+                  )}
+                  <Divider
+                    label={t('medications.refill.title', 'Refills')}
+                    labelPosition="left"
+                  />
+                  <Grid>
+                    {refillFields.map(field => (
+                      <Grid.Col
+                        span={{ base: 12, sm: field.gridColumn || 12 }}
+                        key={field.name}
+                      >
+                        {renderField(field)}
+                      </Grid.Col>
+                    ))}
+                  </Grid>
+                  {supplyEstimate ? (
+                    <Alert
+                      color={supplyEstimate.low ? 'orange' : 'teal'}
+                      icon={<IconAlertCircle size={16} />}
+                      data-testid="supply-estimate"
+                    >
+                      <Text size="sm">
+                        {t('medications.refill.estimate', {
+                          count: supplyEstimate.daysLeft,
+                          remaining: supplyEstimate.remaining,
+                          date: formatDate(supplyEstimate.runsOutOn),
+                          defaultValue:
+                            'About {{remaining}} left, enough for {{count}} days (until {{date}}).',
+                        })}
+                      </Text>
+                    </Alert>
+                  ) : (
+                    <Text size="xs" c="dimmed">
+                      {t(
+                        'medications.refill.needsCount',
+                        'Enter how many you have now and a daily amount (or reminder times) to see how long it lasts.'
                       )}
                     </Text>
                   )}
