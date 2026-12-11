@@ -55,6 +55,7 @@ import { buildEntityUrl } from '../utils/entityNavigation';
 import LanguageSwitcher from '../components/shared/LanguageSwitcher';
 import ThemeToggle from '../components/ui/ThemeToggle';
 import AppName from './AppName';
+import { SidebarSwitcher } from './WhoseRecords';
 
 const ICONS = {
   'patient-info': IconUser,
@@ -204,6 +205,8 @@ export default function DarSidebar({ isAdmin, onLogout }) {
           <AppName />
         </span>
       </a>
+
+      <SidebarSwitcher />
 
       <nav className="dar-side-nav">
         {PINNED.map(p => (

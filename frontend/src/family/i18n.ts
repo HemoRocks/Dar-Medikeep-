@@ -215,6 +215,7 @@ const en = {
   },
   whose: {
     showing: 'Showing records for',
+    viewing: 'Viewing',
     switch: 'Switch',
     aria: "Showing {{name}}'s records. Switch family member",
     title: 'Who are you looking after?',
@@ -889,6 +890,7 @@ const ar: typeof en = {
     on: 'تذكير الأدوية يعمل على هذا الهاتف.',
   },
   whose: {
+    viewing: 'تعرض ملف',
     showing: 'تعرض سجلات',
     switch: 'تبديل',
     aria: 'تعرض سجلات {{name}}. تبديل فرد العائلة',
