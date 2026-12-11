@@ -6,11 +6,9 @@ import {
   Grid,
   Card,
   Text,
-  Title,
   Group,
   Stack,
   Badge,
-  ActionIcon,
   Paper,
   SimpleGrid,
   ThemeIcon,
@@ -37,7 +35,6 @@ import {
   IconSettings,
   IconChevronRight,
   IconAlertCircle,
-  IconX,
   IconPhoneCall,
   IconUsers,
   IconShield,
@@ -70,12 +67,16 @@ import {
   isActivityClickable,
 } from '../utils/activityNavigation';
 import AppName from '../family/AppName'; // FAMILY
+import DarGreeting from '../family/DarGreeting'; // FAMILY
+import TodayDoses from '../family/doses/TodayDoses'; // FAMILY
+import { usePatientPermissions } from '../hooks/usePatientPermissions'; // FAMILY
 import { activityAction, activityText, utcTime } from '../family/activityText'; // FAMILY
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const { t } = useTranslation(['navigation', 'common', 'shared']);
   const { formatDateTime } = useDateFormat();
+  const { isViewOnly } = usePatientPermissions(); // FAMILY
   const { colorScheme } = useMantineColorScheme();
   const { isMobile } = useViewport();
   const { user: authUser } = useAuth();
@@ -97,13 +98,6 @@ const Dashboard = () => {
   const [patientSelectorLoading, setPatientSelectorLoading] = useState(false);
   const [initialLoadComplete, setInitialLoadComplete] = useState(false);
   const [lastActivityUpdate, setLastActivityUpdate] = useState(null);
-  const [showWelcomeBox, setShowWelcomeBox] = useState(() => {
-    // Check if user has dismissed the welcome box for this user
-    const dismissed = localStorage.getItem(
-      `welcomeBox_dismissed_${authUser?.id || 'guest'}`
-    );
-    return dismissed !== 'true';
-  });
 
   // Combine loading states - only show full loading screen during initial load
   const loading =
@@ -148,17 +142,6 @@ const Dashboard = () => {
     return () => clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- restart interval only when patient changes; fetchRecentActivity is stable in component scope
   }, [currentPatient]);
-
-  useEffect(() => {
-    if (authUser && currentPatient) {
-      // Reset welcome box for new user login (different user)
-      const currentUserId = authUser.id;
-      const dismissed = localStorage.getItem(
-        `welcomeBox_dismissed_${currentUserId}`
-      );
-      setShowWelcomeBox(dismissed !== 'true');
-    }
-  }, [authUser, currentPatient]);
 
   const handlePatientChange = async newPatient => {
     // Prevent infinite loops by checking if patient actually changed
@@ -503,12 +486,9 @@ const Dashboard = () => {
           <Box
             className="icon-circle"
             mb="xs"
-            style={{ background: `var(--mantine-color-${module.color}-light)` }}
+            /* FAMILY: one calm accent tone for every tile (Dar) */
           >
-            <Icon
-              size={20}
-              color={`var(--mantine-color-${module.color}-filled)`}
-            />
+            <Icon size={22} stroke={1.6} aria-hidden="true" />
           </Box>
           <Text size="13px" fw={600} ta="center">
             {module.title}
@@ -728,77 +708,10 @@ const Dashboard = () => {
         variant="dashboard"
         showBackButton={false}
       />
-
       <Stack gap={{ base: 16, md: 20 }} mt={{ base: 12, md: 20 }}>
-        {/* Welcome Section */}
-        {showWelcomeBox && (
-          <Paper
-            p="14px 20px"
-            radius="md"
-            bg="var(--mantine-primary-color-filled)"
-            c="white"
-            pos="relative"
-          >
-            <ActionIcon
-              variant="subtle"
-              color="rgba(255,255,255,0.7)"
-              size="sm"
-              pos="absolute"
-              top={8}
-              right={8}
-              onClick={() => {
-                setShowWelcomeBox(false);
-                // Persist the dismissal for this user
-                if (authUser?.id) {
-                  localStorage.setItem(
-                    `welcomeBox_dismissed_${authUser.id}`,
-                    'true'
-                  );
-                }
-              }}
-              title="Close welcome message"
-              style={{
-                zIndex: 1,
-              }}
-            >
-              <IconX size={14} />
-            </ActionIcon>
-
-            <Flex
-              justify="space-between"
-              align="center"
-              pe={{ base: 32, sm: 'xl' }}
-              direction={{ base: 'column', sm: 'row' }}
-              gap={{ base: 8, sm: 'xs' }}
-              wrap="wrap"
-            >
-              <div>
-                <Title order={2} size="18px" fw={600} mb={4}>
-                  {t('dashboard.title', 'MediKeep Dashboard')}
-                </Title>
-                <Text size="13px" opacity={0.9}>
-                  {t(
-                    'dashboard.subtitle',
-                    'Manage your health information securely'
-                  )}
-                </Text>
-              </div>
-              {authUser && (
-                <Badge
-                  bg="rgba(255,255,255,0.2)"
-                  variant="filled"
-                  size="lg"
-                  radius="xl"
-                  style={{ alignSelf: 'flex-start' }}
-                >
-                  {t('dashboard.hello', 'Hello')},{' '}
-                  {authUser.fullName || authUser.full_name || authUser.username}
-                  !
-                </Badge>
-              )}
-            </Flex>
-          </Paper>
-        )}
+        {/* FAMILY: Dar greeting (design board "Dashboard")
+            in place of upstream's "MediKeep Dashboard" welcome banner */}
+        <DarGreeting name={currentPatient?.first_name} />
 
         {/* Patient Selector and Search Bar - Responsive Layout */}
         <Flex
@@ -867,6 +780,9 @@ const Dashboard = () => {
         <Grid mb={24}>
           <Grid.Col span={{ base: 12, sm: 8 }}>
             <Stack gap={{ base: 16, md: 24 }}>
+              {/* FAMILY: today's doses first, as on the design board */}
+              <TodayDoses patient={currentPatient} canEdit={!isViewOnly} />
+
               {/* Core Medical Information */}
               <div>
                 <Text size="16px" fw={600} mb={12}>
@@ -968,16 +884,9 @@ const Dashboard = () => {
                         withBorder
                       >
                         <Group gap="sm">
-                          <Box
-                            className="dashboard-resource-icon"
-                            style={{
-                              background: `var(--mantine-color-${module.color}-light)`,
-                            }}
-                          >
-                            <Icon
-                              size={12}
-                              color={`var(--mantine-color-${module.color}-filled)`}
-                            />
+                          {/* FAMILY: calm accent tone (Dar) */}
+                          <Box className="dashboard-resource-icon">
+                            <Icon size={18} stroke={1.6} aria-hidden="true" />
                           </Box>
                           <Text size="13px" fw={500} style={{ flex: 1 }}>
                             {module.title}

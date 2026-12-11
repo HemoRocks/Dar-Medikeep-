@@ -594,6 +594,13 @@ const en = {
     edit: 'Edit',
     delete: 'Delete',
   },
+  home: {
+    morning: 'Good morning',
+    afternoon: 'Good afternoon',
+    evening: 'Good evening',
+    helloName: '{{hello}}, {{name}}',
+    doctorReport: 'Doctor report',
+  },
   doses: {
     title: 'Today',
     whose: "{{name}}'s medicines",
@@ -1261,6 +1268,13 @@ const ar: typeof en = {
     view: 'عرض',
     edit: 'تعديل',
     delete: 'حذف',
+  },
+  home: {
+    morning: 'صباح الخير',
+    afternoon: 'مساء الخير',
+    evening: 'مساء الخير',
+    helloName: '{{hello}} يا {{name}}',
+    doctorReport: 'تقرير للطبيب',
   },
   doses: {
     title: 'اليوم',
