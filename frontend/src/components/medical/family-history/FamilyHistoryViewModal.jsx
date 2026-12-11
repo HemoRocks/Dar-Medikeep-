@@ -1,5 +1,4 @@
 import {
-  Modal,
   Stack,
   Group,
   Text,
@@ -19,6 +18,7 @@ import logger from '../../../services/logger';
 import { useDateFormat } from '../../../hooks/useDateFormat';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 // Style constants matching the main component
 const CARD_STYLES = {
@@ -170,7 +170,7 @@ const FamilyHistoryViewModal = ({
     const age = calculateAge(member.birth_year, member.death_year);
 
     return (
-      <Modal
+      <DetailModal
         opened={isOpen}
         onClose={onClose}
         zIndex={2000}
@@ -512,7 +512,7 @@ const FamilyHistoryViewModal = ({
             disableEditTooltip={disableEditTooltip}
           />
         </Stack>
-      </Modal>
+      </DetailModal>
     );
   } catch (error) {
     handleError(error, 'render');

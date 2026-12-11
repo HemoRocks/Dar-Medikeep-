@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Badge,
   Group,
   Stack,
@@ -21,7 +20,10 @@ import {
 } from '@tabler/icons-react';
 import { navigateToEntity } from '../../../utils/linkNavigation';
 import { formatTimeToAmPm } from '../../../utils/dateUtils';
-import { getReminderBlockerDescriptors, REMINDER_BLOCKERS } from '../../../utils/medicationReminders';
+import {
+  getReminderBlockerDescriptors,
+  REMINDER_BLOCKERS,
+} from '../../../utils/medicationReminders';
 import { useDateFormat } from '../../../hooks/useDateFormat';
 import { useTagColors } from '../../../hooks/useTagColors';
 import StatusBadge from '../StatusBadge';
@@ -35,6 +37,7 @@ import RecordVisitsTab from '../../shared/RecordVisitsTab';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const MedicationViewModal = ({
   isOpen,
@@ -103,7 +106,7 @@ const MedicationViewModal = ({
   const practitionerDisplay = getPractitionerDisplay(medication);
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={`${medication.medication_name} - ${t('shared:tabs.details', 'Details')}`}
@@ -522,7 +525,15 @@ const MedicationViewModal = ({
                             <Badge key={day} variant="outline" color="blue">
                               {t(
                                 `medical:medications.reminders.days.${['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][day]}`,
-                                ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][day]
+                                [
+                                  'Mon',
+                                  'Tue',
+                                  'Wed',
+                                  'Thu',
+                                  'Fri',
+                                  'Sat',
+                                  'Sun',
+                                ][day]
                               )}
                             </Badge>
                           ))}
@@ -669,7 +680,7 @@ const MedicationViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

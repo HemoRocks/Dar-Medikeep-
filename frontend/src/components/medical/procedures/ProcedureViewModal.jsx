@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Modal,
   Tabs,
   Stack,
   Group,
@@ -31,6 +30,7 @@ import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const ProcedureViewModal = ({
   isOpen,
@@ -100,7 +100,7 @@ const ProcedureViewModal = ({
     );
 
     return (
-      <Modal
+      <DetailModal
         opened={isOpen}
         onClose={onClose}
         title={t('procedures.viewModal.title', 'Procedure Details')}
@@ -523,7 +523,7 @@ const ProcedureViewModal = ({
             disableEditTooltip={disableEditTooltip}
           />
         </Stack>
-      </Modal>
+      </DetailModal>
     );
   } catch (error) {
     handleError(error, 'render');

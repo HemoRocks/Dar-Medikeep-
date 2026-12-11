@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Modal,
   Tabs,
   Stack,
   Group,
@@ -36,6 +35,7 @@ import { useTreatmentLinkCounts } from '../../../hooks/useTreatmentLinkCounts';
 import CollapsibleLinkTabs from '../../shared/CollapsibleLinkTabs';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const TreatmentViewModal = ({
   isOpen,
@@ -191,7 +191,7 @@ const TreatmentViewModal = ({
   );
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('treatments.viewModal.title', 'Treatment Details')}
@@ -645,7 +645,7 @@ const TreatmentViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

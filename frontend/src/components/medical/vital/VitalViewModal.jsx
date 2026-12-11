@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Stack,
   Group,
   Text,
@@ -39,6 +38,7 @@ import StatusBadge from '../StatusBadge';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import { glucoseDisplay } from '../../../family/glucose'; // FAMILY
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 // BMI conversion factor for imperial units (pounds and inches)
 const BMI_IMPERIAL_CONVERSION_FACTOR = 703;
@@ -236,7 +236,7 @@ const VitalViewModal = ({
   ];
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('vitals:modal.title', 'Vital Signs Details')}
@@ -397,7 +397,7 @@ const VitalViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

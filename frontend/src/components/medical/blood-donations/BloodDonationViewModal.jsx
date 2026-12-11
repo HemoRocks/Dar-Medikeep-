@@ -1,13 +1,5 @@
 import PropTypes from 'prop-types';
-import {
-  Modal,
-  Stack,
-  Group,
-  Text,
-  Badge,
-  SimpleGrid,
-  Title,
-} from '@mantine/core';
+import { Stack, Group, Text, Badge, SimpleGrid, Title } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import { useDateFormat } from '../../../hooks/useDateFormat';
@@ -22,6 +14,7 @@ import {
   formatTemperature,
   formatHemoglobin,
 } from './BloodDonationCard';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const DetailItem = ({ label, value }) => (
   <Stack gap="xs">
@@ -73,7 +66,7 @@ const BloodDonationViewModal = ({
   ].filter(item => item.value);
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('bloodDonations.viewModal.title', 'Blood Donation Details')}
@@ -155,7 +148,7 @@ const BloodDonationViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

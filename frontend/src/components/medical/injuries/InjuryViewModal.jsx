@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Modal,
   Tabs,
   Box,
   Stack,
@@ -27,6 +26,7 @@ import { rememberEditTab } from '../../../utils/editTabHandoff';
 import RecordLinkTabButtons from '../../shared/RecordLinkTabButtons';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const InjuryViewModal = ({
   isOpen,
@@ -141,7 +141,7 @@ const InjuryViewModal = ({
   );
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={
@@ -373,7 +373,7 @@ const InjuryViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

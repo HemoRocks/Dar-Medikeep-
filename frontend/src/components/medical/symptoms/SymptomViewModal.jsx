@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Modal,
   Badge,
   Button,
   Group,
@@ -42,6 +41,7 @@ import { usePagination } from '../../../hooks/usePagination';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
 import confirmDialog from '../../../family/confirmDialog'; // FAMILY: app-styled confirm
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const SymptomViewModal = ({
   navigate,
@@ -152,7 +152,7 @@ const SymptomViewModal = ({
   const visibleOccurrences = paginateData(occurrences);
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('symptoms.viewModal.title', '{{name}} - Details', {
@@ -621,7 +621,7 @@ const SymptomViewModal = ({
           )}
         </ViewModalFooter>
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

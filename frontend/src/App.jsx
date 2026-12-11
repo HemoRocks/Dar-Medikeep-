@@ -48,6 +48,7 @@ const FamilyCalendar = lazy(() => import('./family/calendar/FamilyCalendar')); /
 const LabImport = lazy(() => import('./family/labs/LabImport')); // FAMILY
 const LabInsights = lazy(() => import('./family/labs/LabInsights')); // FAMILY
 import BottomTabBar from './family/BottomTabBar'; // FAMILY
+import KeyboardShortcuts from './family/KeyboardShortcuts'; // FAMILY (G4)
 import InstallPrompt from './family/InstallPrompt'; // FAMILY
 import NativeShell from './family/native/NativeShell'; // FAMILY: Android app
 const SyncPage = lazy(() => import('./family/native/SyncPage')); // FAMILY: Android app
@@ -471,6 +472,7 @@ function App() {
                     <NavigationTracker />
                     <WhatsNewTrigger />
                     <BottomTabBar /> {/* FAMILY */}
+                    <KeyboardShortcuts /> {/* FAMILY (G4) */}
                     <InstallPrompt /> {/* FAMILY */}
                     <NativeShell /> {/* FAMILY: Android app */}
                     {/* <ActivityTracker /> */}

@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
-  Modal,
   Stack,
   Group,
   Text,
@@ -21,6 +20,7 @@ import logger from '../../../services/logger';
 import PracticeEditModal from './PracticeEditModal';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const PractitionerViewModal = ({
   isOpen,
@@ -95,7 +95,7 @@ const PractitionerViewModal = ({
   const notSpecified = t('shared:labels.notSpecified', 'Not specified');
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('practitioners.viewModal.title', 'Practitioner Details')}
@@ -479,7 +479,10 @@ const PractitionerViewModal = ({
         <ViewModalFooter
           onClose={onClose}
           onEdit={handleEdit}
-          editLabel={t('practitioners.viewModal.editButton', 'Edit Practitioner')}
+          editLabel={t(
+            'practitioners.viewModal.editButton',
+            'Edit Practitioner'
+          )}
         />
       </Stack>
 
@@ -490,7 +493,7 @@ const PractitionerViewModal = ({
         practiceData={practiceDetails}
         onSaved={handlePracticeSaved}
       />
-    </Modal>
+    </DetailModal>
   );
 };
 

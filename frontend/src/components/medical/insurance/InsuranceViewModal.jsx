@@ -2,7 +2,6 @@ import logger from '../../../services/logger';
 
 import React, { useState } from 'react';
 import {
-  Modal,
   Title,
   Text,
   Group,
@@ -37,6 +36,7 @@ import { useTranslation } from 'react-i18next';
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const InsuranceViewModal = ({
   isOpen,
@@ -262,7 +262,7 @@ const InsuranceViewModal = ({
   );
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={`${insurance.company_name} - ${t('insurance.viewModal.title', 'Insurance Details')}`}
@@ -396,7 +396,7 @@ const InsuranceViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

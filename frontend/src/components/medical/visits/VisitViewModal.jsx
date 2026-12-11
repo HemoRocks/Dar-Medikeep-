@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Modal,
   Stack,
   Title,
   Text,
@@ -32,6 +31,7 @@ import NotesView from '../../shared/NotesView';
 import UpcomingVisitBadge from './UpcomingVisitBadge';
 import { withStartTime } from '../../../utils/upcomingVisits';
 import { formatReminderOffset } from '../../../utils/visitReminders';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const VisitViewModal = ({
   isOpen,
@@ -149,7 +149,7 @@ const VisitViewModal = ({
     const condition = getConditionDetails(visit.condition_id);
 
     return (
-      <Modal
+      <DetailModal
         opened={isOpen}
         onClose={() => !isBlocking && onClose()}
         title={t('visits.viewModal.title', 'Visit - {{date}}', {
@@ -529,7 +529,7 @@ const VisitViewModal = ({
             disableEditTooltip={disableEditTooltip}
           />
         </Stack>
-      </Modal>
+      </DetailModal>
     );
   } catch (error) {
     handleError(error, 'render');

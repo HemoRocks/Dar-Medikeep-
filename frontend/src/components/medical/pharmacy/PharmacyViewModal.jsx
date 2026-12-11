@@ -1,5 +1,4 @@
 import {
-  Modal,
   Stack,
   Group,
   Text,
@@ -14,8 +13,15 @@ import {
 import logger from '../../../services/logger';
 import { useTranslation } from 'react-i18next';
 import ViewModalFooter from '../../shared/ViewModalFooter';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
-const PharmacyViewModal = ({ isOpen, onClose, pharmacy, onEdit, navigate: _navigate }) => {
+const PharmacyViewModal = ({
+  isOpen,
+  onClose,
+  pharmacy,
+  onEdit,
+  navigate: _navigate,
+}) => {
   const { t } = useTranslation(['common', 'shared']);
 
   const handleError = error => {
@@ -47,7 +53,7 @@ const PharmacyViewModal = ({ isOpen, onClose, pharmacy, onEdit, navigate: _navig
   };
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={handleClose}
       title={t('pharmacies.viewModal.title', 'Pharmacy Details')}
@@ -228,7 +234,7 @@ const PharmacyViewModal = ({ isOpen, onClose, pharmacy, onEdit, navigate: _navig
 
         <ViewModalFooter onClose={handleClose} onEdit={handleEdit} />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import {
-  Modal,
   Tabs,
   Stack,
   Group,
@@ -26,6 +25,7 @@ import DocumentManagerWithProgress from '../../shared/DocumentManagerWithProgres
 import { rememberEditTab } from '../../../utils/editTabHandoff';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const ImmunizationViewModal = ({
   isOpen,
@@ -78,7 +78,7 @@ const ImmunizationViewModal = ({
   );
 
   return (
-    <Modal
+    <DetailModal
       opened={isOpen}
       onClose={onClose}
       title={t('immunizations.viewModal.title', 'Immunization Details')}
@@ -428,7 +428,7 @@ const ImmunizationViewModal = ({
           disableEditTooltip={disableEditTooltip}
         />
       </Stack>
-    </Modal>
+    </DetailModal>
   );
 };
 

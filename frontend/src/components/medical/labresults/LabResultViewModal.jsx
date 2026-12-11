@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Modal,
   Stack,
   Title,
   SimpleGrid,
@@ -32,6 +31,7 @@ import { rememberEditTab } from '../../../utils/editTabHandoff';
 import { listCountState } from '../../../utils/linkCountStore';
 import ViewModalFooter from '../../shared/ViewModalFooter';
 import NotesView from '../../shared/NotesView';
+import DetailModal from '../../../family/DetailModal'; // FAMILY (G4): side pane on wide screens
 
 const LabResultViewModal = ({
   isOpen,
@@ -83,13 +83,7 @@ const LabResultViewModal = ({
     if (activeTab in conditionalTabs && !conditionalTabs[activeTab]) {
       setActiveTab('overview');
     }
-  }, [
-    isOpen,
-    activeTab,
-    isGroupedResult,
-    labResult?.notes,
-    hasTestComponents,
-  ]);
+  }, [isOpen, activeTab, isGroupedResult, labResult?.notes, hasTestComponents]);
 
   const handleError = (error, context) => {
     logger.error('lab_result_view_modal_error', {
@@ -141,7 +135,7 @@ const LabResultViewModal = ({
     );
 
     return (
-      <Modal
+      <DetailModal
         opened={isOpen}
         onClose={() => !isBlocking && onClose()}
         title={
@@ -244,9 +238,14 @@ const LabResultViewModal = ({
                             <Text fw={600} size="sm" c="dimmed">
                               {t('shared:labels.category', 'Category')}
                             </Text>
-                            <Text c={labResult.test_category ? 'inherit' : 'dimmed'}>
+                            <Text
+                              c={labResult.test_category ? 'inherit' : 'dimmed'}
+                            >
                               {labResult.test_category ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
@@ -255,7 +254,10 @@ const LabResultViewModal = ({
                             </Text>
                             <Text c={labResult.facility ? 'inherit' : 'dimmed'}>
                               {labResult.facility ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
@@ -266,12 +268,22 @@ const LabResultViewModal = ({
                           </Stack>
                           <Stack gap="xs">
                             <Text fw={600} size="sm" c="dimmed">
-                              {t('shared:labels.completedDate', 'Completed Date')}
+                              {t(
+                                'shared:labels.completedDate',
+                                'Completed Date'
+                              )}
                             </Text>
-                            <Text c={labResult.completed_date ? 'inherit' : 'dimmed'}>
+                            <Text
+                              c={
+                                labResult.completed_date ? 'inherit' : 'dimmed'
+                              }
+                            >
                               {labResult.completed_date
                                 ? formatDate(labResult.completed_date)
-                                : t('common:labels.notCompleted', 'Not completed')}
+                                : t(
+                                    'common:labels.notCompleted',
+                                    'Not completed'
+                                  )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
@@ -294,11 +306,18 @@ const LabResultViewModal = ({
                             <Text fw={600} size="sm" c="dimmed">
                               {t('shared:labels.doctor', 'Doctor')}
                             </Text>
-                            <Text c={labResult.practitioner_id ? 'inherit' : 'dimmed'}>
+                            <Text
+                              c={
+                                labResult.practitioner_id ? 'inherit' : 'dimmed'
+                              }
+                            >
                               {labResult.practitioner_id
                                 ? practitioner?.name ||
                                   `Practitioner ID: ${labResult.practitioner_id}`
-                                : t('shared:labels.notSpecified', 'Not specified')}
+                                : t(
+                                    'shared:labels.notSpecified',
+                                    'Not specified'
+                                  )}
                             </Text>
                           </Stack>
                           {practitioner?.specialty && (
@@ -330,7 +349,10 @@ const LabResultViewModal = ({
                             </Text>
                             <Text>
                               {labResult.test_code ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
@@ -339,16 +361,27 @@ const LabResultViewModal = ({
                             </Text>
                             <Text>
                               {labResult.test_category ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
                             <Text fw={600} size="sm" c="dimmed">
-                              {t('labresults:modal.labels.testType', 'Test Type')}
+                              {t(
+                                'labresults:modal.labels.testType',
+                                'Test Type'
+                              )}
                             </Text>
-                            <Text c={labResult.test_type ? 'inherit' : 'dimmed'}>
+                            <Text
+                              c={labResult.test_type ? 'inherit' : 'dimmed'}
+                            >
                               {labResult.test_type ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                           <Stack gap="xs">
@@ -357,7 +390,10 @@ const LabResultViewModal = ({
                             </Text>
                             <Text c={labResult.facility ? 'inherit' : 'dimmed'}>
                               {labResult.facility ||
-                                t('shared:labels.notSpecified', 'Not specified')}
+                                t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                             </Text>
                           </Stack>
                         </SimpleGrid>
@@ -386,7 +422,10 @@ const LabResultViewModal = ({
                               <StatusBadge status={labResult.labs_result} />
                             ) : (
                               <Text c="dimmed">
-                                {t('shared:labels.notSpecified', 'Not specified')}
+                                {t(
+                                  'shared:labels.notSpecified',
+                                  'Not specified'
+                                )}
                               </Text>
                             )}
                           </Stack>
@@ -398,20 +437,31 @@ const LabResultViewModal = ({
                           </Stack>
                           <Stack gap="xs">
                             <Text fw={600} size="sm" c="dimmed">
-                              {t('shared:labels.completedDate', 'Completed Date')}
+                              {t(
+                                'shared:labels.completedDate',
+                                'Completed Date'
+                              )}
                             </Text>
                             <Text
-                              c={labResult.completed_date ? 'inherit' : 'dimmed'}
+                              c={
+                                labResult.completed_date ? 'inherit' : 'dimmed'
+                              }
                             >
                               {labResult.completed_date
                                 ? formatDate(labResult.completed_date)
-                                : t('common:labels.notCompleted', 'Not completed')}
+                                : t(
+                                    'common:labels.notCompleted',
+                                    'Not completed'
+                                  )}
                             </Text>
                           </Stack>
                           {labResult.value != null && (
                             <Stack gap="xs">
                               <Text fw={600} size="sm" c="dimmed">
-                                {t('labresults:numericResult.valueLabel', 'Value')}
+                                {t(
+                                  'labresults:numericResult.valueLabel',
+                                  'Value'
+                                )}
                               </Text>
                               <Text>
                                 {labResult.value}
@@ -428,7 +478,10 @@ const LabResultViewModal = ({
                             labResult.ref_range_max != null) && (
                             <Stack gap="xs">
                               <Text fw={600} size="sm" c="dimmed">
-                                {t('labresults:modal.labels.referenceRange', 'Reference Range')}
+                                {t(
+                                  'labresults:modal.labels.referenceRange',
+                                  'Reference Range'
+                                )}
                               </Text>
                               <Text>
                                 {labResult.ref_range_text ||
@@ -458,12 +511,17 @@ const LabResultViewModal = ({
                               {t('shared:labels.doctor', 'Doctor')}
                             </Text>
                             <Text
-                              c={labResult.practitioner_id ? 'inherit' : 'dimmed'}
+                              c={
+                                labResult.practitioner_id ? 'inherit' : 'dimmed'
+                              }
                             >
                               {labResult.practitioner_id
                                 ? practitioner?.name ||
                                   `Practitioner ID: ${labResult.practitioner_id}`
-                                : t('shared:labels.notSpecified', 'Not specified')}
+                                : t(
+                                    'shared:labels.notSpecified',
+                                    'Not specified'
+                                  )}
                             </Text>
                           </Stack>
                           {practitioner?.specialty && (
@@ -636,7 +694,7 @@ const LabResultViewModal = ({
             disableEditTooltip={disableEditTooltip}
           />
         </Stack>
-      </Modal>
+      </DetailModal>
     );
   } catch (error) {
     handleError(error, 'render');
