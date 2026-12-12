@@ -52,7 +52,6 @@ import { InvitationNotifications } from '../components/dashboard';
 import AgentLabel from '../components/shared/AgentLabel';
 import { apiService } from '../services/api';
 import frontendLogger from '../services/frontendLogger';
-import logger from '../services/logger';
 import { timezoneService } from '../services/timezoneService';
 import { useAuth } from '../contexts/AuthContext';
 import { isUserAdmin } from '../utils/authUtils';
@@ -69,6 +68,7 @@ import {
 import AppName from '../family/AppName'; // FAMILY
 import DarGreeting from '../family/DarGreeting'; // FAMILY
 import TodayDoses from '../family/doses/TodayDoses'; // FAMILY
+import DarLinkGroup from '../family/DarLinkGroup'; // FAMILY
 import { usePatientPermissions } from '../hooks/usePatientPermissions'; // FAMILY
 import { activityAction, activityText, utcTime } from '../family/activityText'; // FAMILY
 
@@ -259,163 +259,223 @@ const Dashboard = () => {
     },
   ];
 
-  // Core medical modules - organized in 2x2 grid sections like the schematic
-  const coreModules = [
+  // FAMILY: Dar record groups (canvas "Home · records and services")
+  const recordGroups = [
     {
-      title: t('shared:labels.patientInformation', 'Patient Information'),
-      icon: IconUser,
-      color: 'blue',
-      link: '/patients/me',
+      key: 'everyday',
+      title: t('family:records.groups.everyday', 'Everyday'),
+      items: [
+        {
+          key: 'patient',
+          title: t('family:records.items.patient.name', 'Patient information'),
+          hint: t(
+            'family:records.items.patient.hint',
+            'Name, birth date, blood type'
+          ),
+          icon: IconUser,
+          link: '/patients/me',
+        },
+        {
+          key: 'medications',
+          title: t('family:records.items.medications.name', 'Medicines'),
+          hint: t(
+            'family:records.items.medications.hint',
+            'What is taken and when'
+          ),
+          icon: IconPill,
+          link: '/medications',
+        },
+        {
+          key: 'labs',
+          title: t('family:records.items.labs.name', 'Lab results'),
+          hint: t('family:records.items.labs.hint', 'Blood tests and reports'),
+          icon: IconFlask,
+          link: '/lab-results',
+        },
+      ],
     },
     {
-      title: t('shared:categories.medications', 'Medications'),
-      icon: IconPill,
-      color: 'green',
-      link: '/medications',
+      key: 'treatments',
+      title: t('family:records.groups.treatments', 'Treatments'),
+      items: [
+        {
+          key: 'treatments',
+          title: t('family:records.items.treatments.name', 'Treatments'),
+          hint: t('family:records.items.treatments.hint', 'Ongoing care plans'),
+          icon: IconClipboardList,
+          link: '/treatments',
+        },
+        {
+          key: 'procedures',
+          title: t('family:records.items.procedures.name', 'Procedures'),
+          hint: t(
+            'family:records.items.procedures.hint',
+            'Operations and tests done'
+          ),
+          icon: IconMedicalCross,
+          link: '/procedures',
+        },
+        {
+          key: 'imaging',
+          title: t('family:records.items.imaging.name', 'Imaging'),
+          hint: t(
+            'family:records.items.imaging.hint',
+            'X-rays, scans and reports'
+          ),
+          icon: IconBodyScan,
+          link: '/imaging-studies',
+        },
+      ],
     },
     {
-      title: t('shared:categories.lab_results', 'Lab Results'),
-      icon: IconFlask,
-      color: 'teal',
-      link: '/lab-results',
+      key: 'watch',
+      title: t('family:records.groups.watch', 'Health watch'),
+      items: [
+        {
+          key: 'vitals',
+          title: t('family:records.items.vitals.name', 'Vital signs'),
+          hint: t(
+            'family:records.items.vitals.hint',
+            'Blood pressure, weight, sugar'
+          ),
+          icon: IconHeartbeat,
+          link: '/vitals',
+        },
+        {
+          key: 'symptoms',
+          title: t('family:records.items.symptoms.name', 'Symptoms'),
+          hint: t(
+            'family:records.items.symptoms.hint',
+            'How it feels, day by day'
+          ),
+          icon: IconStethoscope,
+          link: '/symptoms',
+        },
+        {
+          key: 'conditions',
+          title: t('family:records.items.conditions.name', 'Conditions'),
+          hint: t(
+            'family:records.items.conditions.hint',
+            'Diagnoses to keep an eye on'
+          ),
+          icon: IconBrain,
+          link: '/conditions',
+        },
+        {
+          key: 'allergies',
+          title: t('family:records.items.allergies.name', 'Allergies'),
+          hint: t('family:records.items.allergies.hint', 'What to avoid'),
+          icon: IconAlertTriangle,
+          link: '/allergies',
+        },
+        {
+          key: 'injuries',
+          title: t('family:records.items.injuries.name', 'Injuries'),
+          hint: t(
+            'family:records.items.injuries.hint',
+            'Falls, sprains and recovery'
+          ),
+          icon: IconBandage,
+          link: '/injuries',
+        },
+      ],
+    },
+    {
+      key: 'history',
+      title: t('family:records.groups.history', 'History and prevention'),
+      items: [
+        {
+          key: 'immunizations',
+          title: t('family:records.items.immunizations.name', 'Vaccines'),
+          hint: t(
+            'family:records.items.immunizations.hint',
+            'Shots and boosters'
+          ),
+          icon: IconVaccine,
+          link: '/immunizations',
+        },
+        {
+          key: 'donations',
+          title: t('family:records.items.donations.name', 'Blood donations'),
+          hint: t('family:records.items.donations.hint', 'Dates and amounts'),
+          icon: IconDroplet,
+          link: '/blood-donations',
+        },
+        {
+          key: 'calendar',
+          title: t('family:records.items.calendar.name', 'Calendar'),
+          hint: t('family:records.items.calendar.hint', 'Appointments ahead'),
+          icon: IconCalendarEvent,
+          link: '/calendar',
+        },
+        {
+          key: 'visits',
+          title: t('family:records.items.visits.name', 'Visit history'),
+          hint: t('family:records.items.visits.hint', 'Past doctor visits'),
+          icon: IconCalendarEvent,
+          link: '/visits',
+        },
+        {
+          key: 'familyHistory',
+          title: t('family:records.items.familyHistory.name', 'Family history'),
+          hint: t(
+            'family:records.items.familyHistory.hint',
+            'Conditions that run in the family'
+          ),
+          icon: IconUsers,
+          link: '/family-history',
+        },
+      ],
     },
   ];
 
-  const treatmentModules = [
+  // FAMILY: services and tools; admin sits last, in a quieter tone
+  const serviceItems = [
     {
-      title: t('shared:categories.treatments', 'Treatments'),
-      icon: IconClipboardList,
-      color: 'cyan',
-      link: '/treatments',
-    },
-    {
-      title: t('shared:categories.procedures', 'Procedures'),
-      icon: IconMedicalCross,
-      color: 'indigo',
-      link: '/procedures',
-    },
-    {
-      title: t('shared:categories.imaging_studies', 'Imaging Studies'),
-      icon: IconBodyScan,
-      color: 'indigo',
-      link: '/imaging-studies',
-    },
-  ];
-
-  const monitoringModules = [
-    {
-      title: t('shared:categories.vital_signs', 'Vital Signs'),
-      icon: IconHeartbeat,
-      color: 'red',
-      link: '/vitals',
-    },
-    {
-      title: t('shared:categories.symptoms', 'Symptoms'),
-      icon: IconStethoscope,
-      color: 'blue',
-      link: '/symptoms',
-    },
-    {
-      title: t('shared:categories.conditions', 'Conditions'),
-      icon: IconBrain,
-      color: 'pink',
-      link: '/conditions',
-    },
-    {
-      title: t('shared:categories.allergies', 'Allergies'),
-      icon: IconAlertTriangle,
-      color: 'orange',
-      link: '/allergies',
-    },
-    {
-      title: t('shared:categories.injuries', 'Injuries'),
-      icon: IconBandage,
-      color: 'red',
-      link: '/injuries',
-    },
-  ];
-
-  const preventionModules = [
-    {
-      title: t('shared:categories.immunizations', 'Immunizations'),
-      icon: IconVaccine,
-      color: 'violet',
-      link: '/immunizations',
-    },
-    {
-      title: t('shared:categories.blood_donations', 'Blood Donations'),
-      icon: IconDroplet,
-      color: 'red',
-      link: '/blood-donations',
-    },
-    // FAMILY: family calendar
-    {
-      title: t('family:nav.calendar', 'Calendar'),
-      icon: IconCalendarEvent,
-      color: 'blue',
-      link: '/calendar',
-    },
-    {
-      title: t('dashboard.modules.visitHistory', 'Visit History'),
-      icon: IconCalendarEvent,
-      color: 'yellow',
-      link: '/visits',
-    },
-    {
-      title: t('shared:categories.family_history', 'Family History'),
-      icon: IconUsers,
-      color: 'grape',
-      link: '/family-history',
-    },
-  ];
-
-  // Additional resources
-  const additionalModules = [
-    {
-      title: t('shared:categories.insurance', 'Insurance'),
+      key: 'insurance',
+      title: t('family:records.items.insurance.name', 'Insurance'),
       icon: IconShield,
-      color: 'violet',
       link: '/insurance',
     },
     {
-      title: t('shared:categories.emergency_contacts', 'Emergency Contacts'),
+      key: 'emergency',
+      title: t('family:records.items.emergency.name', 'Emergency contacts'),
       icon: IconPhoneCall,
-      color: 'red',
       link: '/emergency-contacts',
     },
     {
-      title: t('dashboard.modules.exportRecords', 'Export Records'),
+      key: 'export',
+      title: t('family:records.items.export.name', 'Export records'),
       icon: IconFileExport,
-      color: 'violet',
       link: '/export',
     },
     {
-      title: t('shared:categories.practitioners', 'Practitioners'),
+      key: 'doctors',
+      title: t('family:records.items.doctors.name', 'Doctors'),
       icon: IconUser,
-      color: 'blue',
       link: '/practitioners',
     },
     {
-      title: t('shared:categories.pharmacies', 'Pharmacies'),
+      key: 'pharmacies',
+      title: t('family:records.items.pharmacies.name', 'Pharmacies'),
       icon: IconBuilding,
-      color: 'green',
       link: '/pharmacies',
     },
     {
-      title: t('shared:categories.medical_equipment', 'Medical Equipment'),
+      key: 'equipment',
+      title: t('family:records.items.equipment.name', 'Medical equipment'),
       icon: IconDeviceDesktop,
-      color: 'orange',
       link: '/medical-equipment',
     },
   ];
 
-  // Add admin dashboard if user is admin
   if (isAdmin) {
-    additionalModules.unshift({
-      title: t('shared:categories.admin_dashboard', 'Admin Dashboard'),
+    serviceItems.push({
+      key: 'admin',
+      title: t('family:records.items.admin.name', 'Admin dashboard'),
       icon: IconSettings,
-      color: 'indigo',
       link: '/admin',
+      quiet: true,
     });
   }
 
@@ -449,54 +509,6 @@ const Dashboard = () => {
       </Stack>
     </Paper>
   );
-
-  const ModuleCard = ({ module }) => {
-    const Icon = module.icon;
-
-    const handleClick = _e => {
-      logger.info('ModuleCard clicked:', module.link);
-      try {
-        navigate(module.link);
-      } catch (error) {
-        logger.error('Navigation error:', error);
-        frontendLogger.logError('Navigation error from ModuleCard', {
-          error: error.message,
-          component: 'Dashboard',
-          link: module.link,
-        });
-      }
-    };
-
-    return (
-      <Paper
-        className={`dashboard-module-card ${module.color}`}
-        withBorder
-        radius="md"
-        role="button"
-        tabIndex={0}
-        onClick={handleClick}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleClick(e);
-          }
-        }}
-      >
-        <Flex direction="column" justify="center" align="center" h="100%">
-          <Box
-            className="icon-circle"
-            mb="xs"
-            /* FAMILY: one calm accent tone for every tile (Dar) */
-          >
-            <Icon size={22} stroke={1.6} aria-hidden="true" />
-          </Box>
-          <Text size="13px" fw={600} ta="center">
-            {module.title}
-          </Text>
-        </Flex>
-      </Paper>
-    );
-  };
 
   const ActivityItem = ({ activity, index: _index }) => {
     const isClickable = isActivityClickable(activity);
@@ -785,124 +797,50 @@ const Dashboard = () => {
               {/* FAMILY: today's doses first, as on the design board */}
               <TodayDoses patient={currentPatient} canEdit={!isViewOnly} />
 
-              {/* Core Medical Information */}
-              <div>
-                <Text size="16px" fw={600} mb={12}>
-                  {t(
-                    'dashboard.sections.coreMedical',
-                    'Core Medical Information'
-                  )}
-                </Text>
-                <SimpleGrid cols={{ base: 2, sm: 3 }} spacing={12}>
-                  {coreModules.map((module, index) => (
-                    <ModuleCard key={index} module={module} />
+              {/* FAMILY: records in four Dar groups */}
+              <section aria-labelledby="dar-records-title">
+                <div className="dar-records-head">
+                  <h2 id="dar-records-title" className="dar-records-title">
+                    {currentPatient?.first_name
+                      ? t('family:records.whose', "{{name}}'s records", {
+                          name: currentPatient.first_name,
+                        })
+                      : t('family:records.mine', 'Records')}
+                  </h2>
+                  <div className="dar-records-sub">
+                    {currentPatient?.first_name
+                      ? t(
+                          'family:records.sub',
+                          'Everything kept for {{name}}, in four groups.',
+                          { name: currentPatient.first_name }
+                        )
+                      : t(
+                          'family:records.subNone',
+                          'Everything kept here, in four groups.'
+                        )}
+                  </div>
+                </div>
+                <div className="dar-records-grid" style={{ marginTop: 16 }}>
+                  {recordGroups.map(group => (
+                    <DarLinkGroup
+                      key={group.key}
+                      title={group.title}
+                      items={group.items}
+                    />
                   ))}
-                </SimpleGrid>
-              </div>
-
-              {/* Treatments and Procedures */}
-              <div>
-                <Text size="16px" fw={600} mb={12}>
-                  {t(
-                    'dashboard.sections.treatments',
-                    'Treatments and Procedures'
-                  )}
-                </Text>
-                <SimpleGrid cols={{ base: 2, sm: 3 }} spacing={12}>
-                  {treatmentModules.map((module, index) => (
-                    <ModuleCard key={index} module={module} />
-                  ))}
-                </SimpleGrid>
-              </div>
-
-              {/* Health Monitoring */}
-              <div>
-                <Text size="16px" fw={600} mb={12}>
-                  {t(
-                    'dashboard.sections.healthMonitoring',
-                    'Health Monitoring'
-                  )}
-                </Text>
-                <SimpleGrid cols={{ base: 2, sm: 3 }} spacing={12}>
-                  {monitoringModules.map((module, index) => (
-                    <ModuleCard key={index} module={module} />
-                  ))}
-                </SimpleGrid>
-              </div>
-
-              {/* Prevention & History */}
-              <div>
-                <Text size="16px" fw={600} mb={12}>
-                  {t('dashboard.sections.prevention', 'Prevention & History')}
-                </Text>
-                <SimpleGrid cols={{ base: 2, sm: 3 }} spacing={12}>
-                  {preventionModules.map((module, index) => (
-                    <ModuleCard key={index} module={module} />
-                  ))}
-                </SimpleGrid>
-              </div>
+                </div>
+              </section>
             </Stack>
           </Grid.Col>
 
           <Grid.Col span={{ base: 12, sm: 4 }} className="dashboard-sidebar">
             <Stack gap={16}>
-              {/* Additional Resources */}
-              <Card shadow="sm" padding={16} radius="md" withBorder>
-                <Text size="15px" fw={600} mb={12}>
-                  {t(
-                    'dashboard.sections.additionalResources',
-                    'Additional Resources'
-                  )}
-                </Text>
-                <Stack gap={6}>
-                  {additionalModules.map((module, index) => {
-                    const Icon = module.icon;
-                    return (
-                      <Paper
-                        key={index}
-                        className="dashboard-resource-item"
-                        p="8px 10px"
-                        radius="sm"
-                        onClick={_e => {
-                          logger.info(
-                            'Additional resource clicked:',
-                            module.link
-                          );
-                          try {
-                            navigate(module.link);
-                          } catch (error) {
-                            logger.error('Navigation error:', error);
-                            frontendLogger.logError(
-                              'Navigation error from additional resource',
-                              {
-                                error: error.message,
-                                component: 'Dashboard',
-                                link: module.link,
-                              }
-                            );
-                          }
-                        }}
-                        style={{ cursor: 'pointer' }}
-                        withBorder
-                      >
-                        <Group gap="sm">
-                          {/* FAMILY: calm accent tone (Dar) */}
-                          <Box className="dashboard-resource-icon">
-                            <Icon size={18} stroke={1.6} aria-hidden="true" />
-                          </Box>
-                          <Text size="13px" fw={500} style={{ flex: 1 }}>
-                            {module.title}
-                          </Text>
-                          <IconChevronRight
-                            size={14}
-                            color="var(--mantine-color-dimmed)"
-                          />
-                        </Group>
-                      </Paper>
-                    );
-                  })}
-                </Stack>
-              </Card>
+              {/* FAMILY: services and tools (was Additional Resources) */}
+              <DarLinkGroup
+                className="dar-services"
+                title={t('family:records.services', 'Services and tools')}
+                items={serviceItems}
+              />
               {/* Invitation Notifications */}
               <InvitationNotifications />
 

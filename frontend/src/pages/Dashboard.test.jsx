@@ -261,8 +261,8 @@ describe('Dashboard Component', () => {
       await waitFor(() => {
         expect(screen.getByText('Total Records')).toBeInTheDocument();
         expect(screen.getByText('Active Medications')).toBeInTheDocument();
-        expect(screen.getAllByText('Lab Results')).toHaveLength(2); // One in stats, one in modules
-        expect(screen.getAllByText('Procedures')).toHaveLength(2); // One in stats, one in modules
+        expect(screen.getByText('Lab Results')).toBeInTheDocument();
+        expect(screen.getAllByText('Procedures')).toHaveLength(2); // One in stats, one in record rows
         expect(screen.getByText('10')).toBeInTheDocument();
         expect(screen.getByText('5')).toBeInTheDocument();
         expect(screen.getByText('8')).toBeInTheDocument();
@@ -277,14 +277,20 @@ describe('Dashboard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Core Medical Information')
+          screen.getByRole('heading', { name: 'Everyday' })
         ).toBeInTheDocument();
         expect(
-          screen.getByText('Treatments and Procedures')
+          screen.getByRole('heading', { name: 'Treatments' })
         ).toBeInTheDocument();
-        expect(screen.getByText('Health Monitoring')).toBeInTheDocument();
-        expect(screen.getByText('Prevention & History')).toBeInTheDocument();
-        expect(screen.getByText('Additional Resources')).toBeInTheDocument();
+        expect(
+          screen.getByRole('heading', { name: 'Health watch' })
+        ).toBeInTheDocument();
+        expect(
+          screen.getByRole('heading', { name: 'History and prevention' })
+        ).toBeInTheDocument();
+        expect(
+          screen.getByRole('heading', { name: 'Services and tools' })
+        ).toBeInTheDocument();
       });
     });
 
@@ -452,42 +458,38 @@ describe('Dashboard Component', () => {
   });
 
   describe('Navigation', () => {
-    it('navigates to correct routes when module cards are clicked', async () => {
+    it('links record rows to their pages', async () => {
       await act(async () => {
         renderDashboard();
       });
 
       await waitFor(() => {
-        const patientInfoCard = screen.getByText('Patient Information');
-        fireEvent.click(patientInfoCard);
-        expect(mockNavigate).toHaveBeenCalledWith('/patients/me');
+        expect(
+          screen.getByRole('link', { name: /^Patient information/ })
+        ).toHaveAttribute('href', '/patients/me');
       });
-
-      const medicationsCard = screen.getByText('Medications');
-      fireEvent.click(medicationsCard);
-      expect(mockNavigate).toHaveBeenCalledWith('/medications');
-
-      // Get the Lab Results card from the modules section (not stats)
-      // Module cards render before stats cards in the DOM, so index [0] is the module card
-      const labResultsCards = screen.getAllByText('Lab Results');
-      fireEvent.click(labResultsCards[0]); // Click the module card (rendered before stat card)
-      expect(mockNavigate).toHaveBeenCalledWith('/lab-results');
+      expect(screen.getByRole('link', { name: /^Medicines/ })).toHaveAttribute(
+        'href',
+        '/medications'
+      );
+      expect(
+        screen.getByRole('link', { name: /^Lab results/ })
+      ).toHaveAttribute('href', '/lab-results');
     });
 
-    it('navigates when additional resource items are clicked', async () => {
+    it('links services rows to their pages', async () => {
       await act(async () => {
         renderDashboard();
       });
 
       await waitFor(() => {
-        const emergencyContactsItem = screen.getByText('Emergency Contacts');
-        fireEvent.click(emergencyContactsItem);
-        expect(mockNavigate).toHaveBeenCalledWith('/emergency-contacts');
+        expect(
+          screen.getByRole('link', { name: /^Emergency contacts/ })
+        ).toHaveAttribute('href', '/emergency-contacts');
       });
-
-      const exportItem = screen.getByText('Export Records');
-      fireEvent.click(exportItem);
-      expect(mockNavigate).toHaveBeenCalledWith('/export');
+      expect(
+        screen.getByRole('link', { name: /^Export records/ })
+      ).toHaveAttribute('href', '/export');
     });
   });
 
@@ -506,7 +508,7 @@ describe('Dashboard Component', () => {
 
       await waitFor(
         () => {
-          expect(screen.getByText('Admin Dashboard')).toBeInTheDocument();
+          expect(screen.getByText('Admin dashboard')).toBeInTheDocument();
         },
         { timeout: 3000 }
       );
@@ -518,7 +520,7 @@ describe('Dashboard Component', () => {
       });
 
       await waitFor(() => {
-        expect(screen.queryByText('Admin Dashboard')).not.toBeInTheDocument();
+        expect(screen.queryByText('Admin dashboard')).not.toBeInTheDocument();
       });
     });
 
@@ -535,7 +537,7 @@ describe('Dashboard Component', () => {
       });
 
       await waitFor(() => {
-        expect(screen.queryByText('Admin Dashboard')).not.toBeInTheDocument();
+        expect(screen.queryByText('Admin dashboard')).not.toBeInTheDocument();
         expect(screen.getByTestId('page-header')).toBeInTheDocument();
       });
     });
@@ -657,56 +659,35 @@ describe('Dashboard Component', () => {
     });
   });
 
-  describe('Module Cards', () => {
-    it('renders all core medical information modules', async () => {
-      await act(async () => {
-        renderDashboard();
-      });
-
-      await waitFor(
-        () => {
-          expect(screen.getByText('Patient Information')).toBeInTheDocument();
-          expect(screen.getByText('Medications')).toBeInTheDocument();
-          expect(screen.getAllByText('Lab Results')).toHaveLength(2); // One in stats, one in modules
-        },
-        { timeout: 2000 }
-      );
-    });
-
-    it('renders all treatment modules', async () => {
-      await act(async () => {
-        renderDashboard();
-      });
-
-      await waitFor(
-        () => {
-          expect(screen.getByText('Treatments')).toBeInTheDocument();
-          expect(screen.getAllByText('Procedures')).toHaveLength(2); // One in stats, one in modules
-        },
-        { timeout: 2000 }
-      );
-    });
-
-    it('renders all monitoring modules', async () => {
+  describe('Record groups', () => {
+    it('renders every record row with a hint', async () => {
       await act(async () => {
         renderDashboard();
       });
 
       await waitFor(() => {
-        expect(screen.getByText('Vital Signs')).toBeInTheDocument();
-        expect(screen.getByText('Conditions')).toBeInTheDocument();
-        expect(screen.getByText('Allergies')).toBeInTheDocument();
-      });
-    });
-
-    it('renders all prevention modules', async () => {
-      await act(async () => {
-        renderDashboard();
-      });
-
-      await waitFor(() => {
-        expect(screen.getByText('Immunizations')).toBeInTheDocument();
-        expect(screen.getByText('Visit History')).toBeInTheDocument();
+        for (const name of [
+          'Patient information',
+          'Medicines',
+          'Lab results',
+          'Procedures',
+          'Imaging',
+          'Vital signs',
+          'Symptoms',
+          'Conditions',
+          'Allergies',
+          'Injuries',
+          'Vaccines',
+          'Blood donations',
+          'Calendar',
+          'Visit history',
+          'Family history',
+        ]) {
+          expect(
+            screen.getByRole('link', { name: new RegExp(`^${name}`) })
+          ).toBeInTheDocument();
+        }
+        expect(screen.getByText('Shots and boosters')).toBeInTheDocument();
       });
     });
   });
