@@ -2988,3 +2988,16 @@ button.dar-side-who:focus-visible {
 html.dar-has-sidebar .dar-home-picker {
   display: none !important;
 }
+
+/* ---------- Dropdowns on phones ---------- */
+/* A dropdown list may never be wider than the screen or push the page
+   sideways (the portal sits outside #root, which already clips). */
+.mantine-Combobox-dropdown,
+.mantine-Popover-dropdown {
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+}
+
+body {
+  overflow-x: clip;
+}

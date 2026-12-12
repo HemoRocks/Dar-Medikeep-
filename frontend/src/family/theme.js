@@ -107,7 +107,19 @@ const familyOverrides = createTheme({
     Notification: { defaultProps: { radius: 'lg' } },
     Menu: { defaultProps: { radius: 'md' } },
     Popover: { defaultProps: { radius: 'md' } },
-    Combobox: { defaultProps: { radius: 'md' } },
+    // Dropdown lists stay above or below their field and shrink to the room
+    // left (on phones the keyboard takes half the screen); they never jump
+    // to the side and widen the page.
+    Combobox: {
+      defaultProps: {
+        radius: 'md',
+        middlewares: {
+          flip: { fallbackPlacements: ['top'], crossAxis: false },
+          shift: { crossAxis: false },
+          size: { padding: 8 },
+        },
+      },
+    },
     Tooltip: { defaultProps: { radius: 'xs' } },
   },
 });
