@@ -58,6 +58,7 @@ import { useUserPreferences } from '../../contexts/UserPreferencesContext';
 import { convertForDisplay, unitLabels } from '../../utils/unitConversion';
 import { usePatientPermissions } from '../../hooks/usePatientPermissions';
 import { getGlucoseUnit, glucoseDisplay } from '../../family/glucose'; // FAMILY
+import { navigateToEntity } from '../../utils/linkNavigation';
 
 // level is language-neutral (drives badge color); label is the translated text
 const buildCategory = (level, t) => {
@@ -369,6 +370,11 @@ const Vitals = () => {
 
   const handleEdit = useCallback(
     vitals => {
+      // A reading from a blood donation is changed through the donation
+      if (vitals.blood_donation_id) {
+        navigateToEntity('blood_donation', vitals.blood_donation_id, navigate);
+        return;
+      }
       setEditingVitals(vitals);
       setFormError(null);
       setShowForm(true);
@@ -376,7 +382,7 @@ const Vitals = () => {
         setShowViewModal(false);
       }
     },
-    [showViewModal, setFormError]
+    [showViewModal, setFormError, navigate]
   );
 
   const handleFormSave = useCallback(

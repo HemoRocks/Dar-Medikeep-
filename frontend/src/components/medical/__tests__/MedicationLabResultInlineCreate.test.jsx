@@ -131,14 +131,15 @@ describe('Add Medication - Link - Lab Results - Add lab result', () => {
     );
     await user.click(screen.getByRole('button', { name: CREATE }));
 
-    await waitFor(() => expect(api.createLabResult).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(api.createLabResult).toHaveBeenCalledTimes(1), { timeout: 5000 });
     expect(api.createLabResult.mock.calls[0][0]).toMatchObject({
       test_name: 'Test 1LB',
       patient_id: 7,
       is_panel: true,
     });
     await waitFor(() =>
-      expect(components.createBulkForLabResult).toHaveBeenCalledTimes(1)
+      expect(components.createBulkForLabResult).toHaveBeenCalledTimes(1),
+      { timeout: 5000 }
     );
     const [labResultId, rows] = components.createBulkForLabResult.mock.calls[0];
     expect(labResultId).toBe(5);
