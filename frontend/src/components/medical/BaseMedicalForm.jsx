@@ -33,6 +33,7 @@ import NotesField from '../shared/NotesField';
 import FormErrorPopup from '../shared/FormErrorPopup';
 import RecordForm from '../shared/RecordForm';
 import { useDateFormat } from '../../hooks/useDateFormat';
+import { isCoarsePointer, SHORT_LIST } from '../../family/touch'; // FAMILY
 
 // Initialize medical form layout strategy
 const medicalFormStrategy = new MedicalFormLayoutStrategy();
@@ -258,7 +259,12 @@ const BaseMedicalForm = ({
           value={baseProps.value || null}
           data={selectOptions}
           onChange={handleSelectChange(name)}
-          searchable={searchable}
+          // FAMILY: on touch screens a short list opens without the keyboard
+          // (typing to filter only helps in long lists).
+          searchable={
+            searchable &&
+            !(isCoarsePointer() && selectOptions.length <= SHORT_LIST)
+          }
           clearable={clearable}
           maxDropdownHeight={dropdownHeight}
           disabled={isFieldLoading}
