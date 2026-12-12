@@ -48,6 +48,7 @@
     "position": "Obraz {{current}} z {{total}}",
     "slider": "Obraz",
     "controls": "Przeciągnij, aby zmienić jasność i kontrast, przeciągnij prawym przyciskiem, aby powiększyć, środkowym, aby przesunąć; przewijaj lub używaj strzałek, aby przechodzić między obrazami.",
+    "measureControls": "Przeciągnij, aby zmierzyć; w przypadku kąta kliknij jeszcze raz, aby umieścić drugie ramię. Kliknij pomiar, aby go zaznaczyć, i naciśnij Delete, aby go usunąć. Przeciągnij prawym przyciskiem, aby powiększyć, środkowym, aby przesunąć; przewijaj lub używaj strzałek, aby przechodzić między obrazami. Pomiary nie są zapisywane.",
     "presets": {
       "file": "Z pliku",
       "softTissue": "Tkanki miękkie",
@@ -67,7 +68,25 @@
       "fps": "{{fps}} kl./s",
       "fullscreen": "Pełny ekran",
       "exitFullscreen": "Zamknij pełny ekran",
-      "space": "Spacja"
+      "space": "Spacja",
+      "windowLevel": "Jasność i kontrast",
+      "length": "Zmierz długość",
+      "angle": "Zmierz kąt",
+      "rectangle": "Zmierz pole",
+      "clearMeasurements": "Wyczyść pomiary",
+      "tags": "Tagi DICOM"
+    },
+    "tagPanel": {
+      "search": "Szukaj tagów",
+      "loading": "Wczytywanie tagów...",
+      "loadError": "Nie udało się wczytać tagów.",
+      "noMatches": "Żaden tag nie pasuje do wyszukiwania.",
+      "truncated": "Ten obraz ma więcej tagów lub elementów sekwencji, niż można pokazać, więc niektóre pominięto.",
+      "binary": "Dane binarne, {{size}}",
+      "itemCount": "Elementy: {{count}}",
+      "item": "Element {{number}}",
+      "privateTag": "Tag prywatny",
+      "unknownTag": "Nieznany tag"
     }
   },
   "form": {
@@ -78,7 +97,8 @@
     "nameHint": "Pozostaw puste, aby użyć nazwy z zaimportowanych plików.",
     "notesPlaceholder": "Twoje notatki dotyczące tego badania",
     "reportPlaceholder": "Wklej tutaj opis radiologiczny",
-    "selectPractitioner": "Wybierz lekarza"
+    "selectPractitioner": "Wybierz lekarza",
+    "loadFailed": "Nie udało się otworzyć badania. Spróbuj ponownie za chwilę."
   },
   "modalities": {
     "CT": "TK",
@@ -143,6 +163,44 @@
       "not_an_image": "Nie zawiera obrazu",
       "invalid_uid": "Nieprawidłowy identyfikator",
       "unsupported": "Nieobsługiwany format obrazu"
+    }
+  },
+  "convert": {
+    "title": "Utwórz badanie obrazowe",
+    "intro": "Obrazy z {{name}} zostaną dodane do badań obrazowych.",
+    "introLinked": "Obrazy z {{name}} zostaną dodane do badań obrazowych i powiązane z tym wpisem.",
+    "removeAttachment": "Usuń załącznik po zaimportowaniu obrazów",
+    "start": "Importuj obrazy",
+    "fetching": "Przygotowywanie pliku...",
+    "removing": "Usuwanie załącznika...",
+    "removed": "Załącznik został usunięty.",
+    "removeFailed": "Obrazy zostały zaimportowane, ale nie udało się usunąć załącznika. Możesz go usunąć z wpisu.",
+    "keptFailed": "Nie udało się zaimportować niektórych plików z załącznika, więc został zachowany."
+  },
+  "scan": {
+    "button": "Szukaj w załącznikach",
+    "title": "Szukaj obrazowania w załącznikach",
+    "intro": "Te załączniki wyglądają na pliki obrazowe. Obrazy z wybranych zostaną dodane do Badań obrazowych i powiązane z ich rekordem, jeśli jest to zabieg, wizyta lub schorzenie.",
+    "loading": "Przeglądanie załączników...",
+    "loadError": "Nie udało się sprawdzić załączników. Spróbuj ponownie za chwilę.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Żaden załącznik nie wygląda na plik obrazowy.",
+    "selectAll": "Zaznacz wszystko",
+    "imported": "Już zaimportowano",
+    "recordLabel": "{{type}}: {{name}}",
+    "removeAttachments": "Usuń każdy załącznik po zaimportowaniu jego obrazów",
+    "tooMany": "Wybierz maksymalnie {{max}} plików naraz.",
+    "start": "Importuj zaznaczone ({{number}})",
+    "stop": "Zatrzymaj po tym pliku",
+    "findMore": "Szukaj dalej",
+    "notifyDone": "Import z załączników został zakończony.",
+    "notifyFailed": "Podczas importu z załączników wystąpił problem. Otwórz „Szukaj w załącznikach”, aby zobaczyć, co się stało.",
+    "status": {
+      "waiting": "Oczekuje",
+      "importing": "Importowanie",
+      "completed": "Gotowe",
+      "failed": "Niepowodzenie",
+      "stopped": "Nie zaimportowano"
     }
   }
 }

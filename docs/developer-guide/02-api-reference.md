@@ -79,6 +79,17 @@
 - `429`: Too many requests (rate limit)
 - `500`: Internal server error
 
+### References Between Records
+
+A field that names another record (`condition_id` on treatments and procedures,
+`medication_id` on allergies, and the record named in a symptom link) must name a record of the
+same patient. Anything else, including an id that does not exist, returns `404`. On the symptom
+link routes the symptom is the one in the path; `symptom_id` in the body is ignored.
+
+Writing symptom occurrences, symptom links, `POST /emergency-contacts/{id}/set-primary` and
+`POST /medications/{id}/reminders/test` need `edit` access to the patient. With `view` access they
+return `404`.
+
 ### Partial Updates
 
 `PUT` saves only the fields in the request body. Rules that compare two fields are checked on the
@@ -1271,11 +1282,11 @@ Base path: `/api/v1/medications`
 
 - **Authentication**: Yes
 - **Purpose**: Fire a one-shot test reminder for this medication to verify the patient owner's notification channel setup. Test events are flagged `is_test` and carry no scheduled time, so they are excluded from the scheduler's idempotency dedup.
-- **Authorization**: Caller must have access to the medication (same check as `GET /medications/{id}`). The notification is delivered to the **patient owner's** enabled channels, not the caller's.
+- **Authorization**: Needs edit access to the medication's patient. The notification is delivered to the **patient owner's** enabled channels, not the caller's.
 - **Success Response** (204): No content
 - **Error Responses**:
   - `400` — Reminders are not enabled for this medication
-  - `404` — Medication not found or not accessible to the caller
+  - `404` — Medication not found, or the caller does not have edit access to its patient
   - `422` — No notification channel is enabled for the `medication_reminder_due` event type for the patient owner
 
 #### Get Medication Treatments
@@ -2701,6 +2712,7 @@ Base path: `/api/v1/encounters`
 ```
 
 - **Dates**: `date` may be in the future, so upcoming visits can be entered ahead of time; there is no upper limit. Create and update both accept future dates.
+- **Conditions**: a visit has no `condition_id`; link conditions with `/encounters/{encounter_id}/conditions`. A create or update that sends a `condition_id` other than `null` returns 422, and a `null` one is ignored. Responses carry no `condition_id`.
 - **Start time**: `visit_time` is an optional facility-local `"HH:MM"` (seconds are dropped; `""` or `null` means an all-day visit). Responses return `"HH:MM:SS"`.
 - **Reminder fields**: `reminder_enabled` (default `false`), `reminder_offsets` (minutes before the visit start; 0 to 43200, at most 10, no duplicates, sorted on save) and `reminder_include_details` (default `false`; adds practitioner and location to the notification, which otherwise carries only the reason, date and time). Whole-day offsets (multiples of 1440, including 0 for the day of the visit) fire at 09:00 facility time on that day, or at the start time when a visit starts before 09:00; other offsets count back from the start time. An all-day visit accepts only whole-day offsets. On update the check uses the saved values for whichever of `visit_time` and `reminder_offsets` the request leaves out, and returns 422 on a mismatch. Delivery uses the patient owner's enabled channels for the `visit_reminder_due` event.
 
@@ -4021,6 +4033,89 @@ updates and deletes need edit access. A study the user cannot access returns `40
   - `413`: Upload larger than `IMAGING_MAX_UPLOAD_SIZE`
   - `429` `imaging_import_rate_limited`, with `Retry-After`
 
+##### Import An Attachment
+
+`POST /imaging-studies/from-attachment/{file_id}`
+
+- **Purpose**: Start importing a `.dcm` or `.zip` file already stored as an attachment
+  (`entity_files`) into an imaging study of the attachment's record's patient. Local
+  files are copied; Paperless and Papra files are downloaded first. The attachment is
+  left in place; delete it with `DELETE /entity-files/files/{file_id}` if no longer
+  wanted.
+- **Authentication**: Yes (edit access to the patient of the record the file is attached to)
+- **Behavior**:
+  - Imports exactly as `POST /imaging-studies/import` does, and shares its rate limit
+  - When the attachment belongs to a procedure, visit or condition, each imported study
+    is linked to that record once the import finishes; an existing link is kept as is.
+    A link that fails is logged and the import still completes. Nothing is linked if the
+    record no longer belongs to the import's patient
+  - Attachments on other record types are imported without a link
+  - Each imported study that has no source yet records the attachment as its
+    `source_file_id`, which marks the attachment as imported in the candidate list
+- **Query Parameters**: `run_id` (optional) - a run from `POST /imaging-studies/attachment-runs`.
+  When the run is the user's and still covers this file, the file leaves the run and the
+  import does not count against the rate limit; a file whose import is refused stays in
+  the run. An unknown, expired or used run counts as usual
+- **Success Response** (202): an import job, polled with `GET /imaging-studies/import/{job_id}`
+- **Error Responses**:
+  - `400`: The file name does not end `.zip`, `.dcm` or `.dicom`, the file is empty, or
+    its content fails the same checks as an upload
+  - `403`: No edit access to the patient
+  - `404`: No such attachment, its record is gone, or the local file is missing
+  - `409`: The file is in a Paperless or Papra the user's own connection cannot reach
+  - `413`: File larger than `IMAGING_MAX_UPLOAD_SIZE`
+  - `429` `imaging_import_rate_limited`, with `Retry-After`
+
+##### Find Attachments To Import
+
+`GET /imaging-studies/attachment-candidates`
+
+- **Purpose**: The patient's attachments that look like DICOM files or imaging archives,
+  newest upload first. Files named `.dcm`, `.dicom` or `.zip` qualify; a local `.zip` is
+  opened and left out unless it names a `.dcm`/`.dicom` file or a `DICOMDIR`, or one of
+  its first 20 files starts with the DICOM marker, or it holds more files than that. Paperless and Papra files are listed by
+  name alone, and a local file missing from disk is still listed
+- **Authentication**: Yes (edit access to the patient)
+- **Query Parameters**: `patient_id` (optional) - defaults to the user's active patient
+- **Success Response** (200):
+
+```json
+[
+  {
+    "file_id": 42,
+    "file_name": "knee-mri.zip",
+    "file_size": 104857600,
+    "uploaded_at": "2026-12-01T09:30:00",
+    "entity_type": "procedure",
+    "record_type": "procedures",
+    "record_id": 7,
+    "record_name": "Knee MRI",
+    "record_date": "2026-11-28",
+    "imported": false
+  }
+]
+```
+
+- `record_type` is the export scope of the record's type, such as `procedures` or `encounters`
+- `record_name` and `record_date` are the record's own name and date, or `""` and `null`
+- `imported` is true when a study was already imported from the file
+- **Error Responses**: `403` without edit access
+
+##### Start An Attachment Run
+
+`POST /imaging-studies/attachment-runs`
+
+- **Purpose**: Import several attachments while counting once against the import rate
+  limit. Pass the returned `run_id` to `POST /imaging-studies/from-attachment/{file_id}`
+  for each file; each can be imported once under the run. Runs are kept in server memory
+  for 6 hours and are lost on restart
+- **Authentication**: Yes. Access is checked when each file is imported
+- **Request Body**: `{"file_ids": [42, 43]}` - 1 to 50 distinct positive IDs
+- **Success Response** (201): `{"run_id": "9b2e..."}`
+- **Error Responses**:
+  - `422`: An empty, repeated, non-positive or over-long list
+  - `429` `imaging_import_rate_limited`, with `Retry-After`
+
 ##### Get Import Job
 
 `GET /imaging-studies/import/{job_id}`
@@ -4051,7 +4146,8 @@ updates and deletes need edit access. A study the user cannot access returns `40
     "instances_added": 412,
     "duplicates_skipped": 0,
     "skipped": [{ "name": "DICOMDIR", "reason": "ignored" }],
-    "skipped_count": 3
+    "skipped_count": 3,
+    "failed_count": 0
   },
   "error": null
 }
@@ -4061,7 +4157,13 @@ updates and deletes need edit access. A study the user cannot access returns `40
   message when failed
 - `skipped` lists at most 100 files; `skipped_count` counts all of them. `reason` is
   one of `ignored`, `encrypted`, `unreadable`, `not_dicom`, `not_an_image`,
-  `invalid_uid`, `unsupported` (a deflated DICOM file, which is not read)
+  `invalid_uid`, `unsupported` (a file whose File Meta names the deflated transfer
+  syntax, with or without the Part 10 header, or a file without the header that still
+  reads as DICOM with a valid `SOPInstanceUID`; neither is read). A file without the
+  header that matches neither, such as a deflated dataset with no File Meta, is
+  `not_dicom`
+- `failed_count` counts the skips that may have held images, that is every reason
+  except `ignored` and `not_dicom`
 - A job fails at once if a backup restore is running, and a restore is refused
   with `409` while an import runs
 - **Error Responses**:
@@ -4158,6 +4260,43 @@ updates and deletes need edit access. A study the user cannot access returns `40
 - **Authentication**: Yes (Authorization header)
 - **Success Response** (200): `application/dicom` body, `Cache-Control: private, no-store`
 - **Error Responses**:
+  - `404`: Study not accessible, image not in this study, or file missing from storage
+
+##### Get Image Tags
+
+`GET /imaging-studies/{study_id}/instances/{instance_id}/tags`
+
+- **Purpose**: The image file's header tags (file meta first, pixel data left out), for
+  the viewer's tag panel. Binary values (VR OB, OD, OF, OL, OV, OW, UN, or an
+  implicit-VR dictionary choice such as `OB or OW`) give only `binary_length`; sequences give their item datasets in `items`. Values over 1024
+  characters are cut and end in an ellipsis; values over 1024 bytes are read only
+  that far. At most 5000 tags and 50 items per
+  sequence are returned; `truncated` is true when any were left out. Reads are
+  access-logged like file reads, separately from them.
+- **Authentication**: Yes
+- **Success Response** (200), `Cache-Control: private, no-store`:
+
+```json
+{
+  "tags": [
+    {
+      "tag": "0008,0060",
+      "keyword": "Modality",
+      "name": "Modality",
+      "vr": "CS",
+      "value": "CT",
+      "binary_length": null,
+      "items": null
+    }
+  ],
+  "truncated": false
+}
+```
+
+`keyword` and `name` are empty for private and unknown tags.
+
+- **Error Responses**:
+  - `400`: The stored file cannot be parsed
   - `404`: Study not accessible, image not in this study, or file missing from storage
 
 ##### Update Imaging Study
@@ -4324,6 +4463,26 @@ Base path: `/api/v1/insurances`
   - `tags` (array of strings, max 15): User-defined tags, same
     normalization/validation as other medical entities (lowercased,
     spaces replaced with `-`, deduplicated, 50 chars max each).
+  - `coverage_details` (object): Type-specific details, such as the keys the
+    web form sends. Some keys are checked against `insurance_type`; an empty
+    value (`null`, `""` or `0`) is not checked. Where a number is required, a
+    boolean (even `false`), `NaN`, an infinity or a number too large to
+    convert is refused:
+    - `medical`: `copay_primary_care`, `copay_specialist`,
+      `copay_emergency_room` and `copay_urgent_care` must be numbers (a
+      number or a numeric string).
+    - `dental`: `preventive_coverage`, `basic_coverage` and `major_coverage`
+      must be percentages from 0 to 100.
+    - `prescription`: `bin_number` must be 10 characters or less.
+
+    Other keys and other insurance types are stored as sent. A failed check
+    is a `422`.
+
+- **Note**: `PUT /insurances/{id}` applies the same `coverage_details` checks
+  as create, using the merged values. They run only when the update changes
+  `coverage_details` or `insurance_type`, so sending only a new
+  `insurance_type` checks the stored `coverage_details` against it, and a
+  stored row that already breaks a check can still take other edits.
 
 ### 7.2 Emergency Contacts
 
@@ -5804,15 +5963,37 @@ Base path: `/api/v1/export`
 
 #### Export Data
 
-`GET /export/{record_type}`
+`GET /export/data`
 
-- **Path Parameters**:
-  - `record_type`: `medications`, `lab-results`, `allergies`, etc.
+Exports the current user's active patient; there is no `patient_id` parameter.
+
 - **Query Parameters**:
-  - `patient_id` (integer, required): Patient to export
-  - `format` (string, optional): `csv` or `pdf` (default: csv)
+  - `scope` (string, optional): `all` (default) or one record type, e.g. `medications`, `lab_results`, `imaging_studies`. `GET /export/formats` lists them.
+  - `format` (string, optional): `json` (default), `csv` or `pdf`
+  - `start_date`, `end_date` (date, optional): Date range filter
+  - `include_files` (boolean, optional): Add the records' attached files; the download is a ZIP when there are any (default: false)
+  - `include_imaging_files` (boolean, optional): Add the DICOM files of the exported imaging studies; ignored unless `scope` is `all` or `imaging_studies`. The download is a ZIP when there are any (default: false)
+  - `include_patient_info` (boolean, optional): Default: true
+  - `unit_system` (string, optional): `imperial` (default) or `metric`
 - **Success Response**: File download
+- **Error Responses**:
+  - `413`: `include_imaging_files` is set and the studies in the date range total more than `IMAGING_EXPORT_MAX_SIZE` bytes
 - **Encounters**: each exported visit carries `upcoming` (boolean, true when dated after today in the server timezone). CSV shows it as a Yes/No column; the PDF shows it only on upcoming visits. `time` is the visit start as `HH:MM`, or empty for an all-day visit.
+- **Imaging studies** (`imaging_studies` scope): one entry per study with `name` (the user's title, else the DICOM description, else the modalities), `description`, `study_date`, `modalities`, `body_part`, `institution`, `referring_physician`, `accession_number`, `practitioner`, `series`, `images`, `report`, `notes`, `tags`, `study_instance_uid`, and the names of linked records in `linked_visits` (reason and date), `linked_procedures` and `linked_conditions`. With `include_imaging_files`, each study's files are stored uncompressed under `imaging/{study date}_{name}/{series number}_{modality}_{series description}/{image number}.dcm`, listed in `attachments/INDEX.csv` with the attachments; files missing on disk are listed in `FILES_NOT_INCLUDED.txt`. The date range filters on `study_date`; studies come out newest first, with undated studies last. CSV and PDF join `tags` with `, ` and the other lists with `; `.
+
+#### Export Summary
+
+`GET /export/summary`
+
+Record counts per scope for the active patient in `data.counts`, and `data.imaging_files` with `studies` (imaging studies that have files) and their `total_bytes` (no date range) and `max_bytes` (`IMAGING_EXPORT_MAX_SIZE`).
+
+#### Bulk Export
+
+`POST /export/bulk`
+
+- **Request Body**: `scopes` (list), `format`, `start_date`, `end_date`, `include_patient_info`, `unit_system`, and `include_imaging_files` (default false; used when `scopes` contains `imaging_studies`)
+- **Success Response**: ZIP with one file per scope plus the records' attachments
+- **Error Responses**: `413` as for `GET /export/data`
 
 ---
 
@@ -7163,7 +7344,10 @@ Base path: `/api/v1/admin/trash`
 
 - **Purpose**: List all files currently in trash
 - **Success Response** (200): Array of trash file objects. A folder trashed as one entry
-  (an imaging study) is listed once, with the total size of its files
+  (an imaging study) is listed once, with the total size of its files. `entity_type` names
+  the kind of record a file was deleted from (for example `lab-result`), or is `null` when
+  restoring it will not reattach it to a record. `record_deleted` is `true` when that record
+  no longer exists, so the file cannot be restored
 
 #### Cleanup Old Trash
 
@@ -7183,18 +7367,39 @@ Base path: `/api/v1/admin/trash`
 
 `POST /admin/trash/restore`
 
-- **Purpose**: Restore a file, or a folder trashed as one entry, from trash
-- **Query Parameters**:
+- **Purpose**: Restore a file, or a folder trashed as one entry, from trash. An attachment
+  deleted on its own (`DELETE /entity-files/files/{file_id}`) or along with its record keeps
+  its `entity_files` row in the trash metadata; restoring it recreates the row, pointing at
+  the restored path, so the file shows on its record again. When that record no longer
+  exists the restore is refused, rather than bringing back a file nothing links to. A row
+  that still exists (its delete failed) is not duplicated. Other entries (imaging study
+  folders, legacy lab result files, rows deleted in the admin data editor, and anything
+  trashed before this was added) come back as files only
+- **Request Body** (JSON):
   - `trash_path` (string, required): Path to file in trash; any other folder is refused
-  - `restore_path` (string, optional): Target restore path
+  - `restore_path` (string, optional): Target restore path inside the upload directory and
+    outside trash; defaults to the original location, or the upload directory when that is
+    no longer valid
 - **Success Response** (200):
 
 ```json
 {
   "status": "success",
-  "message": "File restored to original location"
+  "trash_path": "/app/uploads/trash/2026-01-01/note.txt",
+  "restored_path": "/app/uploads/files/note.txt",
+  "reattached": 1
 }
 ```
+
+- `reattached` is the number of `entity_files` rows the restored file is attached to,
+  recreated or still present; `0` for a file-only restore
+- **Error Responses**: `400` for a path outside trash, a day folder or a `restore_path`
+  outside the upload directory or inside trash; `404` when nothing is at `trash_path`;
+  `409` when the record the file was attached to has been deleted, in which case it stays
+  in trash; `500` when the entry cannot be moved out of trash, in which case it stays in
+  trash, or when its row cannot be saved. In that case the restore tries to move the file
+  back into trash; if that also fails, the file stays at its restored location, which the
+  server error log records so an administrator can recover it
 
 #### Permanently Delete from Trash
 

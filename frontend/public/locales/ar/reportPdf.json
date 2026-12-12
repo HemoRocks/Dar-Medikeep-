@@ -17,7 +17,8 @@
     "symptoms": "الأعراض",
     "injuries": "الإصابات",
     "insurance": "التأمين",
-    "medical_equipment": "المعدات الطبية"
+    "medical_equipment": "المعدات الطبية",
+    "imaging_studies": "دراسات التصوير"
   },
   "fields": {
     "donationDate": "تاريخ التبرع",
@@ -247,7 +248,21 @@
     "updatedAt": "آخر تحديث",
     "zipFilePath": "المسار داخل ملف ZIP",
     "fileName": "اسم الملف",
-    "upcoming": "قادمة"
+    "upcoming": "قادمة",
+    "accessionNumber": "رقم الاستدعاء",
+    "associatedVisits": "الزيارات المرتبطة",
+    "images": "الصور",
+    "institution": "المؤسسة",
+    "linkedConditions": "الحالات الطبية المرتبطة",
+    "linkedProcedures": "الإجراءات المرتبطة",
+    "linkedVisits": "الزيارات المرتبطة",
+    "modalities": "طرائق التصوير",
+    "referringPhysician": "الطبيب المُحيل",
+    "report": "التقرير",
+    "series": "السلاسل",
+    "studyDate": "تاريخ الدراسة",
+    "modality": "طريقة التصوير",
+    "studyInstanceUid": "معرّف الدراسة (UID)"
   },
   "insuranceDetails": {
     "primaryCarePhysician": "طبيب الرعاية الأولية",

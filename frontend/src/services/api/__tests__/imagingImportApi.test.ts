@@ -260,3 +260,113 @@ describe('apiService.getImagingInstanceFileUrl', () => {
     );
   });
 });
+
+describe('apiService.importImagingAttachment', () => {
+  const bases = apiService as unknown as {
+    baseURL: string;
+    fallbackURL: string;
+    reachableBaseURL: string;
+  };
+  let saved: typeof bases;
+
+  beforeEach(() => {
+    saved = { ...bases };
+  });
+  afterEach(() => {
+    Object.assign(bases, {
+      baseURL: saved.baseURL,
+      fallbackURL: saved.fallbackURL,
+      reachableBaseURL: saved.reachableBaseURL,
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps using the base that answered after a single-attempt request', async () => {
+    bases.baseURL = 'https://unreachable.test/api/v1';
+    bases.fallbackURL = '/api/v1';
+    bases.reachableBaseURL = '/api/v1';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Response(JSON.stringify({ job_id: 'job-1', status: 'queued' }), {
+            status: 202,
+            headers: { 'Content-Type': 'application/json' },
+          })
+      )
+    );
+    const api = apiService as unknown as {
+      importImagingAttachment: (_fileId: number) => Promise<unknown>;
+    };
+
+    await api.importImagingAttachment(7);
+
+    expect(bases.reachableBaseURL).toBe('/api/v1');
+  });
+
+  it('is sent once, so a lost response cannot start a second import', async () => {
+    bases.reachableBaseURL = 'https://first.test/api/v1';
+    bases.fallbackURL = 'https://fallback.test/api/v1';
+    const fetchMock = vi.fn((_url: string, _init?: unknown) =>
+      Promise.reject(new TypeError('Failed to fetch'))
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const api = apiService as unknown as {
+      importImagingAttachment: (_fileId: number) => Promise<unknown>;
+    };
+
+    await expect(api.importImagingAttachment(7)).rejects.toThrow(
+      'Failed to fetch'
+    );
+
+    const imports = fetchMock.mock.calls.filter(([url]) =>
+      String(url).includes('/from-attachment/')
+    );
+    expect(imports).toEqual([
+      [
+        'https://first.test/api/v1/imaging-studies/from-attachment/7',
+        expect.objectContaining({ method: 'POST' }),
+      ],
+    ]);
+  });
+});
+
+describe('apiService.getImagingAttachmentCandidates', () => {
+  const candidateApi = apiService as unknown as {
+    getImagingAttachmentCandidates: (
+      _patientId: number | undefined
+    ) => Promise<unknown>;
+  };
+  let fetchMock: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    fetchMock = vi.fn(
+      (_url: string, _init?: unknown) =>
+        new Response('[]', {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const requestedUrl = () =>
+    String(
+      fetchMock.mock.calls.find(([url]) =>
+        String(url).includes('/attachment-candidates')
+      )?.[0]
+    );
+
+  it('asks for the given patient', async () => {
+    await candidateApi.getImagingAttachmentCandidates(3);
+
+    expect(requestedUrl()).toMatch(/\/attachment-candidates\?patient_id=3$/);
+  });
+
+  it('leaves the patient out when there is none, so the server uses your own', async () => {
+    await candidateApi.getImagingAttachmentCandidates(undefined);
+
+    expect(requestedUrl()).toMatch(/\/attachment-candidates$/);
+  });
+});

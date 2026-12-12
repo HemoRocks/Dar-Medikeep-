@@ -53,8 +53,6 @@ const MantineVisitForm = ({
   onInputChange,
   onSubmit,
   practitioners = [],
-  conditionsOptions = [],
-  conditionsLoading: _conditionsLoading = false,
   editingVisit = null,
   isLoading = false,
   statusMessage,
@@ -87,12 +85,6 @@ const MantineVisitForm = ({
       setIsSubmitting(false);
     }
   }, [isOpen, subDialog]);
-
-  // Convert conditions to options
-  const conditionOptions = conditionsOptions.map(cond => ({
-    value: cond.id.toString(),
-    label: cond.diagnosis,
-  }));
 
   // Handle form submission
   const handleSubmit = async e => {
@@ -149,11 +141,7 @@ const MantineVisitForm = ({
       );
     }
 
-    // Get dynamic options
-    let options = translatedField.options;
-    if (translatedField.dynamicOptions === 'conditions') {
-      options = conditionOptions;
-    }
+    const options = translatedField.options;
 
     switch (translatedField.type) {
       case 'text':
@@ -288,7 +276,6 @@ const MantineVisitForm = ({
       'practitioner_id',
       'visit_type',
       'priority',
-      'condition_id',
       'chief_complaint',
       'duration_minutes',
       'location',
@@ -475,8 +462,6 @@ MantineVisitForm.propTypes = {
   onInputChange: PropTypes.func,
   onSubmit: PropTypes.func,
   practitioners: PropTypes.array,
-  conditionsOptions: PropTypes.array,
-  conditionsLoading: PropTypes.bool,
   editingVisit: PropTypes.object,
   isLoading: PropTypes.bool,
   statusMessage: PropTypes.object,

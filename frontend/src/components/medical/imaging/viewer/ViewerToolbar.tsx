@@ -1,6 +1,8 @@
 import { useMemo, type ReactNode } from 'react';
-import { ActionIcon, Group, Select, Tooltip } from '@mantine/core';
+import { ActionIcon, Divider, Group, Select, Tooltip } from '@mantine/core';
 import {
+  IconAngle,
+  IconBrightnessHalf,
   IconContrast,
   IconFlipHorizontal,
   IconFlipVertical,
@@ -8,13 +10,18 @@ import {
   IconMinimize,
   IconPlayerPause,
   IconPlayerPlay,
+  IconRectangle,
   IconRefresh,
   IconRotateClockwise,
+  IconRuler2,
+  IconTags,
+  IconTrash,
 } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import {
   FRAME_RATES,
   VIEWER_TOOL_KEYS,
+  type PointerTool,
   type ViewerTool,
 } from '../../../../constants/imagingConstants';
 
@@ -23,7 +30,12 @@ interface ViewerToolbarProps {
   disabled: boolean;
   onTool: (_tool: ViewerTool) => void;
   onReset: () => void;
-  /** The tools to offer; reset is always offered. */
+  /** Removes the shown series' measurements. */
+  onClearMeasurements: () => void;
+  /** The pointer tool shown as pressed. */
+  pointerTool: PointerTool;
+  tagsOpen: boolean;
+  /** The tools to offer; reset and clearing measurements are always offered. */
   tools: ReadonlySet<ViewerTool>;
   inverted: boolean;
   playing: boolean;
@@ -41,6 +53,9 @@ const ViewerToolbar = ({
   disabled,
   onTool,
   onReset,
+  onClearMeasurements,
+  pointerTool,
+  tagsOpen,
   tools,
   inverted,
   playing,
@@ -114,6 +129,36 @@ const ViewerToolbar = ({
       aria-label={t('viewer.tools.label', 'Image tools')}
     >
       {toolButton(
+        'windowLevel',
+        t('viewer.tools.windowLevel', 'Brightness and contrast'),
+        <IconBrightnessHalf size={ICON_SIZE} aria-hidden="true" />,
+        pointerTool === 'windowLevel'
+      )}
+      {toolButton(
+        'length',
+        t('viewer.tools.length', 'Measure length'),
+        <IconRuler2 size={ICON_SIZE} aria-hidden="true" />,
+        pointerTool === 'length'
+      )}
+      {toolButton(
+        'angle',
+        t('viewer.tools.angle', 'Measure angle'),
+        <IconAngle size={ICON_SIZE} aria-hidden="true" />,
+        pointerTool === 'angle'
+      )}
+      {toolButton(
+        'rectangle',
+        t('viewer.tools.rectangle', 'Measure area'),
+        <IconRectangle size={ICON_SIZE} aria-hidden="true" />,
+        pointerTool === 'rectangle'
+      )}
+      {iconButton({
+        label: t('viewer.tools.clearMeasurements', 'Clear measurements'),
+        icon: <IconTrash size={ICON_SIZE} aria-hidden="true" />,
+        onClick: onClearMeasurements,
+      })}
+      <Divider orientation="vertical" />
+      {toolButton(
         'rotate',
         t('viewer.tools.rotate', 'Rotate'),
         <IconRotateClockwise size={ICON_SIZE} aria-hidden="true" />
@@ -169,6 +214,12 @@ const ViewerToolbar = ({
         ) : (
           <IconMaximize size={ICON_SIZE} aria-hidden="true" />
         )
+      )}
+      {toolButton(
+        'tags',
+        t('viewer.tools.tags', 'DICOM tags'),
+        <IconTags size={ICON_SIZE} aria-hidden="true" />,
+        tagsOpen
       )}
       {iconButton({
         label: t('viewer.reset', 'Reset View'),

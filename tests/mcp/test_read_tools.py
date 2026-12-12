@@ -497,16 +497,31 @@ class TestNestedRecords:
 
         assert medication["practitioner"] is None
 
+    def test_an_imaging_study_links_only_its_practitioner(self, world):
+        record_id = encode_id(
+            world.token.id, "imaging_studies", world.records["imaging_studies"].id
+        )
+
+        study = tool_data(
+            world.client,
+            world.secret,
+            "get_record",
+            {"category": "imaging_studies", "id": record_id},
+        )["record"]
+
+        assert study["practitioner"]["name"] == "Dr. Ada Lovelace"
+        assert "procedure" not in study and "encounter" not in study
+
     def test_a_linked_condition_needs_condition_read(self, world):
         _, secret = world.token_with(
             {c: "read" for c in CATEGORIES if c != "conditions"}, name="No conditions"
         )
 
         with_access = tool_data(
-            world.client, world.secret, "list_records", {"category": "encounters"}
+            world.client, world.secret, "list_records", {"category": "treatments"}
         )["items"][0]
         without = tool_data(
-            world.client, secret, "list_records", {"category": "encounters"}
+            world.client, secret, "list_records", {"category": "treatments"}
         )["items"][0]
 
         assert with_access["condition"]["name"] == "Hypertension"
@@ -515,12 +530,12 @@ class TestNestedRecords:
     def test_a_link_into_another_patients_record_is_not_followed(
         self, world, others, db_session
     ):
-        encounter = world.records["encounters"]
-        encounter.condition_id = others.foreign["conditions"].id
+        treatment = world.records["treatments"]
+        treatment.condition_id = others.foreign["conditions"].id
         db_session.commit()
 
         listed = tool_data(
-            world.client, world.secret, "list_records", {"category": "encounters"}
+            world.client, world.secret, "list_records", {"category": "treatments"}
         )["items"][0]
 
         assert listed["condition"] is None
@@ -529,8 +544,8 @@ class TestNestedRecords:
     def test_a_link_into_another_patient_of_the_same_token_is_not_followed(
         self, world, others, db_session
     ):
-        encounter = world.records["encounters"]
-        encounter.condition_id = others.second["conditions"].id
+        treatment = world.records["treatments"]
+        treatment.condition_id = others.second["conditions"].id
         db_session.commit()
         token, secret = world.token_with(
             None, patients=[world.patient, others.second_patient], name="Two"
@@ -541,7 +556,7 @@ class TestNestedRecords:
             secret,
             "list_records",
             {
-                "category": "encounters",
+                "category": "treatments",
                 "patient_id": encode_id(token.id, "patient", world.patient.id),
             },
         )["items"][0]

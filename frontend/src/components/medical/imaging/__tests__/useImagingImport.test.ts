@@ -1,19 +1,26 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import {
+  attachmentFullyImported,
   useImagingImport,
   IMPORT_POLL_INTERVAL_MS,
   MAX_POLL_FAILURES,
 } from '../useImagingImport';
 import type { ImagingImportJob } from '../../../../types/imaging';
 
-const { importImagingFile, getImagingImportJob } = vi.hoisted(() => ({
-  importImagingFile: vi.fn(),
-  getImagingImportJob: vi.fn(),
-}));
+const { importImagingFile, importImagingAttachment, getImagingImportJob } =
+  vi.hoisted(() => ({
+    importImagingFile: vi.fn(),
+    importImagingAttachment: vi.fn(),
+    getImagingImportJob: vi.fn(),
+  }));
 
 vi.mock('../../../../services/api', () => ({
-  apiService: { importImagingFile, getImagingImportJob },
+  apiService: {
+    importImagingFile,
+    importImagingAttachment,
+    getImagingImportJob,
+  },
 }));
 vi.mock('../../../../services/logger', () => ({
   default: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
@@ -36,6 +43,7 @@ const summary = {
   duplicates_skipped: 0,
   skipped: [],
   skipped_count: 0,
+  failed_count: 0,
 };
 
 const file = new File(['dicom'], 'scan.zip', { type: 'application/zip' });
@@ -247,5 +255,95 @@ describe('useImagingImport', () => {
     expect(removed).toHaveBeenCalledTimes(3);
     added.mockRestore();
     removed.mockRestore();
+  });
+
+  describe('from an attachment', () => {
+    const startFromAttachment = (result: HookResult) =>
+      act(async () => {
+        result.current.startFromAttachment(9, ada);
+      });
+
+    it('follows the job the server queued, without uploading', async () => {
+      importImagingAttachment.mockResolvedValue(job());
+      getImagingImportJob.mockResolvedValueOnce(
+        job({ status: 'completed', summary })
+      );
+      const onFinished = vi.fn();
+      const { result } = renderHook(() => useImagingImport(onFinished));
+
+      await startFromAttachment(result);
+      expect(importImagingAttachment).toHaveBeenCalledWith(
+        9,
+        expect.any(AbortSignal)
+      );
+      expect(importImagingFile).not.toHaveBeenCalled();
+      expect(result.current.phase).toBe('processing');
+      expect(result.current.patient).toEqual(ada);
+
+      await tick();
+      expect(result.current.phase).toBe('completed');
+      expect(onFinished).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      [409, 'server', 'Stored elsewhere'],
+      [413, 'tooLarge', 'Stored elsewhere'],
+      [429, 'rateLimited', 'Stored elsewhere'],
+    ])('reports a %i refusal as %s', async (status, kind, message) => {
+      importImagingAttachment.mockRejectedValue(httpError(status, message));
+      const { result } = renderHook(() => useImagingImport());
+
+      await startFromAttachment(result);
+
+      expect(result.current.phase).toBe('failed');
+      expect(result.current.error).toEqual({ kind, detail: message });
+    });
+
+    it('reports a request that never reached the server as a network error', async () => {
+      importImagingAttachment.mockRejectedValue(
+        new TypeError('Failed to fetch')
+      );
+      const { result } = renderHook(() => useImagingImport());
+
+      await startFromAttachment(result);
+
+      expect(result.current.phase).toBe('failed');
+      expect(result.current.error?.kind).toBe('network');
+    });
+  });
+});
+
+describe('attachmentFullyImported', () => {
+  const ignored = { name: 'DICOMDIR', reason: 'ignored' };
+
+  it('holds when nothing or only CD viewer and index files were left out', () => {
+    expect(attachmentFullyImported(summary)).toBe(true);
+    expect(
+      attachmentFullyImported({
+        ...summary,
+        skipped: [ignored],
+        skipped_count: 1,
+      })
+    ).toBe(true);
+  });
+
+  it('fails when any other file was left out', () => {
+    expect(
+      attachmentFullyImported({
+        ...summary,
+        skipped: [ignored, { name: 'report.pdf', reason: 'not_dicom' }],
+        skipped_count: 2,
+      })
+    ).toBe(false);
+  });
+
+  it('fails when the server listed only some of what it left out', () => {
+    expect(
+      attachmentFullyImported({
+        ...summary,
+        skipped: [ignored],
+        skipped_count: 2,
+      })
+    ).toBe(false);
   });
 });
