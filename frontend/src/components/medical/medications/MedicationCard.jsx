@@ -104,9 +104,6 @@ const MedicationCard = ({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        borderLeft: isInactive
-          ? '4px solid var(--mantine-color-red-6)'
-          : '4px solid var(--mantine-color-green-6)',
       }}
     >
       <Stack gap="sm" style={{ flex: 1 }}>
@@ -248,7 +245,7 @@ const MedicationCard = ({
         <Divider />
         <Group justify="flex-end" gap="xs" pt="sm">
           <Button
-            variant="filled"
+            variant="light"
             size="xs"
             onClick={e => {
               e.stopPropagation();
@@ -263,7 +260,7 @@ const MedicationCard = ({
           >
             <span onClick={e => e.stopPropagation()}>
               <Button
-                variant="filled"
+                variant="light"
                 size="xs"
                 disabled={disableActions}
                 onClick={e => {
@@ -281,7 +278,7 @@ const MedicationCard = ({
           >
             <span onClick={e => e.stopPropagation()}>
               <Button
-                variant="filled"
+                variant="subtle"
                 color="red"
                 size="xs"
                 disabled={disableActions}

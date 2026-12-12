@@ -37,9 +37,8 @@ import {
   Alert,
   Card,
   SimpleGrid,
-  ThemeIcon,
 } from '@mantine/core';
-import { IconUser, IconStethoscope, IconPencil } from '@tabler/icons-react';
+import { IconPencil } from '@tabler/icons-react';
 
 // Hooks
 import { useViewport } from '../../hooks/useViewport';
@@ -47,6 +46,7 @@ import { useViewport } from '../../hooks/useViewport';
 // Styles
 import '../../styles/shared/MedicalPageShared.css';
 import '../../styles/pages/PatientInfo.css';
+import { memberTint } from '../../family/WhoseRecords'; // FAMILY
 
 const PatientInfo = () => {
   const { t } = useTranslation(['common', 'shared']);
@@ -66,7 +66,7 @@ const PatientInfo = () => {
   const { invalidatePatientList, invalidatePatient } = useCacheManager();
   const { unitSystem } = useUserPreferences();
   const { formatLongDate } = useDateFormat();
-  const { isMobile, isTablet } = useViewport();
+  const { isMobile } = useViewport();
 
   // Combine loading states
   const loading = patientLoading || practitionersLoading;
@@ -429,58 +429,43 @@ const PatientInfo = () => {
             {/* Patient Summary Display */}
             {patientData ? (
               <div className="patient-details">
-                {/* Hero Section */}
-                <div className="patient-hero-wrapper">
-                  <div className="patient-hero" />
-                  <div className="patient-hero-actions">
-                    <Button
-                      variant="subtle"
-                      color="white"
-                      size="compact-sm"
-                      onClick={handleEditPatient}
-                      leftSection={<IconPencil size={14} />}
-                    >
-                      {t('patientInfo.editProfile', 'Edit Profile')}
-                    </Button>
-                  </div>
-
-                  <div className="patient-hero-profile">
-                    <div className="patient-hero-avatar">
+                {/* FAMILY: Dar profile header (board "Family member profile"):
+                    the person's tint, serif name, relation tag, quiet edit */}
+                <div
+                  className="dar-profile-hero"
+                  style={{ background: memberTint(patientData) }}
+                >
+                  <div className="dar-profile-top">
+                    <div className="dar-profile-avatar">
                       <PatientAvatar
                         photoUrl={photoUrl}
                         patient={patientData}
-                        size={isMobile ? 64 : isTablet ? 76 : 88}
+                        size={isMobile ? 64 : 80}
                         radius="xl"
                       />
                     </div>
-                    <div className="patient-hero-info">
-                      <Text
-                        size={isMobile ? 'lg' : 'xl'}
-                        fw={700}
-                        className="patient-hero-name-text"
-                        lh={1.2}
-                      >
-                        {patientData.first_name} {patientData.last_name}
-                      </Text>
-                      {patientData.relationship_to_self && (
-                        <div className="patient-hero-badge">
-                          <Text
-                            size="xs"
-                            fw={500}
-                            className="patient-hero-badge-text"
-                          >
-                            {patientData.relationship_to_self
-                              .split('_')
-                              .map(
-                                word =>
-                                  word.charAt(0).toUpperCase() + word.slice(1)
-                              )
-                              .join(' ')}
-                          </Text>
-                        </div>
-                      )}
-                    </div>
+                    <button
+                      type="button"
+                      className="dar-btn-secondary"
+                      onClick={handleEditPatient}
+                    >
+                      <IconPencil size={20} stroke={1.6} aria-hidden="true" />
+                      {t('patientInfo.editProfile', 'Edit Profile')}
+                    </button>
                   </div>
+                  <h2 className="dar-profile-name">
+                    {patientData.first_name} {patientData.last_name}
+                  </h2>
+                  {patientData.relationship_to_self && (
+                    <span className="dar-profile-tag">
+                      {patientData.relationship_to_self
+                        .split('_')
+                        .map(
+                          word => word.charAt(0).toUpperCase() + word.slice(1)
+                        )
+                        .join(' ')}
+                    </span>
+                  )}
                 </div>
 
                 <Stack
@@ -491,17 +476,14 @@ const PatientInfo = () => {
                   {/* Personal Details Section */}
                   <div className="patient-section">
                     <div className="patient-section-header">
-                      <ThemeIcon variant="light" size="sm">
-                        <IconUser size={14} />
-                      </ThemeIcon>
-                      <Text size="sm" fw={600} tt="uppercase">
+                      <Text className="dar-section-title">
                         {t('patientInfo.personalInfo', 'Personal Information')}
                       </Text>
                     </div>
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
                       <div className="detail-group">
                         <label>
-                          {t('shared:labels.firstName', 'First Name')}:
+                          {t('shared:labels.firstName', 'First Name')}
                         </label>
                         <span>
                           {patientData.first_name ||
@@ -510,7 +492,7 @@ const PatientInfo = () => {
                       </div>
                       <div className="detail-group">
                         <label>
-                          {t('shared:labels.lastName', 'Last Name')}:
+                          {t('shared:labels.lastName', 'Last Name')}
                         </label>
                         <span>
                           {patientData.last_name ||
@@ -519,14 +501,14 @@ const PatientInfo = () => {
                       </div>
                       <div className="detail-group">
                         <label>
-                          {t('patientInfo.fields.birthDate', 'Birth Date')}:
+                          {t('patientInfo.fields.birthDate', 'Birth Date')}
                         </label>
                         <span>
                           {formatLongDate(patientData.birth_date, true)}
                         </span>
                       </div>
                       <div className="detail-group">
-                        <label>{t('shared:fields.gender', 'Gender')}:</label>
+                        <label>{t('shared:fields.gender', 'Gender')}</label>
                         <span>{getGenderDisplay(patientData.gender)}</span>
                       </div>
                     </SimpleGrid>
@@ -534,7 +516,7 @@ const PatientInfo = () => {
                       className="detail-group full-width"
                       style={{ marginTop: 16 }}
                     >
-                      <label>{t('shared:labels.address', 'Address')}:</label>
+                      <label>{t('shared:labels.address', 'Address')}</label>
                       <span>
                         {patientData.address ||
                           t('patientInfo.notProvided', 'Not provided')}
@@ -545,10 +527,7 @@ const PatientInfo = () => {
                   {/* Medical Details Section */}
                   <div className="patient-section">
                     <div className="patient-section-header">
-                      <ThemeIcon variant="light" size="sm">
-                        <IconStethoscope size={14} />
-                      </ThemeIcon>
-                      <Text size="sm" fw={600} tt="uppercase">
+                      <Text className="dar-section-title">
                         {t(
                           'shared:fields.medicalInformation',
                           'Medical Information'
@@ -558,7 +537,7 @@ const PatientInfo = () => {
                     <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
                       <div className="detail-group">
                         <label>
-                          {t('shared:labels.bloodType', 'Blood Type')}:
+                          {t('shared:labels.bloodType', 'Blood Type')}
                         </label>
                         <span>
                           {patientData.blood_type ||
@@ -566,7 +545,7 @@ const PatientInfo = () => {
                         </span>
                       </div>
                       <div className="detail-group">
-                        <label>{t('shared:labels.height', 'Height')}:</label>
+                        <label>{t('shared:labels.height', 'Height')}</label>
                         <span>
                           {patientData.height
                             ? formatMeasurement(
@@ -582,7 +561,7 @@ const PatientInfo = () => {
                         </span>
                       </div>
                       <div className="detail-group">
-                        <label>{t('shared:labels.weight', 'Weight')}:</label>
+                        <label>{t('shared:labels.weight', 'Weight')}</label>
                         <span>
                           {patientData.weight
                             ? formatMeasurement(
@@ -603,7 +582,6 @@ const PatientInfo = () => {
                             'patientInfo.fields.physician',
                             'Primary Care Physician'
                           )}
-                          :
                         </label>
                         <span>
                           {getPractitionerDisplay(patientData.physician_id)}

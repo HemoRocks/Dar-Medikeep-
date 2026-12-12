@@ -32,7 +32,10 @@ vi.mock('../hooks/useGlobalData', () => ({
   })),
 }));
 vi.mock('../components/medical', () => ({
-  PatientSelector: ({ onPatientChange: _onPatientChange, currentPatientId }) => (
+  PatientSelector: ({
+    onPatientChange: _onPatientChange,
+    currentPatientId,
+  }) => (
     <div data-testid="patient-selector">
       <span data-testid="current-patient-id">{currentPatientId}</span>
     </div>
@@ -235,17 +238,18 @@ describe('Dashboard Component', () => {
       });
     });
 
-    it('displays welcome box by default', async () => {
+    it('greets the selected person instead of the upstream banner', async () => {
       await act(async () => {
         renderDashboard();
       });
 
       await waitFor(() => {
-        expect(screen.getByText(/medikeep dashboard/i)).toBeInTheDocument();
         expect(
-          screen.getByText(/manage your health information securely/i)
+          screen.getByText(/^good (morning|afternoon|evening)/i)
         ).toBeInTheDocument();
-        expect(screen.getByText(/hello/i)).toBeInTheDocument();
+        expect(
+          screen.queryByText(/medikeep dashboard/i)
+        ).not.toBeInTheDocument();
       });
     });
 
@@ -602,55 +606,6 @@ describe('Dashboard Component', () => {
       await waitFor(() => {
         expect(
           screen.queryByTestId('profile-completion-modal')
-        ).not.toBeInTheDocument();
-      });
-    });
-  });
-
-  describe('Welcome Box', () => {
-    it('can be dismissed and persists dismissal in localStorage', async () => {
-      const mockAuthContext = createMockAuthContext({
-        user: { id: 123, username: 'testuser' },
-      });
-
-      await act(async () => {
-        renderDashboard(mockAuthContext);
-      });
-
-      await waitFor(() => {
-        expect(screen.getByText(/medikeep dashboard/i)).toBeInTheDocument();
-      });
-
-      const closeButton = screen.getByTitle('Close welcome message');
-      fireEvent.click(closeButton);
-
-      await waitFor(() => {
-        expect(
-          screen.queryByText(/medikeep dashboard/i)
-        ).not.toBeInTheDocument();
-        expect(localStorageMock.setItem).toHaveBeenCalledWith(
-          'welcomeBox_dismissed_123',
-          'true'
-        );
-      });
-    });
-
-    it('respects previously dismissed state from localStorage', async () => {
-      const mockAuthContext = createMockAuthContext({
-        user: { id: 123, username: 'testuser' },
-      });
-      localStorageMock.getItem.mockImplementation(key => {
-        if (key === 'welcomeBox_dismissed_123') return 'true';
-        return null;
-      });
-
-      await act(async () => {
-        renderDashboard(mockAuthContext);
-      });
-
-      await waitFor(() => {
-        expect(
-          screen.queryByText(/medikeep dashboard/i)
         ).not.toBeInTheDocument();
       });
     });

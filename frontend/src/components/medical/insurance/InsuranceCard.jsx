@@ -284,7 +284,7 @@ const InsuranceCard = ({
           </PrintButton>
           <Group gap="xs">
             <Button
-              variant="filled"
+              variant="light"
               size="xs"
               onClick={() => onView(insurance)}
             >
@@ -296,7 +296,7 @@ const InsuranceCard = ({
             >
               <span onClick={e => e.stopPropagation()}>
                 <Button
-                  variant="filled"
+                  variant="light"
                   size="xs"
                   disabled={disableActions}
                   onClick={() => onEdit(insurance)}
@@ -311,7 +311,7 @@ const InsuranceCard = ({
             >
               <span onClick={e => e.stopPropagation()}>
                 <Button
-                  variant="filled"
+                  variant="subtle"
                   color="red"
                   size="xs"
                   disabled={disableActions}

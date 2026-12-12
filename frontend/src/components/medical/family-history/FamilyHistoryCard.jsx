@@ -26,8 +26,7 @@ import { notesToPlainText } from '../../../utils/notesMarkdown';
 
 // Style constants for consistency
 const CARD_STYLES = {
-  conditionBox: (colorScheme, severityColor) => ({
-    borderLeft: `3px solid var(--mantine-color-${severityColor}-6)`,
+  conditionBox: (colorScheme, _severityColor) => ({
     backgroundColor:
       colorScheme === 'dark'
         ? 'var(--mantine-color-dark-6)'
@@ -416,14 +415,14 @@ const FamilyHistoryCard = ({
                       <Group gap="xs">
                         <Button
                           size="xs"
-                          variant="filled"
+                          variant="light"
                           onClick={e => handleEditConditionClick(e, condition)}
                         >
                           {t('shared:labels.edit', 'Edit')}
                         </Button>
                         <Button
                           size="xs"
-                          variant="filled"
+                          variant="subtle"
                           color="red"
                           onClick={e =>
                             handleDeleteConditionClick(e, condition.id)

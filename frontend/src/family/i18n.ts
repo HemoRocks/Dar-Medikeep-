@@ -215,6 +215,7 @@ const en = {
   },
   whose: {
     showing: 'Showing records for',
+    viewing: 'Viewing',
     switch: 'Switch',
     aria: "Showing {{name}}'s records. Switch family member",
     title: 'Who are you looking after?',
@@ -594,6 +595,13 @@ const en = {
     edit: 'Edit',
     delete: 'Delete',
   },
+  home: {
+    morning: 'Good morning',
+    afternoon: 'Good afternoon',
+    evening: 'Good evening',
+    helloName: '{{hello}}, {{name}}',
+    doctorReport: 'Doctor report',
+  },
   doses: {
     title: 'Today',
     whose: "{{name}}'s medicines",
@@ -882,6 +890,7 @@ const ar: typeof en = {
     on: 'تذكير الأدوية يعمل على هذا الهاتف.',
   },
   whose: {
+    viewing: 'تعرض ملف',
     showing: 'تعرض سجلات',
     switch: 'تبديل',
     aria: 'تعرض سجلات {{name}}. تبديل فرد العائلة',
@@ -1261,6 +1270,13 @@ const ar: typeof en = {
     view: 'عرض',
     edit: 'تعديل',
     delete: 'حذف',
+  },
+  home: {
+    morning: 'صباح الخير',
+    afternoon: 'مساء الخير',
+    evening: 'مساء الخير',
+    helloName: '{{hello}} يا {{name}}',
+    doctorReport: 'تقرير للطبيب',
   },
   doses: {
     title: 'اليوم',
